@@ -52,9 +52,9 @@
         </ul>
       </div>
       <div class="info-box" id="ai-server">
-            <h3>AI Server <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">In App Store Review</span></h3>
-            <p>AI Server connects directly from your device to your SSH hosts. Server lists, session history, and inspection reports stay in local SQLite storage; passwords, private keys, passphrases, and API keys are stored only in Apple Keychain.</p>
-            <ul><li>Diagnostic data sharing is off by default and strictly scoped per model configuration.</li><li>Secrets and sensitive tokens are scrubbed locally by SecretRedactor before any optional LLM request.</li><li>Zero lesstk accounts, zero intermediate proxy servers, and zero third-party analytics or ad SDKs.</li></ul>
+            <h3>AI Server <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">Submitted for App Store review</span></h3>
+            <p>Your device connects directly to the SSH host you enter. Each device keeps its own server list, metric snapshots, conversations and reports in a local database. Apple Keychain stores saved passwords, SSH keys, passphrases and model API keys.</p>
+            <ul><li>Diagnostic sharing is off by default. If you enable it and use AI, your chosen model endpoint can receive prompts, host details, metrics, command output and excerpts from logs or files.</li><li>The app filters known secrets locally. Other sensitive text may remain. Review what you share and check the provider’s retention policy.</li><li>Testing a model connection contacts the selected endpoint and can send a test prompt. The endpoint receives your API key when authentication requires it.</li><li>Local network access lets the app reach hosts on your network. On Mac, the sandbox also allows read and write access to files you select.</li><li>Apple processes purchases. AI Server includes no advertising or third-party analytics SDKs.</li></ul>
           </div>
       <div class="info-box" id="pick">
             <h3>Pick <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">In development</span></h3>

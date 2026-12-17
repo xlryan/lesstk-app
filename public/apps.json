@@ -6,11 +6,12 @@
     {
       "slug": "ai-server",
       "name": "AI Server",
-      "category": "SSH, Server Monitoring & AI SRE",
+      "category": "SSH & Linux monitoring",
       "status": "in_review",
-      "statusLabel": "In App Store Review",
+      "statusLabel": "Submitted for App Store review",
       "platforms": [
         "iOS 17+",
+        "iPadOS 17+",
         "macOS 14+"
       ],
       "url": "https://lesstk.app/apps/ai-server/",

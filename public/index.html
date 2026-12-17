@@ -48,47 +48,10 @@
   </div>
 
   <div class="stage rv">
-    <div class="win dark">
-  <div class="bar">
-    <div class="lights"><i></i><i></i><i></i></div>
-    <div class="t">AI Server — deploy@prod-web-01</div>
-    <div class="r mono"><span>SFTP</span><span>Docker</span><span>⌘T</span></div>
-  </div>
-  <div class="shell">
-    <aside class="side">
-      <h6>Production</h6>
-      <div class="host on"><span class="d g"></span>prod-web-01<small>22</small></div>
-      <div class="host"><span class="d"></span>prod-web-02<small>22</small></div>
-      <div class="host"><span class="d"></span>db-primary<small>2222</small></div>
-      <h6>Personal</h6>
-      <div class="host"><span class="d"></span>homelab<small>22</small></div>
-      <div class="host"><span class="d"></span>mac-mini<small>22</small></div>
-      <h6>SRE Skills</h6>
-      <div class="host">Host health check</div>
-      <div class="host">Docker diagnosis</div>
-    </aside>
-    <div class="term">
-      <span class="m">Last login: Thu Dec 17 09:12:44 2026 from 10.0.4.12</span><br>
-      <span class="p">deploy@prod-web-01:~$</span> <span class="c">uptime</span><br>
-      &nbsp;13:38:55 up 41 days, 3:02, 1 user, load average: <span class="g">0.21, 0.18, 0.12</span><br>
-      <span class="p">deploy@prod-web-01:~$</span> <span class="c">df -h /</span><br>
-      Filesystem&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Size&nbsp;&nbsp;Used&nbsp;Avail&nbsp;Use%&nbsp;Mounted on<br>
-      /dev/nvme0n1p1&nbsp;&nbsp;158G&nbsp;&nbsp;&nbsp;61G&nbsp;&nbsp;&nbsp;97G&nbsp;&nbsp;<span class="y">39%</span>&nbsp;/<br>
-      <span class="p">deploy@prod-web-01:~$</span> <span class="c">docker ps --format "table {{.Names}}\t{{.Status}}"</span><br>
-      <span class="g">nginx-edge&nbsp;&nbsp;&nbsp;&nbsp;Up 14 days (healthy)</span><br>
-      <span class="p">deploy@prod-web-01:~$</span> <span class="cursor"></span>
-      <div class="verify">
-        <div class="h"><b>✓</b> Host key matches</div>
-        <p>prod-web-01 presented the same ED25519 key you trusted on 3 Nov.</p>
-        <div class="fp">SHA256:pX4v…Qe9L+2mK7bTnR0aW</div>
-        <div class="words">L0–L3 policy · <em>Keychain backed</em></div>
-      </div>
-    </div>
-  </div>
-</div>
+    <div class="shot-frame"><img src="/assets/ai-server/skills-mac.png" alt="AI Server on Mac showing the read-only skills for CPU, memory, disk and Docker beside the assistant panel." loading="eager"></div>
     <div class="caption mono">
-      <span>AI Server for Mac — interface preview · <a href="/apps/ai-server/">Read spec</a></span>
-      <span>In App Store review · sample session</span>
+      <span>AI Server for Mac · Skill library · <a href="/apps/ai-server/">Read spec</a></span>
+      <span>Offline preview · Example host</span>
     </div>
   </div>
 </header>
@@ -104,23 +67,23 @@
     <div class="chapter" id="app-ai-server">
   <div class="copy rv">
     <div class="app-id">
-      <div class="icon shell" aria-hidden="true">&gt;<b>_</b></div>
+      <div class="icon img-icon"><img src="/assets/ai-server/icon.webp" alt="AI Server icon"></div>
       <div>
         <h3>AI Server</h3>
-        <div class="kind">SSH, Server Monitoring &amp; AI SRE</div>
+        <div class="kind">SSH &amp; Linux monitoring</div>
       </div>
     </div>
-    <p class="pitch">Your servers, <em>without the anxiety.</em></p>
-    <p class="sum">Built in Swift 6 and SwiftUI. Direct SSH2 connections, interactive Mac PTY tabs and splits, SFTP v3 transfers, real-time host and Docker monitoring, and an optional BYOK AI SRE assistant guarded by deterministic L0–L3 approvals.</p>
+    <p class="pitch">Check the server. <em>Decide what to share.</em></p>
+    <p class="sum">Connect directly over SSH to check CPU load, memory and free disk space. You can run commands without an AI account. For a second opinion, choose a model and turn on diagnostic sharing.</p>
     <ul class="details">
-      <li><span><b>Native SSH2 &amp; PTY</b> with TOFU host-key verification and OpenSSH private keys</span><span class="keys"><kbd>⌘</kbd><kbd>T</kbd></span></li>
-      <li><span><b>Keychain &amp; SQLite WAL</b> — passwords, keys, and API tokens never touch logs or prompts</span></li>
-      <li><span><b>Live metrics &amp; Docker</b> plus systemd, processes, and ports — works without any AI configured</span><span class="keys"><kbd>⌘</kbd><kbd>5</kbd></span></li>
-      <li><span><b>BYOK AI SRE + 12 skills</b> with 32 parameterized tools and single-use SHA-256 approvals</span><span class="keys"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>A</kbd></span></li>
+      <li><span><b>Host fingerprints</b> are checked on each connection.</span></li>
+      <li><span><b>Offline readings</b> show when the server was last checked.</span></li>
+      <li><span><b>12 read-only skills</b> in the Mac skill library</span><span class="keys"><kbd>⌘</kbd><kbd>2</kbd></span></li>
+      <li><span><b>Single-use approvals</b> expire after 15 minutes.</span></li>
     </ul>
     <div class="meta mono">
-      <span class="status-pill in_review">In App Store Review</span>
-      <span>iOS 17+ · macOS 14+</span>
+      <span class="status-pill in_review">Submitted for App Store review</span>
+      <span>iOS 17+ · iPadOS 17+ · macOS 14+</span>
     </div>
     <div class="app-actions">
       
@@ -128,12 +91,8 @@
     </div>
   </div>
   <div class="rv">
-    <div style="display:grid;place-items:center;padding:24px 0">
-        <div style="font-family:var(--serif);font-size:clamp(28px,3vw,40px);line-height:1.22;color:var(--ink-2);max-width:17ch;text-align:center">
-          “<span style="color:var(--ink)">The same key you trusted on 3 Nov.</span>” <br>and every change bound to an approval digest.
-        </div>
-      </div>
-    
+    <div class="shot-frame"><img src="/assets/ai-server/skills-mac.png" alt="AI Server on Mac showing the read-only skills for CPU, memory, disk and Docker beside the assistant panel." loading="lazy"></div>
+    <div class="mock-cap mono">AI Server for Mac · Skill library · Offline preview · Example host</div>
   </div>
 </div>
 

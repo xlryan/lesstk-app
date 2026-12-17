@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Server — lesstk</title>
-<meta name="description" content="SSH, SFTP, live host monitoring, and BYOK AI diagnostics for iPhone &amp; Mac.">
+<meta name="description" content="Check Linux servers over SSH from iPhone, iPad or Mac. See when each reading was taken and choose whether to share diagnostics with an AI model.">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/apps/ai-server/">
 <meta property="og:title" content="AI Server — lesstk">
-<meta property="og:description" content="SSH, SFTP, live host monitoring, and BYOK AI diagnostics for iPhone &amp; Mac.">
+<meta property="og:description" content="Check Linux servers over SSH from iPhone, iPad or Mac. See when each reading was taken and choose whether to share diagnostics with an AI model.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/apps/ai-server/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,69 +39,32 @@
     </div>
     <div class="sub-head">
       <div>
-        <span class="status-pill in_review mono">In App Store Review</span>
+        <span class="status-pill in_review mono">Submitted for App Store review</span>
         <div class="sub-title-row">
-          <div class="icon shell" aria-hidden="true">&gt;<b>_</b></div>
+          <div class="icon img-icon"><img src="/assets/ai-server/icon.webp" alt="AI Server icon"></div>
           <h1>AI Server</h1>
         </div>
-        <p class="sub-lede">Your servers, without the anxiety.</p>
-        <p class="sub-summary">Built in Swift 6 and SwiftUI. Direct SSH2 connections, interactive Mac PTY tabs and splits, SFTP v3 transfers, real-time host and Docker monitoring, and an optional BYOK AI SRE assistant guarded by deterministic L0–L3 approvals.</p>
+        <p class="sub-lede">Check the server. Decide what to share.</p>
+        <p class="sub-summary">Connect directly over SSH to check CPU load, memory and free disk space. You can run commands without an AI account. For a second opinion, choose a model and turn on diagnostic sharing.</p>
         <div class="app-actions" style="margin-top:28px">
           <a class="btn big" href="/#beta">Request TestFlight / launch alert <span class="arr">→</span></a>
           <a class="link" href="/privacy/">Privacy &amp; data handling</a>
         </div>
       </div>
       <div class="meta-card">
-        <div class="meta-row"><span>Category</span><b>SSH, Server Monitoring &amp; AI SRE</b></div>
-        <div class="meta-row"><span>Platforms</span><b>iOS 17+, macOS 14+</b></div>
+        <div class="meta-row"><span>Category</span><b>SSH &amp; Linux monitoring</b></div>
+        <div class="meta-row"><span>Platforms</span><b>iOS 17+, iPadOS 17+, macOS 14+</b></div>
         <div class="meta-row"><span>Languages</span><b>English, 简体中文, 繁體中文, 日本語, Español</b></div>
-        <div class="meta-row"><span>Pricing</span><b>Free for up to 2 servers. AI Server Pro unlocks unlimited hosts and all advanced SRE skills via Monthly, Annual, or one-time Lifetime purchase.</b></div>
-        <div class="meta-row"><span>Highlights</span><b>Universal Purchase (iOS &amp; macOS) · Family Sharing supported · StoreKit 2 native billing · BYOK — bring your own API key or local Ollama</b></div>
+        <div class="meta-row"><span>Pricing</span><b>Save up to 2 servers for free. Pro removes the limit and adds 5 diagnostic skills.</b></div>
+        <div class="meta-row"><span>Highlights</span><b>Monthly or yearly subscription · One-time lifetime purchase</b></div>
       </div>
     </div>
 
     <div class="stage" style="margin-top:56px;padding:0">
-      <div class="win dark">
-  <div class="bar">
-    <div class="lights"><i></i><i></i><i></i></div>
-    <div class="t">AI Server — deploy@prod-web-01</div>
-    <div class="r mono"><span>SFTP</span><span>Docker</span><span>⌘T</span></div>
-  </div>
-  <div class="shell">
-    <aside class="side">
-      <h6>Production</h6>
-      <div class="host on"><span class="d g"></span>prod-web-01<small>22</small></div>
-      <div class="host"><span class="d"></span>prod-web-02<small>22</small></div>
-      <div class="host"><span class="d"></span>db-primary<small>2222</small></div>
-      <h6>Personal</h6>
-      <div class="host"><span class="d"></span>homelab<small>22</small></div>
-      <div class="host"><span class="d"></span>mac-mini<small>22</small></div>
-      <h6>SRE Skills</h6>
-      <div class="host">Host health check</div>
-      <div class="host">Docker diagnosis</div>
-    </aside>
-    <div class="term">
-      <span class="m">Last login: Thu Dec 17 09:12:44 2026 from 10.0.4.12</span><br>
-      <span class="p">deploy@prod-web-01:~$</span> <span class="c">uptime</span><br>
-      &nbsp;13:38:55 up 41 days, 3:02, 1 user, load average: <span class="g">0.21, 0.18, 0.12</span><br>
-      <span class="p">deploy@prod-web-01:~$</span> <span class="c">df -h /</span><br>
-      Filesystem&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Size&nbsp;&nbsp;Used&nbsp;Avail&nbsp;Use%&nbsp;Mounted on<br>
-      /dev/nvme0n1p1&nbsp;&nbsp;158G&nbsp;&nbsp;&nbsp;61G&nbsp;&nbsp;&nbsp;97G&nbsp;&nbsp;<span class="y">39%</span>&nbsp;/<br>
-      <span class="p">deploy@prod-web-01:~$</span> <span class="c">docker ps --format "table {{.Names}}\t{{.Status}}"</span><br>
-      <span class="g">nginx-edge&nbsp;&nbsp;&nbsp;&nbsp;Up 14 days (healthy)</span><br>
-      <span class="p">deploy@prod-web-01:~$</span> <span class="cursor"></span>
-      <div class="verify">
-        <div class="h"><b>✓</b> Host key matches</div>
-        <p>prod-web-01 presented the same ED25519 key you trusted on 3 Nov.</p>
-        <div class="fp">SHA256:pX4v…Qe9L+2mK7bTnR0aW</div>
-        <div class="words">L0–L3 policy · <em>Keychain backed</em></div>
-      </div>
-    </div>
-  </div>
-</div>
+      <div class="shot-frame"><img src="/assets/ai-server/skills-mac.png" alt="AI Server on Mac showing the read-only skills for CPU, memory, disk and Docker beside the assistant panel." loading="eager"></div>
       <div class="caption mono">
-        <span>AI Server for Mac — interface preview</span>
-        <span>In App Store review · sample session</span>
+        <span>AI Server for Mac · Skill library</span>
+        <span>Offline preview · Example host</span>
       </div>
     </div>
   </div>
@@ -112,16 +75,16 @@
         <h2>Capabilities <span class="serif">&amp; architecture.</span></h2>
         <div class="cap-grid">
           <div class="cap-card">
-                <h3>Direct SSH2, PTY &amp; SFTP</h3>
-                <ul><li>Native SSH2 stack supporting curve25519-sha256, aes128/256-gcm, and OpenSSH bcrypt_pbkdf encrypted private keys.</li><li>macOS interactive PTY terminal with multi-tab sessions, split panes, window-size sync, IME input, and ANSI/VT sequences — isolated from AI tool execution.</li><li>SFTP v3 file browser with Finder drag-and-drop upload, SHA-256 verification, and overwrite protection, plus safe remote text editing (128 KiB limit, automatic backup, and line-level diff preview).</li></ul>
+                <h3>Direct SSH</h3>
+                <ul><li>Verify the host fingerprint on first use. If the saved fingerprint changes, AI Server stops the connection.</li><li>On iPhone and iPad, commands run one at a time over SSH. Remote file operations also require SSH command access.</li></ul>
               </div>
           <div class="cap-card">
-                <h3>Zero-Noise Server &amp; Docker Workbench</h3>
-                <ul><li>Read-only host monitoring (CPU, load, memory/swap, disk IO, and network rates) collected directly over SSH without needing an LLM configured.</li><li>Docker workbench for inspecting containers, live stats, logs, images, volumes, networks, and Compose status with L1/L2 confirmation before state changes.</li><li>Live systemd services, processes, and listening ports panel, plus macOS menu bar polling for connected hosts.</li></ul>
+                <h3>Linux metrics</h3>
+                <ul><li>AI Server reads CPU and memory counters from /proc and checks free space on each mount with df.</li><li>When a host is offline, the last saved snapshot shows its collection time. Missing readings stay blank.</li></ul>
               </div>
           <div class="cap-card">
-                <h3>BYOK AI SRE &amp; Deterministic Guardrails</h3>
-                <ul><li>Bring your own OpenAI, Claude, DeepSeek, Qwen, OpenAI-compatible endpoint, or local Ollama on macOS.</li><li>32 parameterized built-in tools and 12 read-only SRE inspection skills, plus a SKILL.md studio for custom workflows.</li><li>L0–L3 permission policy enforced in Swift code outside the prompt, with 15-minute single-use SHA-256 approval tickets and post-change verification.</li></ul>
+                <h3>Optional AI diagnostics</h3>
+                <ul><li>The library includes 12 read-only skills for tasks such as investigating high CPU usage, a full disk or a restarting container.</li><li>For changes that require approval, the app checks the host, tool and exact arguments locally. Each approval is valid once and expires after 15 minutes.</li></ul>
               </div>
         </div>
       </div>
@@ -132,13 +95,13 @@
     <div class="info-grid">
       <div class="info-box">
         <h3>Privacy &amp; local security</h3>
-        <p>AI Server connects directly from your device to your SSH hosts. Server lists, session history, and inspection reports stay in local SQLite storage; passwords, private keys, passphrases, and API keys are stored only in Apple Keychain.</p>
-        <ul><li>Diagnostic data sharing is off by default and strictly scoped per model configuration.</li><li>Secrets and sensitive tokens are scrubbed locally by SecretRedactor before any optional LLM request.</li><li>Zero lesstk accounts, zero intermediate proxy servers, and zero third-party analytics or ad SDKs.</li></ul>
+        <p>Your device connects directly to the SSH host you enter. Each device keeps its own server list, metric snapshots, conversations and reports in a local database. Apple Keychain stores saved passwords, SSH keys, passphrases and model API keys.</p>
+        <ul><li>Diagnostic sharing is off by default. If you enable it and use AI, your chosen model endpoint can receive prompts, host details, metrics, command output and excerpts from logs or files.</li><li>The app filters known secrets locally. Other sensitive text may remain. Review what you share and check the provider’s retention policy.</li><li>Testing a model connection contacts the selected endpoint and can send a test prompt. The endpoint receives your API key when authentication requires it.</li><li>Local network access lets the app reach hosts on your network. On Mac, the sandbox also allows read and write access to files you select.</li><li>Apple processes purchases. AI Server includes no advertising or third-party analytics SDKs.</li></ul>
       </div>
       <div class="info-box">
         <h3>What’s next</h3>
         <p>Planned work — never shipped or marketed as live until verified on real devices.</p>
-        <ul><li>Real multi-host sleep/wake continuity &amp; App Store release verification</li><li>Bastion / ProxyJump and SSH local/remote port forwarding</li><li>Lightweight read-only MySQL &amp; Redis health dashboard over existing SSH tunnels</li></ul>
+        <ul><li>Test interactive Mac terminals and SFTP transfers through network interruptions and sleep.</li><li>Verify monitoring across multiple hosts and test local Ollama models on Mac.</li><li>Verify Pro purchases and restoration across iPhone, iPad and Mac.</li></ul>
       </div>
     </div>
   </div>
@@ -148,9 +111,9 @@
       <div class="container">
         <h2>Questions <span class="serif">&amp; support.</span></h2>
         <div class="faq-list">
-          <div class="faq-item"><h4>Do I need an AI API key to use AI Server?</h4><p>No. SSH terminal, SFTP, host metrics, Docker, systemd, processes, and ports work completely offline from any LLM provider.</p></div>
-          <div class="faq-item"><h4>Which AI providers are supported?</h4><p>OpenAI, Claude, DeepSeek, Qwen, OpenAI-compatible endpoints, and local Ollama on macOS. You bring your own key or local model.</p></div>
-          <div class="faq-item"><h4>Does Pro work on both iPhone and Mac?</h4><p>Yes. AI Server uses Universal Purchase across iOS and macOS with Family Sharing supported via StoreKit 2.</p></div>
+          <div class="faq-item"><h4>Do I need an AI API key to check a server?</h4><p>No. Connect over SSH to run commands and check CPU, memory and disk usage. Leave diagnostic sharing off if you only need these tools.</p></div>
+          <div class="faq-item"><h4>Why do I see an old reading?</h4><p>When a server disconnects, the app shows the last saved reading with its collection time. Reconnect and refresh to collect a new one.</p></div>
+          <div class="faq-item"><h4>Can I use an SFTP-only account on iPhone or iPad?</h4><p>The mobile file browser runs commands over SSH. An account restricted to the SFTP subsystem cannot run those commands.</p></div>
         </div>
         <div style="margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
           <a class="btn" href="mailto:hello@lesstk.app?subject=AI%20Server%20support">Email support <span class="arr">→</span></a>
