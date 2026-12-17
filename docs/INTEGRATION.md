@@ -1,0 +1,159 @@
+# lesstk.app 新增与同步 App 集成规范（INTEGRATION.md）
+
+本文档定义了如何在任意关联项目（如 `ai-server`、`pick`、`squeeze`、`paper` 或未来的新 iOS/macOS 工具）中，将新产品或版本更新**标准、安全、高审美地集成到 `lesstk.app` 官网**。
+
+---
+
+## 一、核心原则（红线）
+
+1. **禁止直接手改 `public/`**：`public/` 是构建产物（由 `node scripts/build.mjs` 自动覆盖生成）。所有产品数据必须写在 `content/apps/<slug>.json`，真实图片资源放在 `content/assets/<slug>/`。
+2. **绝不造假与夸大**：
+   - 未通过 App Store 审核上架的产品，**严禁**填写 `appStoreUrl`，`status` 必须如实标为 `concept`、`in_development`、`beta` 或 `in_review`。
+   - 所有能力描述、支持平台、语言、定价方式与隐私说明，必须严格对照目标项目的真实代码 / `README.md` / `PrivacyInfo.xcprivacy` / `.storekit` 配置核实，未实机验收的功能只能放进 `roadmap`。
+3. **跨项目隔离**：在新增或更新某个 App 时，**不要擅自修改其他 App 的 JSON 文件**，也不要改动全局品牌视觉体系（`src/styles.css` 除非新增通用展示组件，否则保持不动）。
+4. **保持编辑审美与文字克制**：
+   - 写具体工程细节，不堆砌形容词（写「SHA-256 审批摘要 15 分钟过期」而不是「行业领先的 AI 安全保障」）。
+   - `pitch` 控制在 90 字符以内，保留简短有力的断句节奏。
+
+---
+
+## 二、目录与生成机制
+
+```text
+lesstk-app/
+├── content/
+│   ├── site.json                  # 全局品牌信息、导航、底部页脚、定价理念
+│   ├── assets/<slug>/             # 该 App 的真实图标或截图（可选）
+│   └── apps/<slug>.json           # 每个 App 一份独立清单（唯一数据源）
+├── src/
+│   ├── styles.css                 # 统一设计系统（暖纸底色 #F3F0E9 / 墨黑 #141312 / 信号橙 #FF4A1C）
+│   └── app.js                     # 首屏动画与轻量交互
+├── scripts/
+│   ├── validate.mjs               # 校验所有 JSON 与资源引用
+│   └── build.mjs                  # 自动生成 public/ 全部静态页面
+└── public/                        # 部署到 Cloudflare Pages 的最终静态目录
+```
+
+每次新增或修改 `content/apps/<slug>.json` 并运行 `npm run check`，会自动生成或更新以下页面：
+- **首页** `https://lesstk.app/`（自动按 `order` 排序渲染产品章节，未上架产品自动出现在底部 Beta 订阅多选框）
+- **独立产品页** `https://lesstk.app/apps/<slug>/`（可用于 App Store Connect 的 **Marketing URL**）
+- **隐私政策页** `https://lesstk.app/privacy/`（自动汇总每个 App 的 `privacy` 章节，可直接作为 App Store Connect **Privacy Policy URL**，或锚点 `https://lesstk.app/privacy/#<slug>`）
+- **技术支持页** `https://lesstk.app/support/`（自动汇总每个 App 的 FAQ 与支持邮箱，可直接作为 App Store Connect **Support URL**）
+- **机器可读目录** `https://lesstk.app/apps.json` 与 `sitemap.xml`
+
+---
+
+## 三、`content/apps/<slug>.json` 字段规范
+
+文件名必须与 `slug` 完全一致（例如 `content/apps/my-tool.json` 对应 `"slug": "my-tool"`）。
+
+```json
+{
+  "slug": "my-tool",
+  "order": 5,
+  "featured": false,
+  "name": "My Tool",
+  "shortName": "My Tool",
+  "category": "Category for iPhone & Mac",
+  "tagline": "One-sentence factual summary shown on support page and meta description.",
+  "status": "in_development",
+  "statusLabel": "In development",
+  "platforms": ["iOS 17+", "macOS 14+"],
+  "languages": ["English", "简体中文"],
+  "appStoreUrl": "",
+  "pricing": {
+    "model": "one_time",
+    "summary": "Free trial included. One-time purchase unlocks Pro across iPhone and Mac.",
+    "highlights": ["Universal Purchase", "Family Sharing", "No account required"]
+  },
+  "icon": {
+    "type": "image",
+    "src": "/assets/my-tool/icon.png"
+  },
+  "preview": {
+    "type": "image",
+    "src": "/assets/my-tool/hero.png",
+    "alt": "My Tool macOS main window",
+    "captionLeft": "My Tool for Mac",
+    "captionRight": "Real screenshot · v1.0"
+  },
+  "pitch": "Short headline.",
+  "pitchEmphasis": "Second half in serif.",
+  "summary": "Two to three concrete sentences describing what the app actually does and how data stays local.",
+  "highlights": [
+    { "lead": "Concrete feature 1", "tail": "with verifiable detail", "keys": ["⌘", "K"] },
+    { "lead": "Concrete feature 2", "tail": "with local-first storage" }
+  ],
+  "sections": [
+    {
+      "title": "Capability Group Title",
+      "items": [
+        "Specific capability bullet 1.",
+        "Specific capability bullet 2."
+      ]
+    }
+  ],
+  "roadmap": [
+    "Upcoming verified milestone 1"
+  ],
+  "privacy": {
+    "summary": "Plain-language explanation of what stays on device and whether any network call happens.",
+    "bullets": [
+      "Zero accounts required.",
+      "Zero third-party analytics or ad SDKs."
+    ]
+  },
+  "support": {
+    "faq": [
+      {
+        "q": "Common user question?",
+        "a": "Clear, honest answer."
+      }
+    ]
+  }
+}
+```
+
+### 字段校验硬性规则（由 `scripts/validate.mjs` 强制执行）
+
+| 字段 | 规则说明 |
+|---|---|
+| `slug` | 仅允许小写字母、数字和连字符 `^[a-z0-9-]+$`，全站唯一，文件名须为 `<slug>.json` |
+| `order` | 大于等于 `1` 的整数，全站唯一；决定首页章节和菜单排列顺序 |
+| `status` | 仅允许：`concept` / `in_development` / `beta` / `in_review` / `released` |
+| `appStoreUrl` | **当 `status !== "released"` 时必须为空字符串 `""`**；只有 `status === "released"` 时才允许填写 `https://apps.apple.com/...` 链接 |
+| `pitch` | 长度必须 `<= 90` 字符；`pitch` + `pitchEmphasis` 共同组成大号衬线主标语 |
+| `highlights` | 1–6 条，每条必填 `lead`，可选 `tail` 与 `keys`（快捷键角标数组） |
+| `icon` | 支持 `{"type": "image", "src": "/assets/<slug>/icon.png"}`（文件必须真实存在于 `content/assets/<slug>/icon.png`）或 `{"type": "builtin", "variant": "generic"}` |
+| `preview` | 强烈建议新项目放真实截图：`{"type": "image", "src": "/assets/<slug>/preview.png", "alt": "...", "captionLeft": "...", "captionRight": "..."}`；暂无截图时可用 `{"type": "none"}` 自动渲染简洁规格卡片 |
+| `privacy` | 必填 `summary` 与至少 1 条 `bullets`，直接用于生成 `/privacy/` |
+
+---
+
+## 四、图片资源规范
+
+1. 存放路径：`content/assets/<slug>/`（如 `content/assets/pick/icon.png`、`content/assets/pick/preview.png`）。
+2. 建议格式与尺寸：
+   - **App 图标**：`512×512` PNG（不透明直角或圆角由前端统一裁剪为 `22.5%` Apple 圆角，体积建议 `< 150 KB`）。
+   - **产品截图**：真实 Mac 窗口或 iPhone 截图（PNG/WebP/JPG，宽度建议 `1400px–2400px`，单张 `< 600 KB`，**禁止**放第三方官网盗图或带水印素材）。
+3. 引用路径必须以 `/assets/<slug>/...` 开头（构建时会自动复制到 `public/assets/<slug>/...`）。
+
+---
+
+## 五、标准校验与发布命令
+
+在 `/Users/xiaolian/.gemini/users/user1/lesstk-app` 目录执行：
+
+```bash
+# 1. 校验 JSON 规范 + 完整性检查 + 重新构建 public/
+npm run check
+
+# 2. 本地启动 HTTP 预览（访问 http://localhost:8080 与 /apps/<slug>/）
+npm run dev
+
+# 3. 确认仅修改了目标 App 相关文件后提交并推送（推送后 GitHub Actions 自动部署到 Cloudflare Pages）
+git status
+git add content/ public/
+git commit -m "feat(apps): add <slug> to lesstk.app"
+git push
+```

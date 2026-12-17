@@ -1,0 +1,113 @@
+{
+  "brand": {
+    "name": "lesstk",
+    "domain": "https://lesstk.app",
+    "email": "hello@lesstk.app",
+    "tagline": "Less talk.",
+    "taglineEmphasis": "Just tools.",
+    "eyebrow": "Independent apps for iPhone, iPad & Mac",
+    "lede": "Small, deliberate apps that each do one job — fast, private, and unmistakably native.",
+    "featuredSlug": "ai-server",
+    "copyright": "© 2026 lesstk",
+    "colophon": "Designed and built on a Mac"
+  },
+  "navigation": [
+    { "label": "Apps", "href": "/#apps" },
+    { "label": "Details", "href": "/#details" },
+    { "label": "Pricing", "href": "/#promise" },
+    { "label": "About", "href": "/#letter" },
+    { "label": "Support", "href": "/support/" }
+  ],
+  "craft": {
+    "eyebrow": "02 — The details",
+    "heading": "Things nobody asked for.",
+    "headingEmphasis": "We did them anyway.",
+    "summary": "Craft is mostly invisible. Here’s some of what goes into software you can trust with real work.",
+    "items": [
+      {
+        "scope": "AI Server",
+        "title": "Approvals that bind to exact arguments.",
+        "body": "Write actions use SHA-256 parameter digests, expire in 15 minutes, and cannot replay after cancellation."
+      },
+      {
+        "scope": "AI Server",
+        "title": "Monitoring works even with AI turned off.",
+        "body": "Read-only host metrics, Docker containers, systemd units, and listening ports come straight from SSH — no LLM required."
+      },
+      {
+        "scope": "Pick",
+        "title": "The next 40 frames are decoded before you ask.",
+        "body": "So the arrow key never meets a spinner — even on a 60-megapixel RAW."
+      },
+      {
+        "scope": "Squeeze",
+        "title": "“Fits in Mail” is a real setting.",
+        "body": "You choose where the clip is going. Apple silicon hardware HEVC does the bitrate math."
+      },
+      {
+        "scope": "Paper",
+        "title": "Redaction that can’t be copy-pasted back.",
+        "body": "Text is stripped from the PDF structure, not hidden under a black rectangle."
+      },
+      {
+        "scope": "Every app",
+        "title": "Full keyboard. Real menus. VoiceOver.",
+        "body": "Native SwiftUI and AppKit conventions respected — shortcuts, menu items, and zero login walls."
+      }
+    ]
+  },
+  "pricingPhilosophy": {
+    "eyebrow": "03 — The deal",
+    "heading": "Pay for software.",
+    "headingEmphasis": "Not for your data.",
+    "summary": "We make money one way: you pay for an app you find useful. That keeps our incentives aligned with yours.",
+    "cards": [
+      {
+        "titleLead": "Fair",
+        "titleEmphasis": "pricing.",
+        "body": "Try before you pay, with a one-time Lifetime option wherever the product runs locally without ongoing server bills."
+      },
+      {
+        "titleLead": "No",
+        "titleEmphasis": "account.",
+        "body": "No lesstk sign-up, no email gate, no cloud vault lock-in. Your purchase lives in your Apple ID via StoreKit."
+      },
+      {
+        "titleLead": "Stays",
+        "titleEmphasis": "local.",
+        "body": "Credentials stay in Apple Keychain; files, photos, and host records live on your devices. Nothing phones home."
+      }
+    ],
+    "finePrint": [
+      "Family Sharing",
+      "Universal Purchase",
+      "No ads",
+      "No trackers",
+      "Refunds via Apple"
+    ]
+  },
+  "letter": {
+    "eyebrow": "04 — A note from the maker",
+    "paragraphs": [
+      "Most apps I open want something from me first — an account, a cloud sync lock-in, a tour of features I didn’t ask for. I just wanted to check a server or shrink a video.",
+      "lesstk is my answer: a small set of native tools built in Swift for the Apple devices I use every day. No growth hacks, no dark patterns. Just the job, done carefully, and a fair price for it.",
+      "AI Server is our first flagship release in review for iPhone and Mac, with more single-purpose tools on the bench. If that’s the kind of software you want on your Dock, join the early access list below."
+    ],
+    "signature": "— lesstk",
+    "subline": "Independent studio · lesstk.app"
+  },
+  "beta": {
+    "eyebrow": "05 — Early access",
+    "heading": "Be first in line.",
+    "headingEmphasis": "Shape what ships.",
+    "summary": "Join the TestFlight beta or get notified when new tools launch. One email per launch — nothing else.",
+    "footnote": "We’ll never share your address. Unsubscribe anytime."
+  },
+  "footerLinks": [
+    { "label": "Apps", "href": "/#apps" },
+    { "label": "AI Server", "href": "/apps/ai-server/" },
+    { "label": "Privacy", "href": "/privacy/" },
+    { "label": "Support", "href": "/support/" },
+    { "label": "hello@lesstk.app", "href": "mailto:hello@lesstk.app" }
+  ]
+}

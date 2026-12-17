@@ -1,0 +1,66 @@
+{
+  "slug": "paper",
+  "order": 4,
+  "featured": false,
+  "name": "Paper",
+  "shortName": "Paper",
+  "category": "PDF toolkit for iPhone, iPad & Mac",
+  "tagline": "Merge, reorder, sign, shrink, redact for real, and OCR PDFs entirely on-device.",
+  "status": "concept",
+  "statusLabel": "In development",
+  "platforms": ["iOS", "iPadOS", "macOS"],
+  "languages": ["English", "简体中文"],
+  "appStoreUrl": "",
+  "pricing": {
+    "model": "one_time",
+    "summary": "Planned as a one-time purchase with a free trial.",
+    "highlights": ["No subscription", "On-device OCR", "Keychain signatures"]
+  },
+  "icon": {
+    "type": "builtin",
+    "variant": "paper"
+  },
+  "preview": {
+    "type": "builtin",
+    "variant": "paper-mac",
+    "captionLeft": "Design preview",
+    "captionRight": "Concept interface"
+  },
+  "pitch": "The ten things you do with PDFs.",
+  "pitchEmphasis": "None of the hundred you don’t.",
+  "summary": "Merge, split, sign, shrink, redact for real, and run OCR on scanned documents — fast, local, and free of subscription traps.",
+  "highlights": [
+    { "lead": "Merge & reorder", "tail": "by dragging pages, not files" },
+    { "lead": "Redact for real", "tail": "— text is removed, not covered" },
+    { "lead": "Sign", "tail": "once, reuse everywhere, stored in Keychain" },
+    { "lead": "OCR", "tail": "scanned documents entirely on-device" }
+  ],
+  "sections": [
+    {
+      "title": "Focused PDF essentials",
+      "items": [
+        "Page-level drag-and-drop workspace for combining contracts, scans, and forms.",
+        "True content redaction and local Vision OCR without uploading sensitive documents to third-party servers."
+      ]
+    }
+  ],
+  "roadmap": [
+    "PDFKit + Vision on-device OCR pipeline",
+    "True redaction & signature vault backed by Apple Keychain"
+  ],
+  "privacy": {
+    "summary": "Documents stay on your device. Signatures are stored in Apple Keychain and OCR uses Apple's on-device Vision framework.",
+    "bullets": [
+      "Zero cloud PDF processing.",
+      "Zero document telemetry."
+    ]
+  },
+  "support": {
+    "faq": [
+      {
+        "q": "Is redaction permanent?",
+        "a": "Yes — Paper is designed to strip redacted text objects from the output PDF rather than merely drawing a black box on top."
+      }
+    ]
+  }
+}

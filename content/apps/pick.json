@@ -1,0 +1,66 @@
+{
+  "slug": "pick",
+  "order": 2,
+  "featured": false,
+  "name": "Pick",
+  "shortName": "Pick",
+  "category": "Photo culling for Mac & iPad",
+  "tagline": "Fast keyboard-first RAW & JPEG culling written straight back to your Photos library.",
+  "status": "concept",
+  "statusLabel": "In development",
+  "platforms": ["macOS", "iPadOS"],
+  "languages": ["English", "简体中文"],
+  "appStoreUrl": "",
+  "pricing": {
+    "model": "one_time",
+    "summary": "Planned as a one-time purchase with a free trial.",
+    "highlights": ["No subscription", "No account required", "100% on-device"]
+  },
+  "icon": {
+    "type": "builtin",
+    "variant": "pick"
+  },
+  "preview": {
+    "type": "builtin",
+    "variant": "pick-mac",
+    "captionLeft": "Design preview · tap P / X on your keyboard",
+    "captionRight": "Concept interface"
+  },
+  "pitch": "Two thousand frames.",
+  "pitchEmphasis": "One coffee.",
+  "summary": "Thousands of shots, one keyboard. Keep, reject, and compare near-duplicates in milliseconds — with RAW previews pre-decoded ahead of your cursor.",
+  "highlights": [
+    { "lead": "Keep or reject", "tail": "without lifting a finger", "keys": ["P", "X"] },
+    { "lead": "Next frame is already there", "tail": "— zero spinners", "keys": ["←", "→"] },
+    { "lead": "Compare", "tail": "near-duplicates side by side", "keys": ["Space"] },
+    { "lead": "RAW + JPEG", "tail": "pairs treated as one photo", "keys": ["⌘", "G"] }
+  ],
+  "sections": [
+    {
+      "title": "Designed for speed",
+      "items": [
+        "Pre-decodes upcoming frames ahead of navigation so stepping through 60-megapixel RAW files stays instant.",
+        "Keyboard-driven triage keeps your hands in place from import to final selection."
+      ]
+    }
+  ],
+  "roadmap": [
+    "Pre-decoding cache for Apple silicon",
+    "Side-by-side loupe comparison with synchronized zoom"
+  ],
+  "privacy": {
+    "summary": "Pick reads and updates your local photo library on-device. No photos or metadata ever leave your Mac or iPad.",
+    "bullets": [
+      "Zero cloud uploads or AI training on your images.",
+      "Zero accounts or analytics."
+    ]
+  },
+  "support": {
+    "faq": [
+      {
+        "q": "When will Pick enter TestFlight?",
+        "a": "Pick is currently in early design and development. Leave your email in the early access section on the homepage to get notified."
+      }
+    ]
+  }
+}

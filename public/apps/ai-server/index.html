@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Server — lesstk</title>
+<meta name="description" content="SSH, SFTP, live host monitoring, and BYOK AI diagnostics for iPhone &amp; Mac.">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/apps/ai-server/">
+<meta property="og:title" content="AI Server — lesstk">
+<meta property="og:description" content="SSH, SFTP, live host monitoring, and BYOK AI diagnostics for iPhone &amp; Mac.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/apps/ai-server/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r">
+      <a class="l" href="/#apps" aria-current="page">Apps</a>
+      <a class="l" href="/#details">Details</a>
+      <a class="l" href="/#promise">Pricing</a>
+      <a class="l" href="/#letter">About</a>
+      <a class="l" href="/support/">Support</a>
+      <a class="btn" href="/#beta">Join the beta <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<header class="sub-hero">
+  <div class="container">
+    <div class="breadcrumb mono">
+      <a href="/">lesstk</a><span>/</span><a href="/#apps">Apps</a><span>/</span><span>AI Server</span>
+    </div>
+    <div class="sub-head">
+      <div>
+        <span class="status-pill in_review mono">In App Store Review</span>
+        <div class="sub-title-row">
+          <div class="icon shell" aria-hidden="true">&gt;<b>_</b></div>
+          <h1>AI Server</h1>
+        </div>
+        <p class="sub-lede">Your servers, without the anxiety.</p>
+        <p class="sub-summary">Built in Swift 6 and SwiftUI. Direct SSH2 connections, interactive Mac PTY tabs and splits, SFTP v3 transfers, real-time host and Docker monitoring, and an optional BYOK AI SRE assistant guarded by deterministic L0–L3 approvals.</p>
+        <div class="app-actions" style="margin-top:28px">
+          <a class="btn big" href="/#beta">Request TestFlight / launch alert <span class="arr">→</span></a>
+          <a class="link" href="/privacy/">Privacy &amp; data handling</a>
+        </div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-row"><span>Category</span><b>SSH, Server Monitoring &amp; AI SRE</b></div>
+        <div class="meta-row"><span>Platforms</span><b>iOS 17+, macOS 14+</b></div>
+        <div class="meta-row"><span>Languages</span><b>English, 简体中文, 繁體中文, 日本語, Español</b></div>
+        <div class="meta-row"><span>Pricing</span><b>Free for up to 2 servers. AI Server Pro unlocks unlimited hosts and all advanced SRE skills via Monthly, Annual, or one-time Lifetime purchase.</b></div>
+        <div class="meta-row"><span>Highlights</span><b>Universal Purchase (iOS &amp; macOS) · Family Sharing supported · StoreKit 2 native billing · BYOK — bring your own API key or local Ollama</b></div>
+      </div>
+    </div>
+
+    <div class="stage" style="margin-top:56px;padding:0">
+      <div class="win dark">
+  <div class="bar">
+    <div class="lights"><i></i><i></i><i></i></div>
+    <div class="t">AI Server — deploy@prod-web-01</div>
+    <div class="r mono"><span>SFTP</span><span>Docker</span><span>⌘T</span></div>
+  </div>
+  <div class="shell">
+    <aside class="side">
+      <h6>Production</h6>
+      <div class="host on"><span class="d g"></span>prod-web-01<small>22</small></div>
+      <div class="host"><span class="d"></span>prod-web-02<small>22</small></div>
+      <div class="host"><span class="d"></span>db-primary<small>2222</small></div>
+      <h6>Personal</h6>
+      <div class="host"><span class="d"></span>homelab<small>22</small></div>
+      <div class="host"><span class="d"></span>mac-mini<small>22</small></div>
+      <h6>SRE Skills</h6>
+      <div class="host">Host health check</div>
+      <div class="host">Docker diagnosis</div>
+    </aside>
+    <div class="term">
+      <span class="m">Last login: Thu Dec 17 09:12:44 2026 from 10.0.4.12</span><br>
+      <span class="p">deploy@prod-web-01:~$</span> <span class="c">uptime</span><br>
+      &nbsp;13:38:55 up 41 days, 3:02, 1 user, load average: <span class="g">0.21, 0.18, 0.12</span><br>
+      <span class="p">deploy@prod-web-01:~$</span> <span class="c">df -h /</span><br>
+      Filesystem&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Size&nbsp;&nbsp;Used&nbsp;Avail&nbsp;Use%&nbsp;Mounted on<br>
+      /dev/nvme0n1p1&nbsp;&nbsp;158G&nbsp;&nbsp;&nbsp;61G&nbsp;&nbsp;&nbsp;97G&nbsp;&nbsp;<span class="y">39%</span>&nbsp;/<br>
+      <span class="p">deploy@prod-web-01:~$</span> <span class="c">docker ps --format "table {{.Names}}\t{{.Status}}"</span><br>
+      <span class="g">nginx-edge&nbsp;&nbsp;&nbsp;&nbsp;Up 14 days (healthy)</span><br>
+      <span class="p">deploy@prod-web-01:~$</span> <span class="cursor"></span>
+      <div class="verify">
+        <div class="h"><b>✓</b> Host key matches</div>
+        <p>prod-web-01 presented the same ED25519 key you trusted on 3 Nov.</p>
+        <div class="fp">SHA256:pX4v…Qe9L+2mK7bTnR0aW</div>
+        <div class="words">L0–L3 policy · <em>Keychain backed</em></div>
+      </div>
+    </div>
+  </div>
+</div>
+      <div class="caption mono">
+        <span>AI Server for Mac — interface preview</span>
+        <span>In App Store review · sample session</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="sub-sec">
+      <div class="container">
+        <h2>Capabilities <span class="serif">&amp; architecture.</span></h2>
+        <div class="cap-grid">
+          <div class="cap-card">
+                <h3>Direct SSH2, PTY &amp; SFTP</h3>
+                <ul><li>Native SSH2 stack supporting curve25519-sha256, aes128/256-gcm, and OpenSSH bcrypt_pbkdf encrypted private keys.</li><li>macOS interactive PTY terminal with multi-tab sessions, split panes, window-size sync, IME input, and ANSI/VT sequences — isolated from AI tool execution.</li><li>SFTP v3 file browser with Finder drag-and-drop upload, SHA-256 verification, and overwrite protection, plus safe remote text editing (128 KiB limit, automatic backup, and line-level diff preview).</li></ul>
+              </div>
+          <div class="cap-card">
+                <h3>Zero-Noise Server &amp; Docker Workbench</h3>
+                <ul><li>Read-only host monitoring (CPU, load, memory/swap, disk IO, and network rates) collected directly over SSH without needing an LLM configured.</li><li>Docker workbench for inspecting containers, live stats, logs, images, volumes, networks, and Compose status with L1/L2 confirmation before state changes.</li><li>Live systemd services, processes, and listening ports panel, plus macOS menu bar polling for connected hosts.</li></ul>
+              </div>
+          <div class="cap-card">
+                <h3>BYOK AI SRE &amp; Deterministic Guardrails</h3>
+                <ul><li>Bring your own OpenAI, Claude, DeepSeek, Qwen, OpenAI-compatible endpoint, or local Ollama on macOS.</li><li>32 parameterized built-in tools and 12 read-only SRE inspection skills, plus a SKILL.md studio for custom workflows.</li><li>L0–L3 permission policy enforced in Swift code outside the prompt, with 15-minute single-use SHA-256 approval tickets and post-change verification.</li></ul>
+              </div>
+        </div>
+      </div>
+    </section>
+
+<section class="sub-sec">
+  <div class="container">
+    <div class="info-grid">
+      <div class="info-box">
+        <h3>Privacy &amp; local security</h3>
+        <p>AI Server connects directly from your device to your SSH hosts. Server lists, session history, and inspection reports stay in local SQLite storage; passwords, private keys, passphrases, and API keys are stored only in Apple Keychain.</p>
+        <ul><li>Diagnostic data sharing is off by default and strictly scoped per model configuration.</li><li>Secrets and sensitive tokens are scrubbed locally by SecretRedactor before any optional LLM request.</li><li>Zero lesstk accounts, zero intermediate proxy servers, and zero third-party analytics or ad SDKs.</li></ul>
+      </div>
+      <div class="info-box">
+        <h3>What’s next</h3>
+        <p>Planned work — never shipped or marketed as live until verified on real devices.</p>
+        <ul><li>Real multi-host sleep/wake continuity &amp; App Store release verification</li><li>Bastion / ProxyJump and SSH local/remote port forwarding</li><li>Lightweight read-only MySQL &amp; Redis health dashboard over existing SSH tunnels</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sub-sec" style="border-bottom:0">
+      <div class="container">
+        <h2>Questions <span class="serif">&amp; support.</span></h2>
+        <div class="faq-list">
+          <div class="faq-item"><h4>Do I need an AI API key to use AI Server?</h4><p>No. SSH terminal, SFTP, host metrics, Docker, systemd, processes, and ports work completely offline from any LLM provider.</p></div>
+          <div class="faq-item"><h4>Which AI providers are supported?</h4><p>OpenAI, Claude, DeepSeek, Qwen, OpenAI-compatible endpoints, and local Ollama on macOS. You bring your own key or local model.</p></div>
+          <div class="faq-item"><h4>Does Pro work on both iPhone and Mac?</h4><p>Yes. AI Server uses Universal Purchase across iOS and macOS with Family Sharing supported via StoreKit 2.</p></div>
+        </div>
+        <div style="margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+          <a class="btn" href="mailto:hello@lesstk.app?subject=AI%20Server%20support">Email support <span class="arr">→</span></a>
+          <a class="link" href="/privacy/">Privacy policy</a>
+          <a class="link" href="/#apps">Back to all apps</a>
+        </div>
+      </div>
+    </section>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <ul>
+        <li><a href="/#apps">Apps</a></li>
+        <li><a href="/apps/ai-server/">AI Server</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/support/">Support</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+      </ul>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Designed and built on a Mac</span></div>
+  </div>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

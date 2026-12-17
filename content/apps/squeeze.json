@@ -1,0 +1,66 @@
+{
+  "slug": "squeeze",
+  "order": 3,
+  "featured": false,
+  "name": "Squeeze",
+  "shortName": "Squeeze",
+  "category": "Video compression for iPhone & Mac",
+  "tagline": "Drop a clip, target a file size, and encode with Apple silicon HEVC on-device.",
+  "status": "concept",
+  "statusLabel": "In development",
+  "platforms": ["iOS", "macOS"],
+  "languages": ["English", "简体中文"],
+  "appStoreUrl": "",
+  "pricing": {
+    "model": "one_time",
+    "summary": "Planned as a one-time purchase with a free trial.",
+    "highlights": ["No subscription", "Share sheet native", "100% on-device"]
+  },
+  "icon": {
+    "type": "builtin",
+    "variant": "squeeze"
+  },
+  "preview": {
+    "type": "builtin",
+    "variant": "squeeze-iphone",
+    "captionLeft": "Design preview · numbers illustrative",
+    "captionRight": "Concept interface"
+  },
+  "pitch": "Pick a size.",
+  "pitchEmphasis": "We’ll handle the codecs.",
+  "summary": "Drop a clip, choose where it needs to fit, done. Hardware HEVC encoding on Apple silicon right from the Photos Share sheet.",
+  "highlights": [
+    { "lead": "Target a size", "tail": ", not a bitrate — “fits in Mail” is a setting" },
+    { "lead": "Hardware HEVC", "tail": "on Apple silicon, directly from the Share sheet" },
+    { "lead": "HDR, location, dates", "tail": "kept — or stripped, your call" },
+    { "lead": "Never uploaded.", "tail": "Your video doesn’t leave the device" }
+  ],
+  "sections": [
+    {
+      "title": "Built around outcomes",
+      "items": [
+        "Presets for Mail, Messages, and custom byte targets instead of arcane CRF sliders.",
+        "Explicit toggle for preserving or stripping location and camera metadata before sharing."
+      ]
+    }
+  ],
+  "roadmap": [
+    "iOS Share Extension prototype",
+    "Batch drop window for macOS"
+  ],
+  "privacy": {
+    "summary": "All video transcoding runs locally using Apple hardware encoders. Your clips never leave your device.",
+    "bullets": [
+      "Zero server uploads.",
+      "Optional metadata stripping before export."
+    ]
+  },
+  "support": {
+    "faq": [
+      {
+        "q": "Does Squeeze upload videos to compress them?",
+        "a": "Never. Everything runs locally on your iPhone, iPad, or Mac using Apple silicon media engines."
+      }
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "slug": "ai-server",
+  "order": 1,
+  "featured": true,
+  "name": "AI Server",
+  "shortName": "AI Server",
+  "category": "SSH, Server Monitoring & AI SRE",
+  "tagline": "SSH, SFTP, live host monitoring, and BYOK AI diagnostics for iPhone & Mac.",
+  "status": "in_review",
+  "statusLabel": "In App Store Review",
+  "platforms": ["iOS 17+", "macOS 14+"],
+  "languages": ["English", "简体中文", "繁體中文", "日本語", "Español"],
+  "appStoreUrl": "",
+  "pricing": {
+    "model": "freemium_with_lifetime",
+    "summary": "Free for up to 2 servers. AI Server Pro unlocks unlimited hosts and all advanced SRE skills via Monthly, Annual, or one-time Lifetime purchase.",
+    "highlights": [
+      "Universal Purchase (iOS & macOS)",
+      "Family Sharing supported",
+      "StoreKit 2 native billing",
+      "BYOK — bring your own API key or local Ollama"
+    ]
+  },
+  "icon": {
+    "type": "builtin",
+    "variant": "shell"
+  },
+  "preview": {
+    "type": "builtin",
+    "variant": "ai-server-mac",
+    "captionLeft": "AI Server for Mac — interface preview",
+    "captionRight": "In App Store review · sample session"
+  },
+  "pitch": "Your servers,",
+  "pitchEmphasis": "without the anxiety.",
+  "summary": "Built in Swift 6 and SwiftUI. Direct SSH2 connections, interactive Mac PTY tabs and splits, SFTP v3 transfers, real-time host and Docker monitoring, and an optional BYOK AI SRE assistant guarded by deterministic L0–L3 approvals.",
+  "highlights": [
+    { "lead": "Native SSH2 & PTY", "tail": "with TOFU host-key verification and OpenSSH private keys", "keys": ["⌘", "T"] },
+    { "lead": "Keychain & SQLite WAL", "tail": "— passwords, keys, and API tokens never touch logs or prompts" },
+    { "lead": "Live metrics & Docker", "tail": "plus systemd, processes, and ports — works without any AI configured", "keys": ["⌘", "5"] },
+    { "lead": "BYOK AI SRE + 12 skills", "tail": "with 32 parameterized tools and single-use SHA-256 approvals", "keys": ["⇧", "⌘", "A"] }
+  ],
+  "sections": [
+    {
+      "title": "Direct SSH2, PTY & SFTP",
+      "items": [
+        "Native SSH2 stack supporting curve25519-sha256, aes128/256-gcm, and OpenSSH bcrypt_pbkdf encrypted private keys.",
+        "macOS interactive PTY terminal with multi-tab sessions, split panes, window-size sync, IME input, and ANSI/VT sequences — isolated from AI tool execution.",
+        "SFTP v3 file browser with Finder drag-and-drop upload, SHA-256 verification, and overwrite protection, plus safe remote text editing (128 KiB limit, automatic backup, and line-level diff preview)."
+      ]
+    },
+    {
+      "title": "Zero-Noise Server & Docker Workbench",
+      "items": [
+        "Read-only host monitoring (CPU, load, memory/swap, disk IO, and network rates) collected directly over SSH without needing an LLM configured.",
+        "Docker workbench for inspecting containers, live stats, logs, images, volumes, networks, and Compose status with L1/L2 confirmation before state changes.",
+        "Live systemd services, processes, and listening ports panel, plus macOS menu bar polling for connected hosts."
+      ]
+    },
+    {
+      "title": "BYOK AI SRE & Deterministic Guardrails",
+      "items": [
+        "Bring your own OpenAI, Claude, DeepSeek, Qwen, OpenAI-compatible endpoint, or local Ollama on macOS.",
+        "32 parameterized built-in tools and 12 read-only SRE inspection skills, plus a SKILL.md studio for custom workflows.",
+        "L0–L3 permission policy enforced in Swift code outside the prompt, with 15-minute single-use SHA-256 approval tickets and post-change verification."
+      ]
+    }
+  ],
+  "roadmap": [
+    "Real multi-host sleep/wake continuity & App Store release verification",
+    "Bastion / ProxyJump and SSH local/remote port forwarding",
+    "Lightweight read-only MySQL & Redis health dashboard over existing SSH tunnels"
+  ],
+  "privacy": {
+    "summary": "AI Server connects directly from your device to your SSH hosts. Server lists, session history, and inspection reports stay in local SQLite storage; passwords, private keys, passphrases, and API keys are stored only in Apple Keychain.",
+    "bullets": [
+      "Diagnostic data sharing is off by default and strictly scoped per model configuration.",
+      "Secrets and sensitive tokens are scrubbed locally by SecretRedactor before any optional LLM request.",
+      "Zero lesstk accounts, zero intermediate proxy servers, and zero third-party analytics or ad SDKs."
+    ]
+  },
+  "support": {
+    "faq": [
+      {
+        "q": "Do I need an AI API key to use AI Server?",
+        "a": "No. SSH terminal, SFTP, host metrics, Docker, systemd, processes, and ports work completely offline from any LLM provider."
+      },
+      {
+        "q": "Which AI providers are supported?",
+        "a": "OpenAI, Claude, DeepSeek, Qwen, OpenAI-compatible endpoints, and local Ollama on macOS. You bring your own key or local model."
+      },
+      {
+        "q": "Does Pro work on both iPhone and Mac?",
+        "a": "Yes. AI Server uses Universal Purchase across iOS and macOS with Family Sharing supported via StoreKit 2."
+      }
+    ]
+  }
+}

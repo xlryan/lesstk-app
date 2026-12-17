@@ -1,0 +1,60 @@
+{
+  "brand": "lesstk",
+  "domain": "https://lesstk.app",
+  "generatedAt": "2026-12-17",
+  "apps": [
+    {
+      "slug": "ai-server",
+      "name": "AI Server",
+      "category": "SSH, Server Monitoring & AI SRE",
+      "status": "in_review",
+      "statusLabel": "In App Store Review",
+      "platforms": [
+        "iOS 17+",
+        "macOS 14+"
+      ],
+      "url": "https://lesstk.app/apps/ai-server/",
+      "appStoreUrl": null
+    },
+    {
+      "slug": "pick",
+      "name": "Pick",
+      "category": "Photo culling for Mac & iPad",
+      "status": "concept",
+      "statusLabel": "In development",
+      "platforms": [
+        "macOS",
+        "iPadOS"
+      ],
+      "url": "https://lesstk.app/apps/pick/",
+      "appStoreUrl": null
+    },
+    {
+      "slug": "squeeze",
+      "name": "Squeeze",
+      "category": "Video compression for iPhone & Mac",
+      "status": "concept",
+      "statusLabel": "In development",
+      "platforms": [
+        "iOS",
+        "macOS"
+      ],
+      "url": "https://lesstk.app/apps/squeeze/",
+      "appStoreUrl": null
+    },
+    {
+      "slug": "paper",
+      "name": "Paper",
+      "category": "PDF toolkit for iPhone, iPad & Mac",
+      "status": "concept",
+      "statusLabel": "In development",
+      "platforms": [
+        "iOS",
+        "iPadOS",
+        "macOS"
+      ],
+      "url": "https://lesstk.app/apps/paper/",
+      "appStoreUrl": null
+    }
+  ]
+}
