@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lesstk — Less talk. Just tools.</title>
+<meta name="description" content="Small, deliberate apps for iPhone, iPad and Mac. Each does one job, beautifully.">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F0E9; --paper-2:#EAE6DC; --card:#FBFAF6;
+  --ink:#141312; --ink-2:#6B665E; --ink-3:#A39D92;
+  --line:rgba(20,19,18,.12);
+  --signal:#FF4A1C;
+  --night:#0F0E0D;
+  /* SF Pro on Apple devices — the platform we build for */
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter Tight","PingFang SC",system-ui,sans-serif;
+  --serif:"Instrument Serif","New York","Times New Roman","Songti SC",serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,monospace;
+  --ease:cubic-bezier(.7,0,.2,1);
+  --out:cubic-bezier(.16,1,.3,1);
+  --pad:clamp(20px,5vw,72px);
+  --max:1320px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;font-feature-settings:"ss01","cv11"}
+::selection{background:var(--signal);color:#fff}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.container{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.serif{font-family:var(--serif);font-weight:400}
+kbd{font-family:var(--sans);font-size:12px;font-weight:600;display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:6px;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 0 var(--line);color:var(--ink)}
+
+/* ---------------- nav ---------------- */
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 78%,transparent);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border-bottom:1px solid transparent;transition:border-color .4s}
+nav.scrolled{border-bottom-color:var(--line)}
+nav .container{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:18px;letter-spacing:-.035em}
+.logo-mark{width:22px;height:22px;border-radius:6px;background:var(--ink);position:relative}
+.logo-mark::before{content:"";position:absolute;left:5px;right:5px;top:10px;height:2px;background:var(--paper);border-radius:1px}
+.logo-mark::after{content:"";position:absolute;right:4px;bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--signal)}
+.logo i{font-style:normal;color:var(--signal)}
+.nav-r{display:flex;align-items:center;gap:30px;font-size:14px}
+.nav-r a.l{color:var(--ink-2);transition:color .3s}
+.nav-r a.l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:99px;background:var(--ink);color:var(--paper);font-size:14px;font-weight:500;border:0;cursor:pointer;transition:transform .3s var(--out),background .3s}
+.btn:hover{background:#000;transform:translateY(-1px)}
+.btn.big{height:52px;padding:0 26px;font-size:16px}
+.btn .arr{transition:transform .35s var(--out)}
+.btn:hover .arr{transform:translateX(3px)}
+.link{font-size:16px;color:var(--ink-2);border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .3s,border-color .3s}
+.link:hover{color:var(--ink);border-color:var(--ink)}
+
+/* ---------------- hero ---------------- */
+.hero{padding:clamp(56px,9vw,128px) 0 0;text-align:center}
+.eyebrow{color:var(--ink-2);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before,.eyebrow::after{content:"";width:28px;height:1px;background:var(--line)}
+.word{font-weight:800;font-size:clamp(72px,15vw,232px);letter-spacing:-.06em;line-height:1;white-space:nowrap;margin:clamp(20px,3vw,36px) 0 0;cursor:pointer;user-select:none;font-family:"Inter Tight",var(--sans)}
+.word span{display:inline-block;vertical-align:top;line-height:1}
+.word .x{position:relative;overflow:hidden;max-width:1em;transition:max-width 1s var(--ease),opacity .7s var(--ease)}
+.word .x::after{content:"";position:absolute;left:-6%;right:-6%;top:55%;height:.06em;background:var(--signal);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.word .sp{width:.2em}
+.word.strike .x::after{transform:scaleX(1)}
+.word.strike .x:nth-child(8)::after{transition-delay:.1s}
+.word.strike .x:nth-child(9)::after{transition-delay:.2s}
+.word.gone .x{max-width:0;opacity:0}
+.word .period{color:var(--signal);transform:scale(0);transform-origin:50% 85%;transition:transform .7s cubic-bezier(.3,1.5,.5,1) .55s}
+.word.gone .period{transform:scale(1)}
+.hero h1.tag{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,52px);letter-spacing:-.01em;line-height:1.05;margin-top:clamp(12px,1.6vw,20px)}
+.hero h1.tag em{color:var(--ink-2)}
+.hero p.lede{font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:var(--ink-2);max-width:40ch;margin:20px auto 0}
+.hero-cta{display:flex;gap:24px;align-items:center;justify-content:center;margin-top:34px;flex-wrap:wrap}
+
+/* product stage */
+.stage{position:relative;margin:clamp(56px,7vw,96px) auto 0;max-width:1120px;padding:0 var(--pad)}
+.stage::before{content:"";position:absolute;inset:8% 0 -6%;background:radial-gradient(60% 55% at 50% 45%,rgba(255,74,28,.10),transparent 70%),radial-gradient(40% 40% at 20% 70%,rgba(120,110,95,.12),transparent 70%);filter:blur(10px);z-index:-1}
+.caption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--ink-3);margin-top:18px;padding:0 4px}
+
+/* ---------- mac window ---------- */
+.win{border-radius:12px;overflow:hidden;text-align:left;position:relative;
+  box-shadow:0 0 0 .5px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.08) inset,0 50px 100px -30px rgba(40,30,20,.45),0 30px 60px -30px rgba(0,0,0,.35)}
+.win.dark{background:#1E1D1C;color:#E9E5DD}
+.win.light{background:#FCFBF8;color:var(--ink)}
+.bar{height:44px;display:flex;align-items:center;gap:8px;padding:0 16px;position:relative}
+.win.dark .bar{background:#262524;border-bottom:1px solid #000}
+.win.light .bar{background:#F2EFE8;border-bottom:1px solid var(--line)}
+.lights{display:flex;gap:8px}
+.lights i{width:12px;height:12px;border-radius:50%;background:#FF5F57;box-shadow:0 0 0 .5px rgba(0,0,0,.2) inset}
+.lights i:nth-child(2){background:#FEBC2E}.lights i:nth-child(3){background:#28C840}
+.bar .t{position:absolute;left:50%;transform:translateX(-50%);font-size:13px;font-weight:600;opacity:.85;white-space:nowrap}
+.bar .r{margin-left:auto;display:flex;gap:14px;opacity:.55;font-size:12px}
+
+/* Shell */
+.shell{display:grid;grid-template-columns:220px 1fr;height:clamp(380px,44vw,520px)}
+.side{background:#191817;border-right:1px solid #000;padding:14px 10px;font-size:13px}
+.side h6{font-size:10.5px;font-weight:600;color:#7C766C;letter-spacing:.06em;text-transform:uppercase;padding:10px 10px 6px}
+.host{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:7px;color:#CFCAC0}
+.host.on{background:rgba(255,255,255,.07);color:#fff}
+.host .d{width:7px;height:7px;border-radius:50%;background:#4A4743}
+.host .d.g{background:#3DD68C;box-shadow:0 0 8px rgba(61,214,140,.6)}
+.host small{margin-left:auto;color:#6F6A62;font-family:var(--mono);font-size:10.5px}
+.term{padding:18px 22px;font-family:var(--mono);font-size:12.5px;line-height:1.7;color:#D8D3C9;overflow:hidden;position:relative}
+.term .p{color:#FF8A5C}.term .c{color:#fff}.term .m{color:#7C766C}.term .g{color:#3DD68C}.term .y{color:#F5C46B}
+.cursor{display:inline-block;width:8px;height:15px;background:#FF8A5C;vertical-align:-3px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.verify{position:absolute;right:22px;bottom:22px;width:300px;background:rgba(40,39,37,.86);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:16px;font-family:var(--sans);box-shadow:0 20px 40px -10px rgba(0,0,0,.6)}
+.verify .h{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#fff}
+.verify .h b{width:18px;height:18px;border-radius:50%;background:#3DD68C;display:grid;place-items:center;color:#06301C;font-size:11px}
+.verify p{font-size:12px;color:#A39D92;margin-top:6px;line-height:1.45}
+.verify .fp{font-family:var(--mono);font-size:11px;color:#E9E5DD;background:rgba(0,0,0,.3);border-radius:6px;padding:8px 10px;margin-top:10px;line-height:1.6;word-break:break-all}
+.verify .words{margin-top:8px;font-size:12px;color:#E9E5DD}
+.verify .words em{font-style:normal;color:#F5C46B}
+
+/* ---------------- section frame ---------------- */
+section{padding:clamp(96px,12vw,176px) 0}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(48px,6vw,88px)}
+.sec-head h2{font-size:clamp(40px,5.2vw,80px);font-weight:700;letter-spacing:-.045em;line-height:1}
+.sec-head h2 .serif{font-style:italic;letter-spacing:-.02em;color:var(--ink-2)}
+.sec-head p{color:var(--ink-2);font-size:18px;line-height:1.55;max-width:42ch;justify-self:end}
+.idx{color:var(--ink-3);display:block;margin-bottom:22px}
+
+/* ---------------- app chapters ---------------- */
+.chapter{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,96px);align-items:center;padding:clamp(56px,7vw,104px) 0;border-top:1px solid var(--line)}
+.chapter.flip{grid-template-columns:7fr 5fr}
+.chapter.flip .copy{order:2}
+.app-id{display:flex;align-items:center;gap:16px}
+.icon{width:64px;height:64px;border-radius:22.5%;position:relative;overflow:hidden;flex:none;box-shadow:0 0 0 .5px rgba(0,0,0,.15),0 1px 0 rgba(255,255,255,.5) inset,0 12px 24px -12px rgba(0,0,0,.4)}
+.icon.shell{background:linear-gradient(165deg,#34322F,#0F0E0D);display:grid;place-items:center;color:#fff;font-family:var(--mono);font-size:22px;font-weight:500}
+.icon.shell b{color:var(--signal);font-weight:500}
+.icon.pick{background:linear-gradient(165deg,#FFFFFF,#ECE8DF);display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:12px}
+.icon.pick i{border-radius:3px;background:#D6D0C3}.icon.pick i:nth-child(2){background:var(--signal)}
+.icon.squeeze{background:linear-gradient(165deg,#FF6A3D,#E8360C);display:grid;place-items:center}
+.icon.squeeze i{width:30px;height:20px;border:3px solid #fff;border-radius:5px;position:relative}
+.icon.squeeze i::before,.icon.squeeze i::after{content:"";position:absolute;top:50%;width:8px;height:3px;background:#fff;transform:translateY(-50%)}
+.icon.squeeze i::before{left:-15px}.icon.squeeze i::after{right:-15px}
+.icon.paper{background:linear-gradient(165deg,#3F3D39,#1A1917);display:grid;place-items:center}
+.icon.paper i{width:28px;height:36px;background:#F3F0E9;border-radius:2px;clip-path:polygon(0 0,68% 0,100% 24%,100% 100%,0 100%);position:relative}
+.icon.paper i::after{content:"";position:absolute;left:6px;right:8px;top:16px;height:2px;background:var(--signal);box-shadow:0 5px 0 #8C867B,0 10px 0 #8C867B}
+.app-id h3{font-size:clamp(34px,3.4vw,48px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.app-id .kind{color:var(--ink-2);font-size:15px;margin-top:4px}
+.copy .pitch{font-family:var(--serif);font-size:clamp(28px,2.6vw,38px);line-height:1.12;letter-spacing:-.01em;margin-top:32px;max-width:18ch}
+.copy .pitch em{color:var(--ink-2)}
+.details{list-style:none;margin-top:32px;border-top:1px solid var(--line)}
+.details li{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+.details li b{color:var(--ink);font-weight:600}
+.details .keys{display:flex;gap:4px}
+.meta{display:flex;gap:18px;margin-top:24px;color:var(--ink-3);flex-wrap:wrap}
+.meta .st{color:var(--ink);display:inline-flex;align-items:center;gap:7px}
+.meta .st::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--signal)}
+.mock-cap{color:var(--ink-3);margin-top:14px;text-align:right}
+
+/* Pick mock */
+.pick-ui{display:grid;grid-template-rows:auto 1fr auto;height:clamp(360px,36vw,460px)}
+.pick-tb{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-size:12px;color:var(--ink-2);border-bottom:1px solid var(--line)}
+.pick-tb b{color:var(--ink);font-weight:600}
+.pick-tb .seg{display:flex;background:#ECE8DF;border-radius:7px;padding:2px}
+.pick-tb .seg span{padding:3px 10px;border-radius:5px}.pick-tb .seg span.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.1);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:16px;align-content:start;overflow:hidden}
+.ph{aspect-ratio:3/2;border-radius:4px;position:relative;transition:opacity .4s,filter .4s}
+.ph.rej{opacity:.28;filter:grayscale(1)}
+.ph.sel{outline:2.5px solid var(--signal);outline-offset:2px}
+.ph.keep::after{content:"✓";position:absolute;right:5px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--signal);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center}
+.ph.rej::after{content:"×";position:absolute;right:5px;top:5px;width:16px;height:16px;border-radius:50%;background:#000;color:#fff;font-size:12px;display:grid;place-items:center}
+.g1{background:linear-gradient(180deg,#A9BBC9 0%,#DCD5C6 52%,#5E6A5A 53%,#2F3830 100%)}
+.g2{background:linear-gradient(180deg,#F1C9A0 0%,#E58F6A 40%,#3A2C33 41%,#16141A 100%)}
+.g3{background:linear-gradient(180deg,#C7D3DA 0%,#EEF0EC 60%,#9AA6A4 61%,#63706F 100%)}
+.g4{background:radial-gradient(30% 40% at 60% 40%,#F4E3C1,transparent 70%),linear-gradient(180deg,#2D3440,#121418)}
+.g5{background:linear-gradient(180deg,#8FA5B5 0%,#B9C4C6 45%,#47524A 46%,#7E7660 80%,#5B5444 100%)}
+.g6{background:linear-gradient(160deg,#EDE4D3 0%,#D3C4A9 50%,#9C8A6C 100%)}
+.g7{background:linear-gradient(180deg,#1E2A3A 0%,#4C5D78 50%,#0F151E 51%,#080B10 100%)}
+.g8{background:linear-gradient(180deg,#DCE3E0 0%,#B6C6C2 55%,#2E4A45 56%,#1C2E2B 100%)}
+.pick-ft{display:flex;gap:18px;align-items:center;padding:10px 16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink-2)}
+.pick-ft kbd{height:20px;min-width:20px;font-size:11px}
+.pick-ft .prog{margin-left:auto;display:flex;align-items:center;gap:10px}
+.pick-ft .prog i{display:block;width:120px;height:4px;border-radius:2px;background:#E6E1D6;position:relative;overflow:hidden}
+.pick-ft .prog i::after{content:"";position:absolute;inset:0;width:38%;background:var(--ink)}
+
+/* Squeeze mock (iPhone) */
+.phone-wrap{display:flex;justify-content:center;gap:40px;align-items:center}
+.phone{width:300px;height:620px;border-radius:52px;background:#0B0B0B;padding:11px;box-shadow:0 0 0 1.5px #3A3836,0 0 0 4px #1A1918,0 60px 100px -30px rgba(40,30,20,.5),0 30px 50px -25px rgba(0,0,0,.4);flex:none}
+.screen{width:100%;height:100%;border-radius:42px;background:#F7F5F0;overflow:hidden;position:relative;padding:54px 18px 18px;display:flex;flex-direction:column}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:96px;height:28px;border-radius:20px;background:#000}
+.sbar{position:absolute;top:16px;left:30px;right:26px;display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+.sq-title{font-size:28px;font-weight:700;letter-spacing:-.03em;margin-top:6px}
+.clip{margin-top:16px;border-radius:16px;height:150px;position:relative;overflow:hidden;background:linear-gradient(180deg,#F1C9A0 0%,#E58F6A 45%,#3A2C33 46%,#16141A 100%)}
+.clip .badge{position:absolute;left:10px;bottom:10px;font-size:10.5px;font-weight:600;color:#fff;background:rgba(0,0,0,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:4px 8px;border-radius:6px}
+.clip .badge.r{left:auto;right:10px}
+.fname{display:flex;justify-content:space-between;font-size:12.5px;margin-top:10px;color:var(--ink-2)}
+.fname b{color:var(--ink);font-weight:600}
+.segm{display:grid;grid-template-columns:repeat(3,1fr);background:#E9E5DC;border-radius:10px;padding:3px;margin-top:18px;font-size:12px;font-weight:500;text-align:center}
+.segm span{padding:7px 0;border-radius:8px;color:var(--ink-2)}.segm span.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.result{margin-top:22px;text-align:center}
+.result .from{font-size:12px;color:var(--ink-3);text-decoration:line-through}
+.result .to{font-size:54px;font-weight:700;letter-spacing:-.05em;line-height:1;margin-top:4px;font-variant-numeric:tabular-nums}
+.result .to small{font-size:20px;letter-spacing:-.02em;color:var(--ink-2);margin-left:3px}
+.result .note{font-size:11.5px;color:var(--ink-2);margin-top:6px}
+.slider{height:5px;border-radius:3px;background:#E3DED3;margin:20px 6px 0;position:relative}
+.slider::before{content:"";position:absolute;left:0;top:0;bottom:0;width:22%;background:var(--signal);border-radius:3px}
+.slider::after{content:"";position:absolute;left:22%;top:50%;width:24px;height:24px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 2px 6px rgba(0,0,0,.2),0 0 0 .5px rgba(0,0,0,.08)}
+.sq-btn{margin-top:auto;height:50px;border-radius:14px;background:var(--signal);color:#fff;display:grid;place-items:center;font-weight:600;font-size:16px}
+.sq-side{max-width:220px;font-size:14px;color:var(--ink-2);line-height:1.5}
+.sq-side .n{font-size:44px;font-weight:700;letter-spacing:-.05em;color:var(--ink);line-height:1}
+.sq-side div+div{margin-top:28px}
+
+/* Paper mock */
+.paper-ui{display:grid;grid-template-columns:170px 1fr;height:clamp(340px,34vw,440px)}
+.tools{border-right:1px solid var(--line);padding:14px 10px;font-size:13px;background:#F6F4EF}
+.tools div{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:7px;color:var(--ink-2)}
+.tools div.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.tools div i{width:14px;height:14px;border-radius:4px;border:1.5px solid currentColor;opacity:.6}
+.pages{padding:26px;display:flex;flex-wrap:wrap;gap:22px;align-content:flex-start;position:relative;background:#EEEBE4}
+.pg{width:96px;height:128px;background:#fff;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.12);padding:14px 12px;position:relative}
+.pg i{display:block;height:3px;background:#DCD7CD;border-radius:2px;margin-bottom:6px}
+.pg i:first-child{width:60%;height:6px;background:#BDB6A8;margin-bottom:10px}
+.pg i:nth-child(3){width:85%}.pg i:nth-child(5){width:70%}
+.pg span{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:10.5px;color:var(--ink-3)}
+.pg.drag{transform:rotate(-4deg) translate(10px,-14px);box-shadow:0 24px 40px -12px rgba(0,0,0,.35);z-index:2}
+.pg.gap{background:transparent;box-shadow:none;border:2px dashed rgba(255,74,28,.5)}
+.pg.red i:nth-child(4){background:#141312;height:7px}
+
+/* ---------------- details (night) ---------------- */
+.night{background:var(--night);color:#ECE8E0}
+.night .sec-head h2 .serif,.night .sec-head p,.night .idx{color:#8C867B}
+.craft{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:20px;overflow:hidden}
+.craft div{background:var(--night);padding:clamp(28px,3vw,44px);min-height:240px;display:flex;flex-direction:column;transition:background .5s}
+.craft div:hover{background:#171615}
+.craft .mono{color:var(--signal)}
+.craft h4{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.25;margin-top:auto;padding-top:40px}
+.craft p{color:#8C867B;font-size:15px;line-height:1.55;margin-top:10px}
+
+/* ---------------- promise ---------------- */
+.promise{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pr{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(28px,3vw,40px);box-shadow:0 1px 0 #fff inset}
+.pr .big{font-size:clamp(40px,4vw,56px);font-weight:700;letter-spacing:-.05em;line-height:1}
+.pr .big em{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--signal);letter-spacing:-.02em}
+.pr p{color:var(--ink-2);font-size:16px;line-height:1.55;margin-top:18px}
+.fine{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;color:var(--ink-2);margin-top:36px}
+.fine span::before{content:"✓ ";color:var(--signal)}
+
+/* ---------------- letter ---------------- */
+.letter{max-width:720px;margin:0 auto}
+.letter .mono{color:var(--ink-3)}
+.letter p{font-family:var(--serif);font-size:clamp(23px,2.1vw,29px);line-height:1.42;margin-top:26px}
+.letter p:first-of-type::first-letter{float:left;font-size:4.1em;line-height:.82;padding:6px 10px 0 0;color:var(--signal)}
+.sign{margin-top:44px;display:flex;align-items:center;gap:16px}
+.sign .sig{font-family:var(--serif);font-style:italic;font-size:40px;letter-spacing:-.02em;line-height:1}
+.sign small{display:block;color:var(--ink-3);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
+
+/* ---------------- beta ---------------- */
+.beta{background:var(--paper-2);border-radius:28px;padding:clamp(48px,7vw,104px) var(--pad);text-align:center;position:relative;overflow:hidden}
+.beta h2{font-size:clamp(40px,5.4vw,84px);font-weight:700;letter-spacing:-.05em;line-height:1}
+.beta h2 .serif{font-style:italic;color:var(--ink-2);letter-spacing:-.02em}
+.beta p{color:var(--ink-2);font-size:18px;margin-top:18px}
+.form{display:flex;gap:8px;max-width:480px;margin:36px auto 0;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px;box-shadow:0 10px 30px -15px rgba(0,0,0,.2)}
+.form input{flex:1;border:0;background:transparent;padding:0 18px;font-size:16px;outline:none;min-width:0}
+.form input::placeholder{color:var(--ink-3)}
+.form .btn{height:46px}
+.beta .small{font-size:13px;color:var(--ink-3);margin-top:16px}
+.picker{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.picker label{cursor:pointer}
+.picker input{display:none}
+.picker span{display:inline-block;padding:8px 14px;border-radius:99px;border:1px solid var(--line);font-size:14px;color:var(--ink-2);transition:all .3s}
+.picker input:checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* ---------------- footer ---------------- */
+footer{padding:80px 0 36px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+.foot .sig2{font-weight:800;font-size:clamp(64px,10vw,150px);letter-spacing:-.065em;line-height:.8;font-family:"Inter Tight",var(--sans)}
+.foot .sig2 i{font-style:normal;color:var(--signal)}
+.foot ul{list-style:none;display:flex;gap:28px;color:var(--ink-2);font-size:14px}
+.foot ul a:hover{color:var(--ink)}
+.copyline{display:flex;justify-content:space-between;color:var(--ink-3);margin-top:40px;padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap;gap:10px}
+
+/* ---------------- reveal ---------------- */
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1.1s var(--out),transform 1.1s var(--out)}
+.rv.in{opacity:1;transform:none}
+.stage.rv{transform:translateY(60px) scale(.97)}
+.stage.rv.in{transform:none}
+
+/* ---------------- responsive ---------------- */
+@media (max-width:980px){
+  .nav-r a.l{display:none}
+  .sec-head{grid-template-columns:1fr}
+  .sec-head p{justify-self:start}
+  .chapter,.chapter.flip{grid-template-columns:1fr}
+  .chapter.flip .copy{order:0}
+  .craft,.promise{grid-template-columns:1fr}
+  .shell{grid-template-columns:1fr}
+  .side{display:none}
+  .verify{position:relative;right:auto;bottom:auto;width:auto;margin-top:16px}
+  .term{height:auto}
+  .shell{height:auto}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .paper-ui{grid-template-columns:1fr}
+  .tools{display:none}
+  .sq-side{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .rv,.stage.rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="#top" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r">
+      <a class="l" href="#apps">Apps</a>
+      <a class="l" href="#details">Details</a>
+      <a class="l" href="#promise">Pricing</a>
+      <a class="l" href="#letter">About</a>
+      <a class="btn" href="#beta">Join the beta <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="container">
+    <span class="eyebrow mono">Independent apps for iPhone, iPad &amp; Mac</span>
+    <div class="word" id="word" aria-hidden="true" title="Click to replay">
+      <span>l</span><span>e</span><span>s</span><span>s</span><span class="x sp">&nbsp;</span><span>t</span><span class="x">a</span><span class="x">l</span><span>k</span><span class="period">.</span>
+    </div>
+    <h1 class="tag">Less talk. <em>Just tools.</em></h1>
+    <p class="lede">Small, deliberate apps that each do one job — fast, private, and unmistakably native.</p>
+    <div class="hero-cta">
+      <a class="btn big" href="#beta">Get early access <span class="arr">→</span></a>
+      <a class="link" href="#apps">See the apps</a>
+    </div>
+  </div>
+
+  <div class="stage rv">
+    <div class="win dark">
+      <div class="bar">
+        <div class="lights"><i></i><i></i><i></i></div>
+        <div class="t">deploy@prod-web-01</div>
+        <div class="r mono"><span>SFTP</span><span>⌘T</span></div>
+      </div>
+      <div class="shell">
+        <aside class="side">
+          <h6>Production</h6>
+          <div class="host on"><span class="d g"></span>prod-web-01<small>22</small></div>
+          <div class="host"><span class="d"></span>prod-web-02<small>22</small></div>
+          <div class="host"><span class="d"></span>db-primary<small>2222</small></div>
+          <h6>Personal</h6>
+          <div class="host"><span class="d"></span>homelab<small>22</small></div>
+          <div class="host"><span class="d"></span>raspberry-pi<small>22</small></div>
+          <h6>Snippets</h6>
+          <div class="host">tail nginx errors</div>
+          <div class="host">disk usage</div>
+        </aside>
+        <div class="term">
+<span class="m">Last login: Thu Dec 17 09:12:44 2026 from 10.0.4.12</span><br>
+<span class="p">deploy@prod-web-01:~$</span> <span class="c">uptime</span><br>
+&nbsp;13:38:55 up 41 days, 3:02, 1 user, load average: <span class="g">0.21, 0.18, 0.12</span><br>
+<span class="p">deploy@prod-web-01:~$</span> <span class="c">df -h /</span><br>
+Filesystem&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Size&nbsp;&nbsp;Used&nbsp;Avail&nbsp;Use%&nbsp;Mounted on<br>
+/dev/nvme0n1p1&nbsp;&nbsp;158G&nbsp;&nbsp;&nbsp;61G&nbsp;&nbsp;&nbsp;97G&nbsp;&nbsp;<span class="y">39%</span>&nbsp;/<br>
+<span class="p">deploy@prod-web-01:~$</span> <span class="c">systemctl is-active nginx</span><br>
+<span class="g">active</span><br>
+<span class="p">deploy@prod-web-01:~$</span> <span class="cursor"></span>
+          <div class="verify">
+            <div class="h"><b>✓</b> Host key matches</div>
+            <p>prod-web-01 presented the same ED25519 key you trusted on 3 Nov.</p>
+            <div class="fp">SHA256:pX4v…Qe9L+2mK7bTnR0aW</div>
+            <div class="words">Read it aloud: <em>amber · falcon · cedar · ninety</em></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="caption mono"><span>Shell for Mac — design preview</span><span>Interface in development · sample session</span></div>
+  </div>
+</header>
+
+<!-- ================= APPS ================= -->
+<section id="apps">
+  <div class="container">
+    <div class="sec-head">
+      <div><span class="idx mono">01 — The kit</span><h2 class="rv">Four apps. <span class="serif">Each with one job.</span></h2></div>
+      <p class="rv">We’d rather ship four tools that feel inevitable than one app that does everything badly. Every screen below is a working design, not a stock render.</p>
+    </div>
+
+    <!-- Shell is in the hero; here Pick -->
+    <div class="chapter">
+      <div class="copy rv">
+        <div class="app-id"><div class="icon pick" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><h3>Pick</h3><div class="kind">Photo culling for Mac &amp; iPad</div></div></div>
+        <p class="pitch">Two thousand frames. <em>One coffee.</em></p>
+        <ul class="details">
+          <li><span><b>Keep or reject</b> without lifting a finger</span><span class="keys"><kbd>P</kbd><kbd>X</kbd></span></li>
+          <li><span><b>Next frame is already there</b> — no spinners</span><span class="keys"><kbd>←</kbd><kbd>→</kbd></span></li>
+          <li><span><b>Compare</b> near-duplicates side by side</span><span class="keys"><kbd>Space</kbd></span></li>
+          <li><span><b>RAW + JPEG</b> pairs treated as one photo</span><span class="keys"><kbd>⌘</kbd><kbd>G</kbd></span></li>
+        </ul>
+        <div class="meta mono"><span class="st">In development</span><span>macOS · iPadOS</span></div>
+      </div>
+      <div class="rv">
+        <div class="win light">
+          <div class="bar"><div class="lights"><i></i><i></i><i></i></div><div class="t">Iceland — Oct 2026</div></div>
+          <div class="pick-ui">
+            <div class="pick-tb"><span><b>1,284</b> photos · <b>312</b> kept · <b>488</b> rejected</span><span class="seg"><span>All</span><span class="on">Unreviewed</span><span>Kept</span></span></div>
+            <div class="grid" id="pickgrid"></div>
+            <div class="pick-ft"><span><kbd>P</kbd> Keep</span><span><kbd>X</kbd> Reject</span><span><kbd>Space</kbd> Compare</span><span class="prog">62% reviewed <i></i></span></div>
+          </div>
+        </div>
+        <div class="mock-cap mono">Design preview · tap P / X on your keyboard</div>
+      </div>
+    </div>
+
+    <div class="chapter flip">
+      <div class="copy rv">
+        <div class="app-id"><div class="icon squeeze" aria-hidden="true"><i></i></div><div><h3>Squeeze</h3><div class="kind">Video compression for iPhone &amp; Mac</div></div></div>
+        <p class="pitch">Pick a size. <em>We’ll handle the codecs.</em></p>
+        <ul class="details">
+          <li><span><b>Target a size</b>, not a bitrate — “fits in Mail” is a setting</span></li>
+          <li><span><b>Hardware HEVC</b> on Apple silicon, from the Share sheet</span></li>
+          <li><span><b>HDR, location, dates</b> kept — or stripped, your call</span></li>
+          <li><span><b>Never uploaded.</b> Your video doesn’t leave the device</span></li>
+        </ul>
+        <div class="meta mono"><span class="st">In development</span><span>iOS · macOS</span></div>
+      </div>
+      <div class="rv">
+        <div class="phone-wrap">
+          <div class="phone">
+            <div class="screen">
+              <div class="island"></div>
+              <div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
+              <div class="sq-title">Squeeze</div>
+              <div class="clip"><span class="badge">4K · HDR</span><span class="badge r">2:41</span></div>
+              <div class="fname"><b>IMG_4127.MOV</b><span>4.21 GB</span></div>
+              <div class="segm"><span>Mail</span><span class="on">Messages</span><span>Custom</span></div>
+              <div class="result">
+                <div class="from">4.21 GB</div>
+                <div class="to">380<small>MB</small></div>
+                <div class="note">1080p HEVC · HDR kept · estimate</div>
+              </div>
+              <div class="slider"></div>
+              <div class="sq-btn">Squeeze</div>
+            </div>
+          </div>
+          <div class="sq-side">
+            <div><div class="n">1 tap</div>from the Share sheet in Photos</div>
+            <div><div class="n">0 bytes</div>sent to any server, ever</div>
+          </div>
+        </div>
+        <div class="mock-cap mono" style="text-align:center">Design preview · numbers illustrative</div>
+      </div>
+    </div>
+
+    <div class="chapter">
+      <div class="copy rv">
+        <div class="app-id"><div class="icon paper" aria-hidden="true"><i></i></div><div><h3>Paper</h3><div class="kind">PDF toolkit for iPhone, iPad &amp; Mac</div></div></div>
+        <p class="pitch">The ten things you do with PDFs. <em>None of the hundred you don’t.</em></p>
+        <ul class="details">
+          <li><span><b>Merge &amp; reorder</b> by dragging pages, not files</span></li>
+          <li><span><b>Redact for real</b> — text is removed, not covered</span></li>
+          <li><span><b>Sign</b> once, reuse everywhere, stored in Keychain</span></li>
+          <li><span><b>OCR</b> scanned documents entirely on-device</span></li>
+        </ul>
+        <div class="meta mono"><span class="st">In development</span><span>iOS · iPadOS · macOS</span></div>
+      </div>
+      <div class="rv">
+        <div class="win light">
+          <div class="bar"><div class="lights"><i></i><i></i><i></i></div><div class="t">Lease agreement.pdf + 2</div></div>
+          <div class="paper-ui">
+            <div class="tools">
+              <div class="on"><i></i>Merge</div><div><i></i>Split</div><div><i></i>Sign</div><div><i></i>Redact</div><div><i></i>Compress</div><div><i></i>OCR</div>
+            </div>
+            <div class="pages">
+              <div class="pg"><i></i><i></i><i></i><i></i><i></i><i></i><span>1</span></div>
+              <div class="pg"><i></i><i></i><i></i><i></i><i></i><i></i><span>2</span></div>
+              <div class="pg gap"><span>3</span></div>
+              <div class="pg red"><i></i><i></i><i></i><i></i><i></i><i></i><span>4</span></div>
+              <div class="pg drag"><i></i><i></i><i></i><i></i><i></i><i></i><span>ID scan</span></div>
+              <div class="pg"><i></i><i></i><i></i><i></i><i></i><i></i><span>5</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="mock-cap mono">Design preview</div>
+      </div>
+    </div>
+
+    <div class="chapter flip">
+      <div class="copy rv">
+        <div class="app-id"><div class="icon shell" aria-hidden="true">&gt;<b>_</b></div><div><h3>Shell</h3><div class="kind">SSH &amp; SFTP for iPhone, iPad &amp; Mac</div></div></div>
+        <p class="pitch">Your servers, <em>without the anxiety.</em></p>
+        <ul class="details">
+          <li><span><b>Host keys you can read aloud</b> — fingerprints as words</span></li>
+          <li><span><b>Keys and passwords</b> live in Keychain, never in a file</span></li>
+          <li><span><b>Snippets</b> for the commands you always mistype</span><span class="keys"><kbd>⌘</kbd><kbd>K</kbd></span></li>
+          <li><span><b>SFTP</b> that behaves like Finder, drag in and out</span></li>
+        </ul>
+        <div class="meta mono"><span class="st">In development</span><span>iOS · iPadOS · macOS</span></div>
+      </div>
+      <div class="rv" style="display:grid;place-items:center">
+        <div style="font-family:var(--serif);font-size:clamp(28px,3vw,40px);line-height:1.2;color:var(--ink-2);max-width:16ch;text-align:center">
+          “<span style="color:var(--ink)">The same key you trusted on 3 Nov.</span>” <br>is the most reassuring sentence in computing.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DETAILS ================= -->
+<section class="night" id="details">
+  <div class="container">
+    <div class="sec-head">
+      <div><span class="idx mono">02 — The details</span><h2 class="rv">Things nobody asked for. <span class="serif">We did them anyway.</span></h2></div>
+      <p class="rv">Craft is mostly invisible. Here’s some of what goes into an app you’ll never have to think about.</p>
+    </div>
+    <div class="craft">
+      <div class="rv"><span class="mono">Pick</span><h4>The next 40 frames are decoded before you ask.</h4><p>So the arrow key never meets a spinner — even on a 60-megapixel RAW.</p></div>
+      <div class="rv"><span class="mono">Shell</span><h4>Fingerprints you can actually compare.</h4><p>Host keys turn into four words. Read them to a colleague over the phone.</p></div>
+      <div class="rv"><span class="mono">Squeeze</span><h4>“Fits in Mail” is a real setting.</h4><p>You choose where it’s going. We do the bitrate math.</p></div>
+      <div class="rv"><span class="mono">Paper</span><h4>Redaction that can’t be copy-pasted back.</h4><p>The text is removed from the file, not hidden under a black box.</p></div>
+      <div class="rv"><span class="mono">Every app</span><h4>Full keyboard. Real menus. VoiceOver.</h4><p>If it’s on screen, it has a shortcut, a menu item and a label.</p></div>
+      <div class="rv"><span class="mono">Every app</span><h4>Launches in under a second.</h4><p>No login wall, no “what’s new” carousel, no rating prompt on day one.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROMISE ================= -->
+<section id="promise">
+  <div class="container">
+    <div class="sec-head">
+      <div><span class="idx mono">03 — The deal</span><h2 class="rv">Pay for software. <span class="serif">Not for your data.</span></h2></div>
+      <p class="rv">We make money one way: you buy an app you like. That keeps our incentives exactly where yours are.</p>
+    </div>
+    <div class="promise">
+      <div class="pr rv"><div class="big">Pay <em>once.</em></div><p>Each app is a one-time purchase on the App Store. Try it free first. Updates for the version you bought are free.</p></div>
+      <div class="pr rv"><div class="big">No <em>account.</em></div><p>No sign-up, no email, no password to forget. Your purchase lives in your Apple ID, like it should.</p></div>
+      <div class="pr rv"><div class="big">Stays <em>local.</em></div><p>Photos, videos, documents and server keys stay on your devices. iCloud sync only if you turn it on.</p></div>
+    </div>
+    <div class="fine mono rv"><span>Family Sharing</span><span>Universal purchase</span><span>No ads</span><span>No trackers</span><span>Refunds via Apple</span></div>
+  </div>
+</section>
+
+<!-- ================= LETTER ================= -->
+<section id="letter" style="padding-top:0">
+  <div class="container">
+    <div class="letter rv">
+      <span class="mono">04 — A note from the maker</span>
+      <p>Most apps I open want something from me first — an account, a subscription, a tour of their new features. I just wanted to compress a video.</p>
+      <p>lesstk is my answer: a small set of tools I wanted to exist, built natively for the Apple devices I use every day. No growth hacks, no dark patterns. Just the job, done carefully, and a fair price for it.</p>
+      <p>If that sounds like something you’d pay for, I’d love to have you in the beta.</p>
+      <div class="sign">
+        <div><div class="sig">— lesstk</div><small>Independent studio · lesstk.app</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BETA ================= -->
+<section id="beta" style="padding-top:0">
+  <div class="container">
+    <div class="beta rv">
+      <span class="idx mono">05 — Early access</span>
+      <h2>Be first in line. <span class="serif">Shape what ships.</span></h2>
+      <p>Join the TestFlight beta. One email per launch — nothing else.</p>
+      <div class="picker" role="group" aria-label="Apps you're interested in">
+        <label><input type="checkbox" name="app" value="Shell" checked><span>Shell</span></label>
+        <label><input type="checkbox" name="app" value="Pick" checked><span>Pick</span></label>
+        <label><input type="checkbox" name="app" value="Squeeze"><span>Squeeze</span></label>
+        <label><input type="checkbox" name="app" value="Paper"><span>Paper</span></label>
+      </div>
+      <form class="form" id="form">
+        <input type="email" required placeholder="you@example.com" aria-label="Email" id="email">
+        <button class="btn" type="submit">Request access <span class="arr">→</span></button>
+      </form>
+      <div class="small" id="formnote">We’ll never share your address. Unsubscribe with one click.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <ul>
+        <li><a href="#apps">Apps</a></li>
+        <li><a href="#promise">Pricing</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+      </ul>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Designed and built on a Mac</span></div>
+  </div>
+</footer>
+
+<script>
+  // nav border on scroll
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), {passive:true});
+
+  // signature: "less talk" -> "lesstk."
+  const word = document.getElementById('word');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let tm = [];
+  function play(){
+    tm.forEach(clearTimeout); tm = [];
+    word.classList.remove('strike','gone');
+    if (reduce) { word.classList.add('gone'); return; }
+    tm.push(setTimeout(() => word.classList.add('strike'), 1200));
+    tm.push(setTimeout(() => word.classList.add('gone'), 2200));
+  }
+  play();
+  word.addEventListener('click', play);
+
+  // Pick grid — interactive with P / X / arrows
+  const tones = ['g1','g2','g3','g4','g5','g6','g7','g8'];
+  const state = ['keep','rej','keep','','rej','keep','','', '','','','','','',''];
+  const grid = document.getElementById('pickgrid');
+  state.forEach((s,i) => {
+    const d = document.createElement('div');
+    d.className = 'ph ' + tones[(i*3+1)%8] + (s ? ' '+s : '');
+    grid.appendChild(d);
+  });
+  let cur = 6;
+  const cells = [...grid.children];
+  const sel = () => cells.forEach((c,i) => c.classList.toggle('sel', i===cur));
+  sel();
+  addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT') return;
+    const k = e.key.toLowerCase();
+    if (k==='p' || k==='x'){
+      cells[cur].classList.remove('keep','rej');
+      cells[cur].classList.add(k==='p' ? 'keep' : 'rej');
+      cur = Math.min(cur+1, cells.length-1); sel();
+    } else if (e.key==='ArrowRight'){ cur = Math.min(cur+1, cells.length-1); sel(); }
+    else if (e.key==='ArrowLeft'){ cur = Math.max(cur-1, 0); sel(); }
+  });
+  cells.forEach((c,i) => c.addEventListener('click', () => { cur = i; sel(); }));
+
+  // beta form: no backend yet — opens a pre-filled email
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const apps = [...document.querySelectorAll('input[name=app]:checked')].map(i => i.value).join(', ') || 'any';
+    const email = document.getElementById('email').value;
+    location.href = `mailto:hello@lesstk.app?subject=${encodeURIComponent('lesstk beta')}&body=${encodeURIComponent('Email: '+email+'\nInterested in: '+apps)}`;
+    document.getElementById('formnote').textContent = 'Opening your mail app — thanks for your interest.';
+  });
+
+  // reveal
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach((el,i) => { el.style.transitionDelay = (i%3)*80 + 'ms'; io.observe(el); });
+</script>
+</body>
+</html>
