@@ -65,25 +65,24 @@
       {
         "titleLead": "Fair",
         "titleEmphasis": "pricing.",
-        "body": "Try before you pay, with a one-time Lifetime option wherever the product runs locally without ongoing server bills."
+        "body": "Each product page explains what a purchase covers, which devices it supports and whether the price is a one-time payment."
       },
       {
         "titleLead": "No",
         "titleEmphasis": "account.",
-        "body": "No lesstk sign-up, no email gate, no cloud vault lock-in. Your purchase lives in your Apple ID via StoreKit."
+        "body": "No lesstk account required. App Store purchases use your Apple Account. Direct Mac editions use a license key delivered by email."
       },
       {
         "titleLead": "Stays",
         "titleEmphasis": "local.",
-        "body": "Credentials stay in Apple Keychain; files, photos, and host records live on your devices. Nothing phones home."
+        "body": "File sorting and photo comparisons run on your device. Each app’s privacy notes explain what it stores and when it connects to a service."
       }
     ],
     "finePrint": [
-      "Family Sharing",
-      "Universal Purchase",
       "No ads",
       "No trackers",
-      "Refunds via Apple"
+      "App Store refunds via Apple",
+      "Direct purchase terms on each product site"
     ]
   },
   "letter": {

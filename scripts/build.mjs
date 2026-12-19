@@ -252,12 +252,27 @@ function renderHighlightItem(h) {
   return `<li><span><b>${esc(h.lead)}</b>${h.tail ? ` ${esc(h.tail)}` : ''}</span>${keysHtml}</li>`;
 }
 
+function renderProductAction(app, detail = false) {
+  let url, label;
+  if (app.status === 'released' && app.appStoreUrl) {
+    url = app.appStoreUrl;
+    label = detail ? 'Download on the App Store' : 'App Store';
+  } else if (app.productUrl) {
+    url = app.productUrl;
+    label = detail ? 'Visit the ' + app.shortName + ' website' : 'Product site';
+  } else if (detail) {
+    url = '/#beta';
+    label = 'Request TestFlight / launch alert';
+  } else {
+    return '';
+  }
+  const target = url === app.appStoreUrl ? ' target="_blank" rel="noopener"' : '';
+  return `<a class="btn${detail ? ' big' : ''}" href="${esc(url)}"${target}>${esc(label)} <span class="arr">→</span></a>`;
+}
+
 function renderChapter(app, index) {
   const flipClass = index % 2 === 1 ? ' flip' : '';
-  const storeBtn =
-    app.status === 'released' && app.appStoreUrl
-      ? `<a class="btn" href="${esc(app.appStoreUrl)}" target="_blank" rel="noopener">App Store <span class="arr">→</span></a>`
-      : '';
+  const action = renderProductAction(app);
   const capText = [app.preview.captionLeft, app.preview.captionRight].filter(Boolean).join(' · ');
   const isQuoteOnly = app.preview.type === 'builtin' && app.preview.variant === 'ai-server-mac';
 
@@ -279,8 +294,8 @@ function renderChapter(app, index) {
       <span class="status-pill ${esc(app.status)}">${esc(app.statusLabel)}</span>
       <span>${esc(app.platforms.join(' · '))}</span>
     </div>
-    <div class="app-actions">
-      ${storeBtn}
+    <div class="app-actions">${action ? `
+      ${action}` : ''}
       <a class="link" href="/apps/${esc(app.slug)}/">Explore ${esc(app.shortName)} →</a>
     </div>
   </div>
@@ -415,11 +430,6 @@ function buildHome(site, apps) {
 }
 
 function buildAppPage(site, app) {
-  const storeBtn =
-    app.status === 'released' && app.appStoreUrl
-      ? `<a class="btn big" href="${esc(app.appStoreUrl)}" target="_blank" rel="noopener">Download on the App Store <span class="arr">→</span></a>`
-      : `<a class="btn big" href="/#beta">Request TestFlight / launch alert <span class="arr">→</span></a>`;
-
   const capSections = Array.isArray(app.sections) && app.sections.length
     ? `<section class="sub-sec">
       <div class="container">
@@ -480,7 +490,7 @@ function buildAppPage(site, app) {
         <p class="sub-lede">${esc(app.pitch)} ${esc(app.pitchEmphasis || '')}</p>
         <p class="sub-summary">${esc(app.summary)}</p>
         <div class="app-actions" style="margin-top:28px">
-          ${storeBtn}
+          ${renderProductAction(app, true)}
           <a class="link" href="/privacy/#${esc(app.slug)}">Privacy &amp; data handling</a>
         </div>
       </div>
@@ -679,6 +689,7 @@ export function buildSite() {
       platforms: a.platforms,
       url: `${site.brand.domain}/apps/${a.slug}/`,
       appStoreUrl: a.appStoreUrl || null,
+      ...(a.productUrl ? { productUrl: a.productUrl } : {}),
     })),
   };
   writeOut('apps.json', JSON.stringify(catalog, null, 2) + '\n');

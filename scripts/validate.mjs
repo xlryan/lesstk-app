@@ -102,6 +102,12 @@ export function validateAll() {
     assert(ALLOWED_STATUSES.has(app.status), `${rel}: status "${app.status}" not in ${[...ALLOWED_STATUSES].join(', ')}`, errors);
     assert(Array.isArray(app.platforms) && app.platforms.length > 0, `${rel}: platforms must be a non-empty array`, errors);
 
+    if (app.productUrl !== undefined) {
+      const productSite = /^https:\/\/[a-z0-9]+(?:-[a-z0-9]+)*\.lesstk\.app\/$/;
+      assert(isNonEmptyString(app.productUrl) && productSite.test(app.productUrl),
+        `${rel}: productUrl must be an HTTPS product homepage under lesstk.app`, errors);
+    }
+
     if (app.status !== 'released') {
       assert(app.appStoreUrl === '', `${rel}: appStoreUrl must be empty unless status === "released"`, errors);
     } else {

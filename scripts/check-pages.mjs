@@ -39,6 +39,14 @@ for (const [i, app] of apps.entries()) {
   } else {
     assert.ok(!detail.includes('href="https://apps.apple.com/'), slug + ' unexpected download link');
   }
+  if (app.productUrl) {
+    assert.equal(catalog[i].productUrl, app.productUrl, slug + ' product site missing from catalog');
+    if (!released) {
+      const link = 'href="' + escape(app.productUrl) + '"';
+      assert.ok(home.includes(link) && detail.includes(link), slug + ' missing product site');
+      assert.ok(!detail.includes('Request TestFlight'), slug + ' unexpected TestFlight offer');
+    }
+  }
   for (const asset of [app.icon, app.preview]) {
     if (asset.type !== 'image') continue;
     assert.ok(detail.includes('src="' + escape(asset.src) + '"'), slug + ' missing image');

@@ -69,6 +69,19 @@
       ],
       "url": "https://lesstk.app/apps/mood/",
       "appStoreUrl": "https://apps.apple.com/us/app/lesstk-mood/id6754647237"
+    },
+    {
+      "slug": "tidy-sense",
+      "name": "TidySense",
+      "category": "File organizer for Mac",
+      "status": "in_development",
+      "statusLabel": "In development",
+      "platforms": [
+        "macOS 15+ · Apple silicon"
+      ],
+      "url": "https://lesstk.app/apps/tidy-sense/",
+      "appStoreUrl": null,
+      "productUrl": "https://tidysense.lesstk.app/"
     }
   ]
 }

@@ -1,0 +1,87 @@
+{
+  "slug": "tidy-sense",
+  "order": 6,
+  "featured": false,
+  "name": "TidySense",
+  "shortName": "TidySense",
+  "category": "File organizer for Mac",
+  "tagline": "Preview new names and folders for your Mac files, check duplicate copies and approve each batch before anything moves.",
+  "status": "in_development",
+  "statusLabel": "In development",
+  "platforms": ["macOS 15+ · Apple silicon"],
+  "languages": ["简体中文"],
+  "appStoreUrl": "",
+  "productUrl": "https://tidysense.lesstk.app/",
+  "pricing": {
+    "model": "one_time",
+    "summary": "Planned at US$19 for up to two Macs. Sales have not opened.",
+    "highlights": ["One payment", "Keep the version you buy"]
+  },
+  "icon": {
+    "type": "image",
+    "src": "/assets/tidy-sense/icon.webp"
+  },
+  "preview": {
+    "type": "image",
+    "src": "/assets/tidy-sense/preview.png",
+    "alt": "TidySense shows scan_0092.pdf beside a proposed name with the invoice month, vendor and amount. The original invoice is visible on the right.",
+    "captionLeft": "TidySense for Mac · Development build",
+    "captionRight": "Demo folder · Simplified Chinese"
+  },
+  "pitch": "Which invoice was scan_0092.pdf?",
+  "pitchEmphasis": "See it before you rename it.",
+  "summary": "Drop in a folder and compare each original with its suggested name and destination. Check a receipt against the preview, edit the name and approve just the files you want to move.",
+  "highlights": [
+    { "lead": "Open a folder", "tail": "to preview changes on your Mac.", "keys": ["⌘", "O"] },
+    { "lead": "Choose which copy to keep", "tail": "when files have identical contents but different names." },
+    { "lead": "Review recent batches", "tail": "and see which changes you can undo.", "keys": ["⇧", "⌘", "H"] }
+  ],
+  "sections": [
+    {
+      "title": "Read the original",
+      "items": [
+        "Check the vendor, date and total on a scanned invoice alongside the suggested filename.",
+        "Review conflicting amounts and uncertain matches separately. You can leave those files out of the batch."
+      ]
+    },
+    {
+      "title": "Choose what stays",
+      "items": [
+        "Compare the paths of identical files and select a copy to keep. Similar photos appear in a separate group for visual review.",
+        "Review old installers and large files separately. Approved cleanup items go to the Mac Trash."
+      ]
+    },
+    {
+      "title": "Check the result",
+      "items": [
+        "History records the original and new locations. Undo works through a batch in reverse order.",
+        "If a file has changed or another file occupies its former location, TidySense reports the conflict and skips that item."
+      ]
+    }
+  ],
+  "roadmap": [],
+  "privacy": {
+    "summary": "TidySense reads the folders you select and analyzes files on your Mac. It does not upload documents or photos for naming or comparison.",
+    "bullets": [
+      "Local history stores file paths, identifiers and operation details. Folder bookmarks help the app regain access when you reopen it.",
+      "Scan results stay in memory by default. If you enable reuse across sessions, the local index can include paths, text excerpts, image features and suggested names. You can clear it for each folder.",
+      "When sales open, Dodo Payments will handle checkout in your browser. The activation page will receive the product name, license key and a random installation ID. The Mac app checks the signed license locally."
+    ]
+  },
+  "support": {
+    "faq": [
+      {
+        "q": "Can I download TidySense now?",
+        "a": "TidySense is in development. Public downloads and sales have not opened. The current Mac build has a Simplified Chinese interface."
+      },
+      {
+        "q": "Does opening a folder move anything?",
+        "a": "No. You can inspect the original files, edit suggestions and select individual changes before approving a batch."
+      },
+      {
+        "q": "Can I undo a cleanup?",
+        "a": "Keep the files in the Trash until you have checked the results. Undo may need folder access again and cannot recover files that are gone. Keep a separate backup."
+      }
+    ]
+  }
+}

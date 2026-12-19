@@ -122,6 +122,7 @@ lesstk-app/
 | `order` | 大于等于 `1` 的整数，全站唯一；决定首页章节和菜单排列顺序 |
 | `status` | 仅允许：`concept` / `in_development` / `beta` / `in_review` / `released` |
 | `appStoreUrl` | **当 `status !== "released"` 时必须为空字符串 `""`**；只有 `status === "released"` 时才允许填写 `https://apps.apple.com/...` 链接 |
+| `productUrl` | 可选。已核实的独立产品官网首页，格式为 `https://<产品子域名>.lesstk.app/`。与 App Store 上架状态分开。未发售时详情页链接至产品官网，不提供测试收银台和安装包。 |
 | `pitch` | 长度必须 `<= 90` 字符；`pitch` + `pitchEmphasis` 共同组成大号衬线主标语 |
 | `highlights` | 1–6 条，每条必填 `lead`，可选 `tail` 与 `keys`（快捷键角标数组） |
 | `icon` | 支持 `{"type": "image", "src": "/assets/<slug>/icon.png"}`（文件必须真实存在于 `content/assets/<slug>/icon.png`）或 `{"type": "builtin", "variant": "generic"}` |
@@ -155,7 +156,7 @@ npm run sync:app -- mood --codex
 npm run --silent sync:app -- my-tool --source ../my-tool-ios
 ```
 
-- 默认查找同级目录 `../<slug>`，Mood 对应 `../lesstk_mood`。已有产品保持原顺序，新产品建议使用当前最大 order 加一。
+- 默认查找同级目录 `../<slug>`，Mood 对应 `../lesstk_mood`。找不到 Git 仓库时查找 `~/TODO/lesstk/apps/<slug>`，例如 `npm run --silent sync:app -- tidy-sense`。`--source` 优先。已有产品保持原顺序，新产品建议使用当前最大 order 加一。
 - `--codex` 需要已登录并支持 `--no-daemon` 的 Codex CLI。它在官网工作区运行，启用网页查询，不会复用已有聊天。每次只更新一个产品，避免并发重建同一份 public。
 - 核对 App Store 公开详情页的 ID、可下载版本和更新记录。以正式版为准，逐项核对免费与付费边界、隐私和素材。若本地新版本仍在审核，保留已上架版本与下载链接。商店状态不明时不要猜测。
 - 检查商店现有支持和隐私链接是否仍指向其他站点。更新此仓库不会改变 App Store Connect 字段或其他域名的内容。
