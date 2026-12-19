@@ -457,7 +457,7 @@ function buildAppPage(site, app) {
         </div>
         <div style="margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
           <a class="btn" href="mailto:${esc(site.brand.email)}?subject=${encodeURIComponent(`${app.name} support`)}">Email support <span class="arr">→</span></a>
-          <a class="link" href="/privacy/">Privacy policy</a>
+          <a class="link" href="/privacy/#${esc(app.slug)}">Privacy policy</a>
           <a class="link" href="/#apps">Back to all apps</a>
         </div>
       </div>
@@ -480,7 +480,7 @@ function buildAppPage(site, app) {
         <p class="sub-summary">${esc(app.summary)}</p>
         <div class="app-actions" style="margin-top:28px">
           ${storeBtn}
-          <a class="link" href="/privacy/">Privacy &amp; data handling</a>
+          <a class="link" href="/privacy/#${esc(app.slug)}">Privacy &amp; data handling</a>
         </div>
       </div>
       <div class="meta-card">
@@ -583,11 +583,11 @@ function buildSupport(site, apps) {
 
 <section class="sub-sec" style="border-bottom:0">
   <div class="container">
-    <div class="cap-grid" style="grid-template-columns:repeat(2,1fr)">
+    <div class="info-grid">
       ${apps
         .map(
-          (app) => `<div class="cap-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
+          (app) => `<div class="cap-card" id="${esc(app.slug)}">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
               <h3>${esc(app.name)}</h3>
               <span class="status-pill ${esc(app.status)} mono">${esc(app.statusLabel)}</span>
             </div>

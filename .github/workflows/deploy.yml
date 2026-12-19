@@ -22,7 +22,7 @@ jobs:
           node-version: "22"
 
       - name: Validate manifests and build public site
-        run: node scripts/validate.mjs && node scripts/build.mjs
+        run: npm run check
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3

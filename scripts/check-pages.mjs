@@ -1,0 +1,49 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { validateAll } from './validate.mjs';
+
+const { site, apps, errors } = validateAll();
+assert.deepEqual(errors, []);
+const read = file => readFileSync(new URL('../public/' + file, import.meta.url), 'utf8');
+const home = read('index.html');
+const privacy = read('privacy/index.html');
+const support = read('support/index.html');
+const sitemap = read('sitemap.xml');
+const catalog = JSON.parse(read('apps.json')).apps;
+const escape = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
+  .replaceAll("'", '&#39;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+
+assert.deepEqual(catalog.map(item => item.slug), apps.map(app => app.slug));
+for (const [i, app] of apps.entries()) {
+  const { slug, status, appStoreUrl } = app;
+  const route = '/apps/' + slug + '/';
+  const url = site.brand.domain + route;
+  const detail = read('apps/' + slug + '/index.html');
+  const released = status === 'released';
+  assert.ok(home.includes('id="app-' + slug + '"') && home.includes('href="' + route + '"'), slug + ' missing on home');
+  assert.ok(detail.includes('rel="canonical" href="' + url + '"'), slug + ' missing canonical');
+  assert.ok(sitemap.includes('<loc>' + url + '</loc>'), slug + ' missing in sitemap');
+  assert.equal(catalog[i].url, url);
+  assert.equal(catalog[i].status, status);
+  assert.equal(catalog[i].appStoreUrl, appStoreUrl || null);
+  assert.ok(detail.includes('href="/privacy/#' + slug + '"'), slug + ' missing privacy link');
+  assert.ok(privacy.includes('id="' + slug + '"') && privacy.includes(escape(app.privacy.summary)), slug + ' missing privacy');
+  assert.ok(support.includes('id="' + slug + '"') && support.includes('href="' + route + '"'), slug + ' missing support');
+  for (const {q} of app.support?.faq ?? []) {
+    assert.ok(detail.includes(escape(q)) && support.includes(escape(q)), slug + ' missing FAQ');
+  }
+  assert.equal(home.includes('name="app" value="' + escape(app.shortName) + '"'), !released, slug + ' beta picker');
+  if (released) {
+    const link = 'href="' + escape(appStoreUrl) + '"';
+    assert.ok(home.includes(link) && detail.includes(link), slug + ' missing download link');
+  } else {
+    assert.ok(!detail.includes('href="https://apps.apple.com/'), slug + ' unexpected download link');
+  }
+  for (const asset of [app.icon, app.preview]) {
+    if (asset.type !== 'image') continue;
+    assert.ok(detail.includes('src="' + escape(asset.src) + '"'), slug + ' missing image');
+    const source = readFileSync(new URL('../content' + asset.src, import.meta.url));
+    assert.ok(source.length && source.equals(readFileSync(new URL('../public' + asset.src, import.meta.url))), asset.src);
+  }
+}
+console.log('Verified homepage, product pages, privacy, support, catalog, sitemap and images for ' + apps.length + ' apps.');

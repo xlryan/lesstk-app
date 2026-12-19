@@ -41,11 +41,11 @@ function readJson(filePath, errors) {
   }
 }
 
-function assetExists(assetUrlPath) {
-  if (!isNonEmptyString(assetUrlPath) || !assetUrlPath.startsWith('/assets/')) return false;
+function assetExists(assetUrlPath, slug) {
+  if (!isNonEmptyString(assetUrlPath) || !assetUrlPath.startsWith('/assets/' + slug + '/')) return false;
   const rel = assetUrlPath.slice('/assets/'.length);
   if (!rel || rel.includes('..')) return false;
-  return fs.existsSync(path.join(ASSETS_DIR, rel));
+  return fs.statSync(path.join(ASSETS_DIR, rel), { throwIfNoEntry: false })?.isFile() === true;
 }
 
 export function validateAll() {
@@ -103,9 +103,9 @@ export function validateAll() {
     assert(Array.isArray(app.platforms) && app.platforms.length > 0, `${rel}: platforms must be a non-empty array`, errors);
 
     if (app.status !== 'released') {
-      assert(!isNonEmptyString(app.appStoreUrl), `${rel}: appStoreUrl must be empty unless status === "released"`, errors);
+      assert(app.appStoreUrl === '', `${rel}: appStoreUrl must be empty unless status === "released"`, errors);
     } else {
-      assert(isNonEmptyString(app.appStoreUrl) && app.appStoreUrl.startsWith('https://apps.apple.com/'), `${rel}: released app requires a valid https://apps.apple.com/ appStoreUrl`, errors);
+      assert(isNonEmptyString(app.appStoreUrl) && /^https:\/\/apps\.apple\.com\/(?:[a-z]{2}\/)?app\/(?:[^/?#\s]+\/)?id[0-9]+\/?(?:[?#]\S*)?$/.test(app.appStoreUrl), `${rel}: released app requires a valid https://apps.apple.com/ appStoreUrl`, errors);
     }
 
     assert(app.pricing && isNonEmptyString(app.pricing.model) && isNonEmptyString(app.pricing.summary), `${rel}: pricing.model and pricing.summary are required`, errors);
@@ -114,7 +114,7 @@ export function validateAll() {
     if (app.icon?.type === 'builtin') {
       assert(BUILTIN_ICONS.has(app.icon.variant), `${rel}: unknown builtin icon variant "${app.icon.variant}"`, errors);
     } else if (app.icon?.type === 'image') {
-      assert(assetExists(app.icon.src), `${rel}: icon image not found under content/assets: ${app.icon.src}`, errors);
+      assert(assetExists(app.icon.src, app.slug), `${rel}: icon image not found under content/assets: ${app.icon.src}`, errors);
     } else {
       errors.push(`${rel}: icon.type must be "builtin" or "image"`);
     }
@@ -122,7 +122,7 @@ export function validateAll() {
     if (app.preview?.type === 'builtin') {
       assert(BUILTIN_PREVIEWS.has(app.preview.variant), `${rel}: unknown builtin preview variant "${app.preview.variant}"`, errors);
     } else if (app.preview?.type === 'image') {
-      assert(assetExists(app.preview.src), `${rel}: preview image not found under content/assets: ${app.preview.src}`, errors);
+      assert(assetExists(app.preview.src, app.slug), `${rel}: preview image not found under content/assets: ${app.preview.src}`, errors);
       assert(isNonEmptyString(app.preview.alt), `${rel}: preview.alt is required for image previews`, errors);
     } else if (app.preview?.type !== 'none') {
       errors.push(`${rel}: preview.type must be "builtin", "image", or "none"`);

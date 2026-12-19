@@ -92,6 +92,8 @@ nav .container{display:flex;align-items:center;justify-content:space-between;hei
 .shot-frame{border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);
   box-shadow:0 40px 80px -30px rgba(40,30,20,.35),0 18px 36px -24px rgba(0,0,0,.25)}
 .shot-frame img{width:100%;height:auto}
+.sub-hero .shot-frame{width:fit-content;max-width:100%;margin:auto}
+.sub-hero .shot-frame img{width:auto;max-height:85vh;object-fit:contain}
 
 /* AI Server / Shell preview */
 .shell{display:grid;grid-template-columns:220px 1fr;height:clamp(380px,44vw,520px)}
@@ -301,6 +303,8 @@ section{padding:clamp(96px,12vw,176px) 0}
 .cap-card li{padding-left:16px;position:relative}
 .cap-card li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--signal)}
 .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.info-grid > :only-child{grid-column:1/-1}
+.info-grid > [id],.chapter[id]{scroll-margin-top:76px}
 .info-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}
 .info-box h3{font-size:20px;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
 .info-box p{color:var(--ink-2);font-size:15px;line-height:1.6}

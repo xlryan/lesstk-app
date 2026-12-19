@@ -38,7 +38,7 @@ lesstk-app/
 - **首页** `https://lesstk.app/`（自动按 `order` 排序渲染产品章节，未上架产品自动出现在底部 Beta 订阅多选框）
 - **独立产品页** `https://lesstk.app/apps/<slug>/`（可用于 App Store Connect 的 **Marketing URL**）
 - **隐私政策页** `https://lesstk.app/privacy/`（自动汇总每个 App 的 `privacy` 章节，可直接作为 App Store Connect **Privacy Policy URL**，或锚点 `https://lesstk.app/privacy/#<slug>`）
-- **技术支持页** `https://lesstk.app/support/`（自动汇总每个 App 的 FAQ 与支持邮箱，可直接作为 App Store Connect **Support URL**）
+- **技术支持页** `https://lesstk.app/support/#<slug>`（自动汇总每个 App 的 FAQ 与支持邮箱，可直接作为 App Store Connect **Support URL**）
 - **机器可读目录** `https://lesstk.app/apps.json` 与 `sitemap.xml`
 
 ---
@@ -140,9 +140,30 @@ lesstk-app/
 
 ---
 
-## 五、标准校验与发布命令
+## 五、跨仓库同步
 
-在 `/Users/xiaolian/.gemini/users/user1/lesstk-app` 目录执行：
+同一份清单用于首次接入和版本更新。无需在每个 App 工程维护官网副本或安装 CLI 依赖。在官网根目录执行：
+
+```bash
+# 默认只输出任务，不调用模型或写入文件
+npm run --silent sync:app -- mood
+
+# 明确指定 --codex 后启动一次新的本地 Codex 任务并复检
+npm run sync:app -- mood --codex
+
+# 其他工程可指定 Git 仓库根目录，支持绝对路径或相对官网的路径
+npm run --silent sync:app -- my-tool --source ../my-tool-ios
+```
+
+- 默认查找同级目录 `../<slug>`，Mood 对应 `../lesstk_mood`。已有产品保持原顺序，新产品建议使用当前最大 order 加一。
+- `--codex` 需要已登录并支持 `--no-daemon` 的 Codex CLI。它在官网工作区运行，启用网页查询，不会复用已有聊天。每次只更新一个产品，避免并发重建同一份 public。
+- 核对 App Store 公开详情页的 ID、可下载版本和更新记录。以正式版为准，逐项核对免费与付费边界、隐私和素材。若本地新版本仍在审核，保留已上架版本与下载链接。商店状态不明时不要猜测。
+- 检查商店现有支持和隐私链接是否仍指向其他站点。更新此仓库不会改变 App Store Connect 字段或其他域名的内容。
+- `npm run check` 同时用于本地和 CI。它检查清单、静态构建、下载和 Beta 入口、图片、FAQ、隐私与支持锚点、目录和站点地图。它无法验证外部链接的实时可用性或判断文案真实性。
+
+## 六、标准校验与发布命令
+
+在官网仓库根目录执行。
 
 ```bash
 # 1. 校验 JSON 规范 + 完整性检查 + 重新构建 public/
@@ -153,7 +174,9 @@ npm run dev
 
 # 3. 确认仅修改了目标 App 相关文件后提交并推送（推送后 GitHub Actions 自动部署到 Cloudflare Pages）
 git status
-git add content/ public/
-git commit -m "feat(apps): add <slug> to lesstk.app"
+# 以 Mood 为例，有其他本地改动时按文件选择构建产物
+git add -- content/apps/mood.json content/assets/mood/ public/
+git diff --cached --stat
+git commit -m "feat(apps): sync Mood with lesstk.app"
 git push
 ```

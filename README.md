@@ -20,7 +20,11 @@ This repository uses a **zero-dependency, data-driven static generator**:
 ## Local Commands
 
 ```bash
-# Validate all manifests and rebuild public/
+# Print a task for the existing app agent, or run a new local Codex task
+npm run --silent sync:app -- mood
+npm run sync:app -- mood --codex
+
+# Validate all manifests, rebuild public/ and verify generated pages
 npm run check
 
 # Preview generated site locally at http://localhost:8080

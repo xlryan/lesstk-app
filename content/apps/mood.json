@@ -1,0 +1,102 @@
+{
+  "slug": "mood",
+  "order": 5,
+  "featured": false,
+  "name": "Lesstk Mood",
+  "shortName": "Mood",
+  "category": "Mood journal for iPhone & iPad",
+  "tagline": "Record how you feel throughout the day, compare days with and without a tag, and preview a month of entries on one page.",
+  "status": "released",
+  "statusLabel": "Available on the App Store",
+  "platforms": ["iOS 17+", "iPadOS 17+"],
+  "languages": ["English", "简体中文"],
+  "appStoreUrl": "https://apps.apple.com/us/app/lesstk-mood/id6754647237",
+  "pricing": {
+    "model": "freemium_with_lifetime",
+    "summary": "Free journal. Optional one-time Lifetime purchase.",
+    "highlights": ["No subscription", "No sign-up", "No ads"]
+  },
+  "icon": {
+    "type": "image",
+    "src": "/assets/mood/icon.webp"
+  },
+  "preview": {
+    "type": "image",
+    "src": "/assets/mood/patterns.jpg",
+    "alt": "Lesstk Mood on iPad comparing four days tagged Exercise with three other days, above a week of mood charts.",
+    "captionLeft": "Lesstk Mood 2.0 for iPad",
+    "captionRight": "Weekly patterns · Sample entries"
+  },
+  "pitch": "How was your day?",
+  "pitchEmphasis": "Which part?",
+  "summary": "You woke up rested, felt rushed at lunch and unwound on a walk. Keep all three moments. At the end of the week, see how days tagged Exercise compare with the rest.",
+  "highlights": [
+    { "lead": "Record a moment", "tail": "with a slider, a few words or a voice note." },
+    { "lead": "Review the day", "tail": "with a separate entry for sleep and reflection." },
+    { "lead": "Compare days", "tail": "once each group has at least three recorded days." },
+    { "lead": "Preview a month", "tail": "on one page before deciding what to share." }
+  ],
+  "sections": [
+    {
+      "title": "A moment at a time",
+      "items": [
+        "Add as many entries as you like. Set the date and time to fill in a moment you missed.",
+        "Rate energy, low mood, irritability and anxiety separately. Leave any of them blank.",
+        "In Daily review, record how long you slept and what you needed that day. You can also turn on a medication checklist.",
+        "Open a new entry or your safety card from a widget. Guided breathing is available in the app."
+      ]
+    },
+    {
+      "title": "Patterns over time",
+      "items": [
+        "See 7-day and 30-day trends for free. Days without entries stay blank.",
+        "Compare days with and without a tag for free. Each day counts once, even if you checked in several times. The averages show a pattern, but cannot explain its cause.",
+        "Lifetime adds 90-day and yearly views, four daily charts and optional Apple Health comparisons. With enough entries, you can also compare sleep with the next day’s mood."
+      ]
+    },
+    {
+      "title": "What to share",
+      "items": [
+        "Export a CSV or detailed PDF for free. Backup and restore are free too.",
+        "Preview a one-page summary for free. Notes and medication details start out hidden. Lifetime lets you save or share the summary.",
+        "Mood is a journal for personal reflection. It does not diagnose conditions, recommend treatment or monitor emergencies."
+      ]
+    }
+  ],
+  "roadmap": [],
+  "privacy": {
+    "summary": "Mood saves your journal on your device by default. It doesn’t send your entries to Lesstk. You can lock the app with device authentication and choose whether to sync with iCloud. Both options are free.",
+    "bullets": [
+      "If you enable iCloud sync, your Apple Account can sync entries, tags, daily reviews and voice notes, including those saved in earlier versions. Restart Mood after turning sync on or off. Turning it off leaves existing copies in iCloud.",
+      "Voice notes use the microphone with your permission. Encrypted backups include the audio. CSV and detailed PDF exports only mark which entries have a recording.",
+      "The four optional ratings for each moment, your medication checklist and your safety card stay out of Mood’s iCloud sync. An encrypted journal backup includes them.",
+      "With Lifetime, you can grant Mood read-only access to sleep, steps or heart rate variability in Apple Health. Mood keeps imported readings on your device and excludes them from its backups and iCloud sync. You can choose to include sleep from Health in a summary.",
+      "CSV and PDF exports omit private notes by default. Preview the file before choosing where to save or share it.",
+      "Apple handles purchases and restores. Mood has no advertising or third-party analytics SDKs."
+    ]
+  },
+  "support": {
+    "faq": [
+      {
+        "q": "Why is a tag missing from my comparisons?",
+        "a": "Clear any filters in Statistics. You need at least three recorded days with the tag and three without it in the selected period. Mood shows up to three life factors with the largest differences in average mood."
+      },
+      {
+        "q": "Do I need Apple Health to track sleep?",
+        "a": "No. Enter your hours of sleep for free in Daily review. If you connect Apple Health with Lifetime, your manual entry takes priority for the day you woke up."
+      },
+      {
+        "q": "Can I export my entries for free?",
+        "a": "Yes. In Statistics, clear any filters and tap the share button. Choose CSV or PDF and select All Time to include older entries. The one-page summary is free to preview. Saving or sharing that summary requires Lifetime."
+      },
+      {
+        "q": "How do I move my safety card and medication history to a new device?",
+        "a": "On your old device, choose Settings → Backup Data and save the encrypted file. Keep the passphrase safe. On your new device, choose Settings → Restore Data, open the file and enter the passphrase. Review the changes before merging. Turn on the checklist separately in Settings."
+      },
+      {
+        "q": "Where did the 90-day and yearly views go?",
+        "a": "Starting with version 2.0, both trend views require Lifetime. If you already bought it, use the same Apple Account and open Settings → Lesstk Mood Lifetime → Restore purchases."
+      }
+    ]
+  }
+}

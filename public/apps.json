@@ -1,7 +1,7 @@
 {
   "brand": "lesstk",
   "domain": "https://lesstk.app",
-  "generatedAt": "2026-12-17",
+  "generatedAt": "2026-12-19",
   "apps": [
     {
       "slug": "ai-server",
@@ -56,6 +56,19 @@
       ],
       "url": "https://lesstk.app/apps/paper/",
       "appStoreUrl": null
+    },
+    {
+      "slug": "mood",
+      "name": "Lesstk Mood",
+      "category": "Mood journal for iPhone & iPad",
+      "status": "released",
+      "statusLabel": "Available on the App Store",
+      "platforms": [
+        "iOS 17+",
+        "iPadOS 17+"
+      ],
+      "url": "https://lesstk.app/apps/mood/",
+      "appStoreUrl": "https://apps.apple.com/us/app/lesstk-mood/id6754647237"
     }
   ]
 }
