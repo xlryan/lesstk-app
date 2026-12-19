@@ -439,7 +439,8 @@ function buildAppPage(site, app) {
     : '';
 
   const roadmapHtml = Array.isArray(app.roadmap) && app.roadmap.length
-    ? `<div class="info-box">
+    ? `
+      <div class="info-box">
         <h3>What’s next</h3>
         <p>Planned work — never shipped or marketed as live until verified on real devices.</p>
         <ul>${app.roadmap.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
@@ -511,8 +512,7 @@ ${capSections}
         <h3>Privacy &amp; local security</h3>
         <p>${esc(app.privacy.summary)}</p>
         <ul>${app.privacy.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
-      </div>
-      ${roadmapHtml}
+      </div>${roadmapHtml}
     </div>
   </div>
 </section>
