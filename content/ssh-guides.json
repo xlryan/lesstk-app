@@ -1,0 +1,305 @@
+[
+  {
+    "slug": "ssh-client-mac",
+    "title": "Which SSH client do you need on a Mac?",
+    "description": "Use Terminal for a quick SSH session. For a Linux host you visit often, try a split terminal, Docker logs and SFTP in Lesstk SSH for Mac.",
+    "intro": "A Mac already has an SSH client. For an occasional shell, start with Terminal. If you keep opening a second window to check the same Linux host, try putting the logs and the shell side by side.",
+    "sections": [
+      {
+        "heading": "Start with the built-in client",
+        "body": "In Terminal, choose Shell → New Remote Connection and select SSH. Enter the address and user name supplied by your server administrator. On first connection, compare the host fingerprint with a trusted copy from your administrator or hosting console."
+      },
+      {
+        "heading": "Keep the log in view",
+        "body": "In Lesstk SSH on Mac, connect to the host and press ⌘3 to open its terminal. Press ⇧⌘D to split the view. For a container named web, run this in one pane and keep the other pane free for commands. Press Control-C to stop following the log.",
+        "code": "docker logs --tail 30 --follow web"
+      },
+      {
+        "heading": "Move a file without losing your place",
+        "body": "Press ⌘4 to open SFTP for the selected host. Drag one file from Finder, check the destination and confirm. Wait for the transfer to finish before switching hosts. If the destination name already exists, choose a different name. Return to the terminal with ⌘3."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Can I use the same split terminal on iPhone?",
+        "answer": "The interactive split terminal is a Mac feature. On iPhone and iPad, the app runs individual SSH commands. Use the Mac for a command that needs ongoing keyboard input."
+      },
+      {
+        "question": "Do I need a model API key?",
+        "answer": "No. The terminal, file transfers and monitoring work with diagnostic sharing turned off."
+      }
+    ],
+    "sources": [
+      {"label": "Apple · Connect to servers in Terminal", "url": "https://support.apple.com/guide/terminal/connect-to-servers-trml1018/mac"},
+      {"label": "Docker · Follow a container log", "url": "https://docs.docker.com/reference/cli/docker/container/logs/"}
+    ],
+    "related": ["docker-logs-mac", "termius-alternative"],
+    "tool": "chmod"
+  },
+  {
+    "slug": "termius-alternative",
+    "title": "A Termius alternative for a small Linux setup",
+    "description": "Compare Termius and Lesstk SSH for local host lists, cloud sync, shared access, Mac terminals and checking Linux metrics from an iPhone.",
+    "intro": "The deciding question is who needs the host list. If you share it with teammates, look at Termius Team. If you manage your own Linux machines and mostly check disk space or Docker logs, try Lesstk SSH with one host first.",
+    "sections": [
+      {
+        "heading": "When Termius fits",
+        "body": "Termius Starter includes a local vault, SSH, SFTP and port forwarding. Pro adds a personal cloud vault and device sync. Team adds a shared vault and collaboration. If forwarding or sharing is part of your daily work, include it in your comparison before moving."
+      },
+      {
+        "heading": "When Lesstk SSH fits",
+        "body": "Each device keeps its own host list. On iPhone, look at the time of the latest Linux readings and open a container log. On Mac, split an interactive terminal, transfer a file over SFTP or check connected hosts from the menu bar. The free tier holds two servers."
+      },
+      {
+        "heading": "Test one real routine",
+        "body": "Keep your current setup intact. Add a familiar host to the Mac, verify its fingerprint and check one mount you know well. Then add the same host on your phone and find the last Docker error. If repeating the setup on each device is a problem, weigh that against the monitoring features."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Is a subscription required for basic SSH?",
+        "answer": "Both products have free options. Termius lists SSH in Starter. Lesstk SSH lets you save two servers for free and offers a one-time Pro purchase as well as subscriptions."
+      },
+      {
+        "question": "Can I use an SFTP-only account on an iPad?",
+        "answer": "The Lesstk SSH mobile file browser needs permission to run remote commands. If your account only allows SFTP, choose an iPad client with a dedicated SFTP subsystem."
+      }
+    ],
+    "sources": [
+      {"label": "Termius · Current plan comparison", "url": "https://termius.com/pricing"},
+      {"label": "Apple · AI Server listing and purchases", "url": "https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432"}
+    ],
+    "related": ["ssh-without-subscription", "ssh-client-mac"],
+    "tool": "docker"
+  },
+  {
+    "slug": "docker-logs-mac",
+    "title": "Read remote Docker logs from a Mac",
+    "description": "Find the lines before a container restarted. Use Docker over SSH, limit the time window, follow new output and check why a log might be empty.",
+    "intro": "Start with the last lines before the restart. A new startup banner can fill the screen while the useful error sits just above it. If Docker runs on a remote Linux host, run these commands in that host’s SSH terminal.",
+    "sections": [
+      {
+        "heading": "Find the right container",
+        "body": "In Lesstk SSH on Mac, select the connected host and press ⌘5 for Docker or ⌘3 for the terminal. The command below includes stopped containers. Check the name, status and ID. A replacement container can reuse the old name.",
+        "code": "docker ps -a --format 'table {{.ID}}\\t{{.Names}}\\t{{.Status}}'"
+      },
+      {
+        "heading": "Read a bounded window",
+        "body": "Replace web with the name or ID you just checked. This requests at most 100 lines from the last 15 minutes. Find the first sign of startup, then read upward. If you only see startup messages, increase the line count or use an earlier time window.",
+        "code": "docker logs --since 15m --tail 100 --timestamps web"
+      },
+      {
+        "heading": "Watch the next attempt",
+        "body": "Use a separate terminal pane for new output. A tail of zero skips the backlog. Compare the next error time with the previous one and press Control-C when you have enough context. Remove sensitive details before sharing an excerpt.",
+        "code": "docker logs --follow --tail 0 --timestamps web"
+      }
+    ],
+    "faq": [
+      {
+        "question": "Why is docker logs empty?",
+        "answer": "First check the container ID and time window. Some applications write to files instead of standard output or standard error. An external logging driver with dual logging disabled can also leave Docker without a local copy."
+      },
+      {
+        "question": "Do I need Docker Desktop on my Mac?",
+        "answer": "No. In this workflow the Docker CLI runs on the Linux host. Your remote account needs permission to read container information there."
+      }
+    ],
+    "sources": [
+      {"label": "Docker · List containers", "url": "https://docs.docker.com/reference/cli/docker/container/ls/"},
+      {"label": "Docker · Log options and timestamps", "url": "https://docs.docker.com/reference/cli/docker/container/logs/"},
+      {"label": "Docker · Where container logs go", "url": "https://docs.docker.com/engine/logging/"}
+    ],
+    "related": ["linux-server-monitor", "postgres-lock-wait"],
+    "tool": "docker"
+  },
+  {
+    "slug": "linux-server-monitor",
+    "title": "Monitor a Linux server over SSH",
+    "description": "Read Linux memory and disk figures in context. Check the collection time, compare available and free memory, then inspect the mount that holds your data.",
+    "intro": "Before acting on a high reading, check its timestamp. Lesstk SSH saves the last snapshot when a host disconnects. Reconnect and refresh the host to see whether the reading still holds.",
+    "sections": [
+      {
+        "heading": "Take a second reading",
+        "body": "On Mac, open the monitoring overview with ⌘1 and refresh with ⌘R. Compare CPU usage during a busy task and again once it finishes. A single sample tells you little about how long a spike lasted. For overnight trends, use a collector that keeps running while your Mac sleeps."
+      },
+      {
+        "heading": "Check available memory",
+        "body": "Linux uses spare memory for caches. In the host’s SSH terminal, compare MemFree with MemAvailable. The latter estimates how much memory new applications could use without swapping. A small MemFree figure on its own is weak evidence of pressure.",
+        "code": "grep -E '^(MemTotal|MemFree|MemAvailable):' /proc/meminfo"
+      },
+      {
+        "heading": "Check the filesystem that matters",
+        "body": "Replace /var/log with the directory where the failing application writes. The first command reports storage space on that filesystem. The second reports inodes. A filesystem with a fixed inode pool can run out of entries for new files even with storage space left.",
+        "code": "df -h /var/log\ndf -i /var/log"
+      }
+    ],
+    "faq": [
+      {
+        "question": "What does a missing reading mean?",
+        "answer": "Treat a blank value as unknown. Check the connection and whether the account can read the relevant Linux counters. Do not count a missing reading as zero usage."
+      },
+      {
+        "question": "Will my Mac notify me whenever a server goes offline?",
+        "answer": "The Mac app can notify you about sustained resource usage on connected hosts. For outage detection, run a separate availability check from a machine that stays online."
+      }
+    ],
+    "sources": [
+      {"label": "Linux kernel · Memory counters in /proc", "url": "https://docs.kernel.org/filesystems/proc.html"},
+      {"label": "Linux manual · Filesystem space and inodes", "url": "https://man7.org/linux/man-pages/man1/df.1.html"},
+      {"label": "Prometheus · Collect host metrics", "url": "https://prometheus.io/docs/guides/node-exporter/"}
+    ],
+    "related": ["homelab-monitoring", "docker-logs-mac"],
+    "tool": "cron"
+  },
+  {
+    "slug": "postgres-lock-wait",
+    "title": "Find a PostgreSQL lock wait and its blocker",
+    "description": "Use pg_stat_activity and pg_blocking_pids to identify blocked sessions, read transaction ages and recognize a chain of PostgreSQL lock waits.",
+    "intro": "A slow request may be waiting for another transaction. Start with the sessions currently waiting on a lock, then match each to its blockers. The query below reads session metadata and leaves the transactions running.",
+    "sections": [
+      {
+        "heading": "Use an existing database connection",
+        "body": "Open your usual PostgreSQL client with an authorized monitoring role. If your Linux host already has psql configured, you can run it in the Mac terminal in Lesstk SSH. The SQL runs in psql. The app provides the SSH session."
+      },
+      {
+        "heading": "Match waiters to blockers",
+        "body": "This query limits the waiting side to the current database. Each row pairs a waiting process with a blocker. The two ages measure the waiting query’s runtime and the blocking transaction’s lifetime. Neither tells you exactly when the lock wait began.",
+        "code": "SELECT w.pid AS waiting_pid,\n       b.pid AS blocking_pid,\n       w.wait_event,\n       now() - w.query_start AS query_age,\n       a.state AS blocker_state,\n       now() - a.xact_start AS blocker_tx_age\nFROM pg_stat_activity AS w\nCROSS JOIN LATERAL\n  unnest(pg_blocking_pids(w.pid)) AS b(pid)\nLEFT JOIN pg_stat_activity AS a ON a.pid = b.pid\nWHERE w.datname = current_database()\n  AND w.wait_event_type = 'Lock'\nORDER BY query_age DESC;"
+      },
+      {
+        "heading": "Read the chain before acting",
+        "body": "Suppose 41 waits for 52 and 52 waits for 63. Start with 63. A blocker may hold a conflicting lock or be ahead in the wait queue. If its state is idle in transaction, ask the application owner whether a transaction was left open. Capture the time and IDs so they can match the event to their logs."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Why did the query return no rows?",
+        "answer": "The wait may have ended, your role may have limited visibility, or the slow request may be waiting for something else. Check the database name and sample again during the delay."
+      },
+      {
+        "question": "Why is the blocking PID zero?",
+        "answer": "PostgreSQL uses zero for a blocking prepared transaction. The left join keeps that row even though there is no corresponding live backend. Ask the database owner to review the prepared transaction."
+      }
+    ],
+    "sources": [
+      {"label": "PostgreSQL · Lock information functions", "url": "https://www.postgresql.org/docs/current/functions-info.html"},
+      {"label": "PostgreSQL · Session activity and wait events", "url": "https://www.postgresql.org/docs/current/monitoring-stats.html"},
+      {"label": "PostgreSQL · psql", "url": "https://www.postgresql.org/docs/current/app-psql.html"}
+    ],
+    "related": ["linux-server-monitor", "redis-client-mac"],
+    "tool": "sql"
+  },
+  {
+    "slug": "ssh-without-subscription",
+    "title": "Use SSH without a subscription",
+    "description": "Choose between the Mac’s built-in Terminal, two free Linux hosts in Lesstk SSH and a one-time Pro purchase. See which costs are separate.",
+    "intro": "For an occasional SSH session on Mac, Terminal is already installed. For a small Linux setup on iPhone, iPad or Mac, Lesstk SSH lets you save two hosts for free. Pro also has a one-time purchase option.",
+    "sections": [
+      {
+        "heading": "If you only need a shell",
+        "body": "Use Terminal on macOS. Choose Shell → New Remote Connection, select SSH and enter the details for a host you manage. For file transfers, Terminal also supports SFTP. You can try both before deciding whether you need a dedicated app."
+      },
+      {
+        "heading": "If you have one or two Linux hosts",
+        "body": "Start with the free tier. Try the checks you do most often, such as refreshing disk usage and reading recent Docker logs. On Mac, you can split a terminal and use the SFTP panel. On mobile, commands run individually."
+      },
+      {
+        "heading": "If you need more saved hosts",
+        "body": "Look for AI Server Pro Lifetime on the App Store listing. It is the one-time option. Monthly and yearly plans renew automatically. Pro removes the saved-host limit and unlocks advanced diagnostic checks. Review the product name and local price on Apple’s purchase sheet before confirming."
+      }
+    ],
+    "faq": [
+      {
+        "question": "What can still cost money after a lifetime purchase?",
+        "answer": "You still pay for any server hosting and any paid model endpoint you choose. SSH and monitoring work without a model. You can leave diagnostic sharing off."
+      },
+      {
+        "question": "Does a purchase sync my saved hosts?",
+        "answer": "Each device stores its own server list and snapshots. Plan to add the hosts you need on each device."
+      }
+    ],
+    "sources": [
+      {"label": "Apple · AI Server in-app purchases", "url": "https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432"},
+      {"label": "Apple · SSH and SFTP in Terminal", "url": "https://support.apple.com/guide/terminal/connect-to-servers-trml1018/mac"}
+    ],
+    "related": ["termius-alternative", "ssh-client-mac"],
+    "tool": "chmod"
+  },
+  {
+    "slug": "homelab-monitoring",
+    "title": "Monitor a homelab while your Mac sleeps",
+    "description": "Pair on-demand Linux checks from an iPhone or Mac with a separate collector for overnight history and alerts. Start with one backup job.",
+    "intro": "A morning snapshot can tell you how full a disk is now. To see whether it filled up during last night’s backup, you need measurements from last night. Give those two jobs to different tools.",
+    "sections": [
+      {
+        "heading": "Pick one job you can verify",
+        "body": "Start with the host that runs your backup and the filesystem that receives it. Note the schedule, the scheduler’s time zone and the usual finish time. For a five-field cron schedule, this example runs every day at 02:15 in the scheduler’s time zone.",
+        "code": "15 2 * * *"
+      },
+      {
+        "heading": "Keep an overnight record",
+        "body": "For a Linux host, Node Exporter exposes filesystem and other system metrics. Have a Prometheus instance that stays online collect them. Compare free space on the destination mount before, during and after the job. For notifications, configure alert rules and an Alertmanager receiver. Keep a separate check for whether the backup actually succeeded."
+      },
+      {
+        "heading": "Check the host from your phone",
+        "body": "When the host is reachable, open Lesstk SSH and refresh its disk readings. Check the timestamp against the backup window. If a container ran the job, inspect its recent Docker output for a completion message. On Mac, enable resource notifications if you want them while connected."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Can I rely on the Mac menu bar overnight?",
+        "answer": "Menu bar polling covers connected hosts while the app is running and your Mac is awake. Use a separate collector for gaps when your Mac is asleep or away from the network."
+      },
+      {
+        "question": "Can I monitor a NAS this way?",
+        "answer": "Check what your NAS supports. The SSH checks need a reachable Linux shell with readable system counters and filesystem information. For appliances with restricted shells, start with the vendor’s monitoring tools."
+      }
+    ],
+    "sources": [
+      {"label": "Prometheus · Collect Linux host metrics", "url": "https://prometheus.io/docs/guides/node-exporter/"},
+      {"label": "Prometheus · Alerts and notifications", "url": "https://prometheus.io/docs/alerting/latest/overview/"},
+      {"label": "Linux manual · Cron schedule fields", "url": "https://man7.org/linux/man-pages/man5/crontab.5.html"}
+    ],
+    "related": ["linux-server-monitor", "ssh-client-mac"],
+    "tool": "cron"
+  },
+  {
+    "slug": "redis-client-mac",
+    "title": "Use a Redis client from your Mac",
+    "description": "Run redis-cli in a Mac terminal or on an SSH host. Read key counts and Redis memory figures without dumping the contents of your database.",
+    "intro": "For a quick check, Redis ships a command-line client called redis-cli. If your team already runs it on a Linux host with database access, open an SSH terminal on that host and use the existing connection setup.",
+    "sections": [
+      {
+        "heading": "Know where the client is running",
+        "body": "A local redis-cli session uses your Mac’s network. A session in the Lesstk SSH terminal uses the Linux host’s network. In either case, use your team’s approved connection settings. Verify the intended instance and database before comparing figures. Lesstk SSH provides the remote shell, and redis-cli handles Redis commands."
+      },
+      {
+        "heading": "Count keys in the selected database",
+        "body": "At an authorized redis-cli prompt, run DBSIZE. It returns a count without printing key names or values. An unexpectedly small count is a reason to check the selected database and instance first. For a sharded deployment, check whether your endpoint reports one shard or the whole database.",
+        "code": "DBSIZE"
+      },
+      {
+        "heading": "Read two memory figures together",
+        "body": "Run INFO memory if your account permits it. Compare used_memory, the bytes Redis allocates, with used_memory_rss, the resident memory the operating system reports for the process. A gap can persist after a spike. Compare successive readings and host memory before drawing a conclusion.",
+        "code": "INFO memory"
+      }
+    ],
+    "faq": [
+      {
+        "question": "Does INFO memory describe just my selected database?",
+        "answer": "It describes the Redis server process. DBSIZE counts keys in the selected logical database. Changes in those two numbers need not track each other."
+      },
+      {
+        "question": "Can I browse values in a native Redis grid?",
+        "answer": "This workflow uses the interactive Mac SSH terminal and redis-cli. Choose a dedicated Redis GUI if browsing keys and editing structured values is your main task."
+      }
+    ],
+    "sources": [
+      {"label": "Redis · Command-line client", "url": "https://redis.io/docs/latest/develop/tools/cli/"},
+      {"label": "Redis · DBSIZE", "url": "https://redis.io/docs/latest/commands/dbsize/"},
+      {"label": "Redis · INFO memory fields", "url": "https://redis.io/docs/latest/commands/info/"}
+    ],
+    "related": ["linux-server-monitor", "postgres-lock-wait"],
+    "tool": "json"
+  }
+]
