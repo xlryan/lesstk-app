@@ -2,15 +2,25 @@
   "slug": "ai-server",
   "order": 1,
   "featured": true,
-  "name": "AI Server",
-  "shortName": "AI Server",
-  "category": "SSH & Linux monitoring",
-  "tagline": "Check Linux servers over SSH from iPhone, iPad or Mac. See when each reading was taken and choose whether to share diagnostics with an AI model.",
-  "status": "in_review",
-  "statusLabel": "Submitted for App Store review",
-  "platforms": ["iOS 17+", "iPadOS 17+", "macOS 14+"],
-  "languages": ["English", "简体中文", "繁體中文", "日本語", "Español"],
-  "appStoreUrl": "",
+  "name": "Lesstk SSH",
+  "shortName": "Lesstk SSH",
+  "category": "SSH client & Linux monitoring",
+  "tagline": "An SSH client for Mac, iPhone and iPad. Check Linux metrics and Docker logs, split terminals on Mac and save two hosts for free. Listed as AI Server.",
+  "status": "released",
+  "statusLabel": "Available as AI Server on the App Store",
+  "platforms": [
+    "iOS 17+",
+    "iPadOS 17+",
+    "macOS 14+"
+  ],
+  "languages": [
+    "English",
+    "简体中文",
+    "繁體中文",
+    "日本語",
+    "Español"
+  ],
+  "appStoreUrl": "https://apps.apple.com/app/id6841816432",
   "pricing": {
     "model": "freemium_with_lifetime",
     "summary": "Save up to 2 servers for free. Pro removes the limit and adds 5 diagnostic skills.",
@@ -30,19 +40,36 @@
     "captionLeft": "AI Server for Mac · Skill library",
     "captionRight": "Offline preview · Example host"
   },
-  "pitch": "Check the server.",
-  "pitchEmphasis": "Decide what to share.",
-  "summary": "Connect directly over SSH to check CPU load, memory and free disk space. You can run commands without an AI account. For a second opinion, choose a model and turn on diagnostic sharing.",
+  "pitch": "One host.",
+  "pitchEmphasis": "Two terminals on Mac.",
+  "summary": "Follow a Docker log in one pane and run commands in the other. On iPhone or iPad, check memory, disk space and the last few lines before a restart. Save two hosts for free.",
   "highlights": [
-    { "lead": "Host fingerprints", "tail": "are checked on each connection." },
-    { "lead": "Offline readings", "tail": "show when the server was last checked." },
-    { "lead": "12 read-only skills", "tail": "in the Mac skill library", "keys": ["⌘", "2"] },
-    { "lead": "Single-use approvals", "tail": "expire after 15 minutes." }
+    {
+      "lead": "Host fingerprints",
+      "tail": "are checked on each connection."
+    },
+    {
+      "lead": "Offline readings",
+      "tail": "show when the server was last checked."
+    },
+    {
+      "lead": "12 read-only skills",
+      "tail": "in the Mac skill library",
+      "keys": [
+        "⌘",
+        "2"
+      ]
+    },
+    {
+      "lead": "Single-use approvals",
+      "tail": "expire after 15 minutes."
+    }
   ],
   "sections": [
     {
       "title": "Direct SSH",
       "items": [
+        "Open interactive SSH terminals side by side on Mac, or transfer files over SFTP.",
         "Verify the host fingerprint on first use. If the saved fingerprint changes, AI Server stops the connection.",
         "On iPhone and iPad, commands run one at a time over SSH. Remote file operations also require SSH command access."
       ]
@@ -51,7 +78,8 @@
       "title": "Linux metrics",
       "items": [
         "AI Server reads CPU and memory counters from /proc and checks free space on each mount with df.",
-        "When a host is offline, the last saved snapshot shows its collection time. Missing readings stay blank."
+        "When a host is offline, the last saved snapshot shows its collection time. Missing readings stay blank.",
+        "Open the Docker view to check container status and inspect recent log lines."
       ]
     },
     {
@@ -61,11 +89,6 @@
         "For changes that require approval, the app checks the host, tool and exact arguments locally. Each approval is valid once and expires after 15 minutes."
       ]
     }
-  ],
-  "roadmap": [
-    "Test interactive Mac terminals and SFTP transfers through network interruptions and sleep.",
-    "Verify monitoring across multiple hosts and test local Ollama models on Mac.",
-    "Verify Pro purchases and restoration across iPhone, iPad and Mac."
   ],
   "privacy": {
     "summary": "Your device connects directly to the SSH host you enter. Each device keeps its own server list, metric snapshots, conversations and reports in a local database. Apple Keychain stores saved passwords, SSH keys, passphrases and model API keys.",
@@ -80,6 +103,10 @@
   "support": {
     "faq": [
       {
+        "q": "Why does the App Store say AI Server?",
+        "a": "Lesstk SSH is the new name for AI Server. The App Store still lists version 1.0 as AI Server. Use the same listing and Apple Account to restore eligible purchases."
+      },
+      {
         "q": "Do I need an AI API key to check a server?",
         "a": "No. Connect over SSH to run commands and check CPU, memory and disk usage. Leave diagnostic sharing off if you only need these tools."
       },
@@ -92,5 +119,12 @@
         "a": "The mobile file browser runs commands over SSH. An account restricted to the SFTP subsystem cannot run those commands."
       }
     ]
+  },
+  "pageTitle": "Lesstk SSH (AI Server) for Mac, iPhone and iPad",
+  "demo": {
+    "src": "/assets/ai-server/demo.mp4",
+    "poster": "/assets/ai-server/demo.jpg",
+    "caption": "13 seconds on Mac · App screenshots with example hosts",
+    "description": "The Mac app shows host search, the read-only skill library and the tools used for a health check. The screenshots use offline examples."
   }
 }
