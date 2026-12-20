@@ -9,6 +9,8 @@ const SRC_DIR = path.join(ROOT, 'src');
 const ASSETS_DIR = path.join(ROOT, 'content', 'assets');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 
+const metrics = ['traffic.js', 'metrics.js'].map(file => fs.readFileSync(path.join(SRC_DIR, file), 'utf8')).join('\n');
+const metricsVersion = createHash('sha256').update(metrics).digest('hex').slice(0, 12);
 const STYLESHEET = fs.readFileSync(path.join(SRC_DIR, 'styles.css'));
 const STYLE_VERSION = createHash('sha256').update(STYLESHEET).digest('hex').slice(0, 12);
 
@@ -103,6 +105,7 @@ ${body}
 ${renderFooter(site)}
 
 <script src="/app.js"></script>
+<script type="module" src="/metrics.js?v=${metricsVersion}"></script>
 </body>
 </html>
 `;
@@ -273,11 +276,11 @@ function renderProductAction(app, detail = false) {
   } else {
     return '';
   }
-  const target = url === app.appStoreUrl ? ' target="_blank" rel="noopener"' : '';
+  const target = url === app.appStoreUrl ? ` data-download="${esc(app.slug)}:store" target="_blank" rel="noopener"` : '';
   const primary = `<a class="btn${detail ? ' big' : ''}" href="${esc(url)}"${target}>${esc(label)} <span class="arr">→</span></a>`;
   if (!app.appStoreUrlCN) return primary;
   return `<div class="store-links">${primary}
-        <a class="link" lang="zh-CN" href="${esc(app.appStoreUrlCN)}" target="_blank" rel="noopener" aria-label="中国区下载 ${esc(app.shortName)}">中国区下载 ↗</a>
+        <a class="link" lang="zh-CN" data-download="${esc(app.slug)}:cn" href="${esc(app.appStoreUrlCN)}" target="_blank" rel="noopener" aria-label="中国区下载 ${esc(app.shortName)}">中国区下载 ↗</a>
       </div>`;
 }
 
@@ -584,7 +587,7 @@ function buildPrivacy(site, apps) {
     <div class="info-grid">
       <div class="info-box">
         <h3>Website (${esc(site.brand.domain.replace('https://', ''))})</h3>
-        <p>This static website sets no tracking cookies and runs no ad trackers. If you join the early access list via email, your address is used solely for TestFlight and launch notifications.</p>
+        <p>We use Cloudflare Web Analytics and count engaged visits, deeper browsing and App Store link clicks. To avoid counting a visit twice, we keep activity times, product and click information in your tab’s session storage. A visit expires after 30 minutes of inactivity. Our event database stores daily totals by page or product and channel, without visitor IDs or IP addresses. We use no tracking cookies or advertising trackers. If you join the early access list via email, your address is used solely for TestFlight and launch notifications.</p>
         <ul>
           <li>Hosted on Cloudflare Pages with TLS encryption.</li>
           <li>Contact anytime at ${esc(site.brand.email)} to delete an email inquiry.</li>
@@ -696,6 +699,8 @@ export function buildSite() {
   fs.mkdirSync(PUBLIC_DIR, { recursive: true });
 
   writeOut('styles.css', STYLESHEET);
+  writeOut('metrics.js', metrics);
+  writeOut('_routes.json', JSON.stringify({ version: 1, include: ['/api/metrics'], exclude: [] }) + '\n');
   fs.copyFileSync(path.join(SRC_DIR, 'app.js'), path.join(PUBLIC_DIR, 'app.js'));
   copyDirRecursive(ASSETS_DIR, path.join(PUBLIC_DIR, 'assets'));
 

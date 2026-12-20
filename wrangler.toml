@@ -1,0 +1,8 @@
+name = "lesstk"
+pages_build_output_dir = "./public"
+compatibility_date = "2025-04-01"
+
+[[d1_databases]]
+binding = "METRICS"
+database_name = "lesstk-site-metrics"
+database_id = "8c9ae841-9ebd-444b-80b7-d1e5e04bee88"
