@@ -20,7 +20,7 @@ function startMetrics() {
       navigator.webdriver || automated(navigator.userAgent) || window !== window.top) return;
 
   const product = location.pathname.match(/^\/apps\/([\w-]+)\/$/)?.[1];
-  const page = product || ({ '/': 'home', '/privacy/': 'privacy', '/support/': 'support' })[location.pathname];
+  const page = product || (document.querySelector?.('meta[name="ssh-resource"]') ? 'ai-server' : null) || ({ '/': 'home', '/privacy/': 'privacy', '/support/': 'support' })[location.pathname];
   if (!page) return;
   let source = entrySource();
   const key = 'lesstk.visit.v1';
