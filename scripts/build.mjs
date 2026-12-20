@@ -67,7 +67,7 @@ function renderFooter(site) {
 </footer>`;
 }
 
-function renderLayout({ site, title, description, canonicalPath, currentPath, body }) {
+function renderLayout({ site, title, description, canonicalPath, currentPath, body, preview }) {
   const canonicalUrl = `${site.brand.domain}${canonicalPath}`;
   return `<!doctype html>
 <html lang="en">
@@ -81,7 +81,10 @@ function renderLayout({ site, title, description, canonicalPath, currentPath, bo
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="${esc(canonicalUrl)}">
+<meta property="og:url" content="${esc(canonicalUrl)}">${preview?.type === 'image' ? `
+<meta property="og:image" content="${esc(site.brand.domain + preview.src)}">
+<meta property="og:image:alt" content="${esc(preview.alt)}">
+<meta name="twitter:card" content="summary_large_image">` : ''}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -295,7 +298,8 @@ function renderChapter(app, index) {
       <span>${esc(app.platforms.join(' · '))}</span>
     </div>
     <div class="app-actions">${action ? `
-      ${action}` : ''}
+      ${action}` : ''}${app.practiceUrl ? `
+      <a class="link" href="${esc(app.practiceUrl)}">Practice online</a>` : ''}
       <a class="link" href="/apps/${esc(app.slug)}/">Explore ${esc(app.shortName)} →</a>
     </div>
   </div>
@@ -308,6 +312,9 @@ function renderChapter(app, index) {
 
 function buildHome(site, apps) {
   const featured = apps.find((a) => a.slug === site.brand.featuredSlug) || apps[0];
+  const releasedLinks = apps.filter(a => a.status === 'released')
+    .map(a => `<a href="/apps/${esc(a.slug)}/">${a.icon.type === 'image' ? `<img src="${esc(a.icon.src)}" alt="" width="24" height="24">` : ''}${esc(a.shortName)}</a>`)
+    .join('\n      ');
   const betaCandidates = apps.filter((a) => a.status !== 'released');
   const betaCheckboxes = betaCandidates
     .map(
@@ -328,7 +335,11 @@ function buildHome(site, apps) {
     <div class="hero-cta">
       <a class="btn big" href="/apps/${esc(featured.slug)}/">Explore ${esc(featured.shortName)} <span class="arr">→</span></a>
       <a class="link" href="#apps">See all ${apps.length} apps</a>
-    </div>
+    </div>${releasedLinks ? `
+    <div class="released-links">
+      <span class="mono">Available now</span>
+      ${releasedLinks}
+    </div>` : ''}
   </div>
 
   <div class="stage rv">
@@ -430,6 +441,21 @@ function buildHome(site, apps) {
 }
 
 function buildAppPage(site, app) {
+  const facts = `<div class="meta-card">
+        <div class="meta-row"><span>Category</span><b>${esc(app.category)}</b></div>
+        <div class="meta-row"><span>Platforms</span><b>${esc(app.platforms.join(', '))}</b></div>
+        <div class="meta-row"><span>Languages</span><b>${esc((app.languages || ['English']).join(', '))}</b></div>
+        <div class="meta-row"><span>Pricing</span><b>${esc(app.pricing.summary)}</b></div>
+        <div class="meta-row"><span>Highlights</span><b>${esc(app.pricing.highlights.join(' · '))}</b></div>
+      </div>`;
+  const demo = app.demo ? `<figure class="app-demo">
+        <video controls playsinline preload="none" poster="${esc(app.demo.poster)}" src="${esc(app.demo.src)}" aria-label="${esc(app.demo.caption)}" aria-describedby="demo-description">
+          <a href="${esc(app.demo.src)}">Watch the demo</a>
+        </video>
+        <figcaption>${esc(app.demo.caption)}</figcaption>
+        <span id="demo-description" hidden>${esc(app.demo.description)}</span>
+      </figure>` : '';
+
   const capSections = Array.isArray(app.sections) && app.sections.length
     ? `<section class="sub-sec">
       <div class="container">
@@ -490,17 +516,13 @@ function buildAppPage(site, app) {
         <p class="sub-lede">${esc(app.pitch)} ${esc(app.pitchEmphasis || '')}</p>
         <p class="sub-summary">${esc(app.summary)}</p>
         <div class="app-actions" style="margin-top:28px">
-          ${renderProductAction(app, true)}
+          ${renderProductAction(app, true)}${app.practiceUrl ? `
+          <a class="link" href="${esc(app.practiceUrl)}">Practice in your browser</a>` : ''}${app.status === 'released' && app.productUrl ? `
+          <a class="link" href="${esc(app.productUrl)}">Visit ${esc(app.shortName)} website</a>` : ''}
           <a class="link" href="/privacy/#${esc(app.slug)}">Privacy &amp; data handling</a>
         </div>
       </div>
-      <div class="meta-card">
-        <div class="meta-row"><span>Category</span><b>${esc(app.category)}</b></div>
-        <div class="meta-row"><span>Platforms</span><b>${esc(app.platforms.join(', '))}</b></div>
-        <div class="meta-row"><span>Languages</span><b>${esc((app.languages || ['English']).join(', '))}</b></div>
-        <div class="meta-row"><span>Pricing</span><b>${esc(app.pricing.summary)}</b></div>
-        <div class="meta-row"><span>Highlights</span><b>${esc(app.pricing.highlights.join(' · '))}</b></div>
-      </div>
+      ${demo || facts}
     </div>
 
     <div class="stage" style="margin-top:56px;padding:0">
@@ -518,7 +540,7 @@ ${capSections}
 <section class="sub-sec">
   <div class="container">
     <div class="info-grid">
-      <div class="info-box">
+      ${demo ? facts : ''}<div class="info-box">
         <h3>Privacy &amp; local security</h3>
         <p>${esc(app.privacy.summary)}</p>
         <ul>${app.privacy.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
@@ -531,7 +553,8 @@ ${faqHtml}`;
 
   return renderLayout({
     site,
-    title: `${app.name} — ${site.brand.name}`,
+    preview: app.preview,
+    title: `${app.pageTitle || app.name} — ${site.brand.name}`,
     description: app.tagline,
     canonicalPath: `/apps/${app.slug}/`,
     currentPath: '/#apps',
@@ -690,6 +713,7 @@ export function buildSite() {
       url: `${site.brand.domain}/apps/${a.slug}/`,
       appStoreUrl: a.appStoreUrl || null,
       ...(a.productUrl ? { productUrl: a.productUrl } : {}),
+      ...(a.practiceUrl ? { practiceUrl: a.practiceUrl } : {}),
     })),
   };
   writeOut('apps.json', JSON.stringify(catalog, null, 2) + '\n');

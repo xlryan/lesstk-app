@@ -1,0 +1,106 @@
+{
+  "slug": "quaver",
+  "order": 7,
+  "featured": false,
+  "name": "Quaver",
+  "pageTitle": "Quaver: Metronome & Tuner for iPhone, iPad and Mac",
+  "shortName": "Quaver",
+  "category": "Metronome & tuner for iPhone, iPad & Mac",
+  "tagline": "Practice with a metronome, tune an instrument and see which taps came early or late. Quaver works offline on iPhone, iPad and Mac.",
+  "status": "released",
+  "statusLabel": "Available on the App Store",
+  "platforms": ["iOS 17+", "iPadOS 17+", "macOS 14+", "watchOS 10+ remote"],
+  "languages": ["English", "简体中文", "繁體中文"],
+  "appStoreUrl": "https://apps.apple.com/us/app/quaver-metronome-tuner/id6752542780",
+  "productUrl": "https://lesstk.com/en/quaver",
+  "practiceUrl": "https://lesstk.com/en",
+  "demo": {
+    "src": "/assets/quaver/silent-bar.mp4",
+    "poster": "/assets/quaver/silent-bar.jpg",
+    "caption": "10-second challenge · 120 BPM · Sound on",
+    "description": "Tap four beats per bar. The click stops at 6 seconds and returns at 8 seconds. Keep tapping through those four silent beats."
+  },
+  "pricing": {
+    "model": "freemium_with_lifetime",
+    "summary": "Free metronome and standard tuning. One App Store purchase unlocks Quaver Pro for life on iPhone, iPad and Mac. Web Pro is separate.",
+    "highlights": ["Offline practice", "No account required in the app", "Optional themes sold separately"]
+  },
+  "icon": {
+    "type": "image",
+    "src": "/assets/quaver/icon.webp"
+  },
+  "preview": {
+    "type": "image",
+    "src": "/assets/quaver/metronome.jpg",
+    "alt": "Quaver’s metronome on Mac with the dial set to 112 BPM and controls for accents and subdivisions.",
+    "captionLeft": "Quaver for Mac",
+    "captionRight": "Metronome · 112 BPM"
+  },
+  "pitch": "One silent bar.",
+  "pitchEmphasis": "Still in time?",
+  "summary": "Tap along for three bars. With Quaver Pro, the click drops out for the fourth. Keep tapping. When the click comes back, do you land on beat one?",
+  "highlights": [
+    { "lead": "Set the tempo", "tail": "by tapping a beat or sliding the weight on the pendulum." },
+    { "lead": "Check your timing", "tail": "after a rhythm exercise to see which taps were early or late." },
+    { "lead": "Tune a string", "tail": "with the microphone or match a reference note by ear." },
+    { "lead": "Build a drum loop", "tail": "with kick, snare and hi-hat, then play your part over it." }
+  ],
+  "sections": [
+    {
+      "title": "Try the silent bar",
+      "items": [
+        "Set 4/4 at 120 BPM to match the video, or start at 80 BPM. Count to four and tap once on each beat.",
+        "In the metronome, choose Gap with Quaver Pro. Set Bars with click to 3 and Silent bars to 1.",
+        "Keep counting through the quiet bar. If your next downbeat comes before the click, you sped up. If it comes after, you slowed down."
+      ]
+    },
+    {
+      "title": "Hear two rhythms at once",
+      "items": [
+        "Try three against two. Listen to each ring on its own, then play both and hear where their first beats meet.",
+        "Take a pattern into a tapping exercise. Review the beats that gave you trouble and try those bars again at a slower tempo."
+      ]
+    },
+    {
+      "title": "Practice a phrase",
+      "items": [
+        "Tune your instrument, then look up a chord on the guitar fretboard or piano keyboard. Listen to how the notes change when you switch inversions.",
+        "Loop a few bars in Piano and slow them down. When the phrase feels comfortable, try playing along with a drum groove."
+      ]
+    }
+  ],
+  "roadmap": [],
+  "privacy": {
+    "summary": "The Quaver app works offline without a Quaver account. It stores settings and practice history on your device. Lesstk does not collect your practice data or track you in the app.",
+    "bullets": [
+      "The tuner and listening exercises ask permission to use the microphone. Quaver analyzes the sound on your device without saving or uploading microphone recordings. The metronome works with microphone access off.",
+      "If you enable iCloud, devices using the same Apple Account can sync presets, chord charts and selected practice progress. Piano MIDI recordings and imported pieces stay on the device.",
+      "You choose where to save exported WAV and MIDI files. If you choose a cloud drive, its provider handles syncing.",
+      "Apple handles purchases and restores. Quaver checks transactions on your device. This description covers the App Store app. Browser practice is a separate service."
+    ]
+  },
+  "support": {
+    "faq": [
+      {
+        "q": "How do I make the click go quiet for one bar?",
+        "a": "Open the metronome and select Gap. Set Bars with click to 3 and Silent bars to 1, then start playback. Gap training requires Quaver Pro. The regular metronome is free."
+      },
+      {
+        "q": "How do I find Quaver if the download link opens the App Store home page?",
+        "a": "Search the App Store for Quaver: Metronome & Tuner. The app ID is 6752542780. Availability depends on your storefront."
+      },
+      {
+        "q": "Can I use my App Store purchase in the browser?",
+        "a": "No. The one-time App Store purchase covers Quaver Pro on iPhone, iPad and Mac. Use the same Apple Account and choose Restore Purchases in Quaver Pro. Web Pro is separate and shares access with the WeChat mini program when you use the same account."
+      },
+      {
+        "q": "Where does the sound play when I use Apple Watch?",
+        "a": "Your paired iPhone plays the click. Keep the watch connected to your iPhone and use the watch dial to start or stop playback."
+      },
+      {
+        "q": "Can I tune without enabling the microphone?",
+        "a": "Yes. Play a reference note and match the pitch by ear. To see how sharp or flat a string is, allow microphone access for Quaver in system settings."
+      }
+    ]
+  }
+}

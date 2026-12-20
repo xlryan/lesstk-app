@@ -95,6 +95,9 @@ export function validateAll() {
     for (const field of ['name', 'shortName', 'category', 'tagline', 'statusLabel', 'pitch', 'summary']) {
       assert(isNonEmptyString(app[field]), `${rel}: ${field} is required`, errors);
     }
+    if (app.pageTitle !== undefined) {
+      assert(isNonEmptyString(app.pageTitle), `${rel}: pageTitle must be a non-empty string`, errors);
+    }
     if (isNonEmptyString(app.pitch)) {
       assert(app.pitch.length <= 90, `${rel}: pitch must be <= 90 characters (got ${app.pitch.length})`, errors);
     }
@@ -104,8 +107,22 @@ export function validateAll() {
 
     if (app.productUrl !== undefined) {
       const productSite = /^https:\/\/[a-z0-9]+(?:-[a-z0-9]+)*\.lesstk\.app\/$/;
-      assert(isNonEmptyString(app.productUrl) && productSite.test(app.productUrl),
-        `${rel}: productUrl must be an HTTPS product homepage under lesstk.app`, errors);
+      const quaverSite = app.slug === 'quaver' && app.productUrl === 'https://lesstk.com/en/quaver';
+      assert(isNonEmptyString(app.productUrl) && (productSite.test(app.productUrl) || quaverSite),
+        `${rel}: productUrl must be a verified HTTPS product homepage`, errors);
+    }
+    if (app.practiceUrl !== undefined) {
+      assert(app.slug === 'quaver' && app.practiceUrl === 'https://lesstk.com/en',
+        `${rel}: practiceUrl must be the Quaver practice site`, errors);
+    }
+    if (app.demo !== undefined) {
+      const demo = app.demo;
+      assert(assetExists(demo?.src, app.slug) && demo.src.endsWith('.mp4'),
+        `${rel}: demo.src must be a local MP4`, errors);
+      assert(assetExists(demo?.poster, app.slug) && /\.(jpg|webp|png)$/.test(demo.poster),
+        `${rel}: demo.poster must be a local image`, errors);
+      assert(isNonEmptyString(demo?.caption) && isNonEmptyString(demo?.description),
+        `${rel}: demo caption and description are required`, errors);
     }
 
     if (app.status !== 'released') {

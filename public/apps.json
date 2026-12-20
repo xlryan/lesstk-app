@@ -1,7 +1,7 @@
 {
   "brand": "lesstk",
   "domain": "https://lesstk.app",
-  "generatedAt": "2026-12-19",
+  "generatedAt": "2026-12-20",
   "apps": [
     {
       "slug": "ai-server",
@@ -82,6 +82,23 @@
       "url": "https://lesstk.app/apps/tidy-sense/",
       "appStoreUrl": null,
       "productUrl": "https://tidysense.lesstk.app/"
+    },
+    {
+      "slug": "quaver",
+      "name": "Quaver",
+      "category": "Metronome & tuner for iPhone, iPad & Mac",
+      "status": "released",
+      "statusLabel": "Available on the App Store",
+      "platforms": [
+        "iOS 17+",
+        "iPadOS 17+",
+        "macOS 14+",
+        "watchOS 10+ remote"
+      ],
+      "url": "https://lesstk.app/apps/quaver/",
+      "appStoreUrl": "https://apps.apple.com/us/app/quaver-metronome-tuner/id6752542780",
+      "productUrl": "https://lesstk.com/en/quaver",
+      "practiceUrl": "https://lesstk.com/en"
     }
   ]
 }

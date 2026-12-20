@@ -68,6 +68,19 @@ nav .container{display:flex;align-items:center;justify-content:space-between;hei
 .hero p.lede{font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:var(--ink-2);max-width:42ch;margin:20px auto 0}
 .hero-cta{display:flex;gap:24px;align-items:center;justify-content:center;margin-top:34px;flex-wrap:wrap}
 
+.released-links,.released-links a{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+.released-links{margin-top:24px;gap:6px 18px;font-size:15px}
+.released-links .mono,.app-demo figcaption{color:var(--ink-2)}
+.released-links a{gap:8px;min-height:44px;font-weight:600}
+.released-links a:hover{text-decoration:underline;text-underline-offset:4px}
+.released-links img{border-radius:22.5%}
+.app-demo{width:min(100%,336px);justify-self:center;align-self:center}
+.app-demo video{display:block;width:100%;border-radius:18px;background:var(--night);aspect-ratio:4/5}
+.app-demo figcaption{text-align:center;font-size:14px;margin-top:12px}
+.sub-head:has(.app-demo){align-items:center}
+.info-grid .meta-card{align-self:start}
+@media (max-width:420px){.released-links .mono{width:100%}}
+
 /* product stage */
 .stage{position:relative;margin:clamp(56px,7vw,96px) auto 0;max-width:1120px;padding:0 var(--pad)}
 .stage::before{content:"";position:absolute;inset:8% 0 -6%;background:radial-gradient(60% 55% at 50% 45%,rgba(255,74,28,.10),transparent 70%),radial-gradient(40% 40% at 20% 70%,rgba(120,110,95,.12),transparent 70%);filter:blur(10px);z-index:-1}

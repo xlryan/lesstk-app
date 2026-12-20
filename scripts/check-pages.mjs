@@ -6,6 +6,7 @@ const { site, apps, errors } = validateAll();
 assert.deepEqual(errors, []);
 const read = file => readFileSync(new URL('../public/' + file, import.meta.url), 'utf8');
 const home = read('index.html');
+const releasedLinks = home.match(/<div class="released-links">([\s\S]*?)<\/div>/)?.[1] || '';
 const privacy = read('privacy/index.html');
 const support = read('support/index.html');
 const sitemap = read('sitemap.xml');
@@ -20,8 +21,10 @@ for (const [i, app] of apps.entries()) {
   const url = site.brand.domain + route;
   const detail = read('apps/' + slug + '/index.html');
   const released = status === 'released';
+  assert.equal(releasedLinks.includes('href="' + route + '"'), released, slug + ' homepage availability');
   assert.ok(home.includes('id="app-' + slug + '"') && home.includes('href="' + route + '"'), slug + ' missing on home');
   assert.ok(detail.includes('rel="canonical" href="' + url + '"'), slug + ' missing canonical');
+  assert.ok(detail.includes('<title>' + escape(app.pageTitle || app.name) + ' — ' + escape(site.brand.name) + '</title>'), slug + ' missing page title');
   assert.ok(sitemap.includes('<loc>' + url + '</loc>'), slug + ' missing in sitemap');
   assert.equal(catalog[i].url, url);
   assert.equal(catalog[i].status, status);
@@ -41,11 +44,31 @@ for (const [i, app] of apps.entries()) {
   }
   if (app.productUrl) {
     assert.equal(catalog[i].productUrl, app.productUrl, slug + ' product site missing from catalog');
+    const link = 'href="' + escape(app.productUrl) + '"';
+    assert.ok(detail.includes(link), slug + ' missing product site');
     if (!released) {
-      const link = 'href="' + escape(app.productUrl) + '"';
-      assert.ok(home.includes(link) && detail.includes(link), slug + ' missing product site');
+      assert.ok(home.includes(link), slug + ' missing product site on home');
       assert.ok(!detail.includes('Request TestFlight'), slug + ' unexpected TestFlight offer');
     }
+  }
+  if (app.practiceUrl) {
+    const link = 'href="' + escape(app.practiceUrl) + '"';
+    assert.equal(catalog[i].practiceUrl, app.practiceUrl, slug + ' practice site missing from catalog');
+    assert.ok(home.includes(link) && detail.includes(link), slug + ' missing practice link');
+  }
+  if (app.demo) {
+    const video = detail.match(/<video\b[^>]*>/)?.[0] || '';
+    assert.ok(/\bcontrols\b/.test(video) && /\bplaysinline\b/.test(video) && !/\bautoplay\b/.test(video), slug + ' demo playback');
+    for (const key of ['src', 'poster']) {
+      const path = app.demo[key];
+      assert.ok(video.includes(key + '="' + escape(path) + '"'), slug + ' missing demo ' + key);
+      const source = readFileSync(new URL('../content' + path, import.meta.url));
+      assert.ok(source.length && source.equals(readFileSync(new URL('../public' + path, import.meta.url))), path);
+    }
+    assert.ok(detail.includes(escape(app.demo.caption)) && detail.includes(escape(app.demo.description)), slug + ' demo text');
+  }
+  if (app.preview.type === 'image') {
+    assert.ok(detail.includes('property="og:image" content="' + escape(site.brand.domain + app.preview.src) + '"'), slug + ' share image');
   }
   for (const asset of [app.icon, app.preview]) {
     if (asset.type !== 'image') continue;
