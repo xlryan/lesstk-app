@@ -732,6 +732,12 @@ export function buildSite() {
   };
   writeOut('apps.json', JSON.stringify(catalog, null, 2) + '\n');
 
+  // Share the validated store allowlist with Pages Functions and the Node checks.
+  const channels = catalog.apps.map(a => [a.slug, {
+    status: a.status, appStoreUrl: !!a.appStoreUrl, appStoreUrlCN: !!a.appStoreUrlCN,
+  }]);
+  writeOut('store-channels.js', 'export default new Map(' + JSON.stringify(channels, null, 2) + ');\n');
+
   const urls = [
     `${site.brand.domain}/`,
     `${site.brand.domain}/privacy/`,

@@ -1,7 +1,6 @@
 import { automated } from '../../src/traffic.js';
-import catalog from '../../public/apps.json' with { type: 'json' };
+import apps from '../../public/store-channels.js';
 
-const apps = new Map(catalog.apps.map(app => [app.slug, app]));
 const increment = `INSERT INTO daily_metrics(day,app,channel,engaged,deep,clicks)
   VALUES(date('now','+8 hours'),?,?,?,?,?)
   ON CONFLICT(day,app,channel) DO UPDATE SET
