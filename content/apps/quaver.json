@@ -12,6 +12,7 @@
   "platforms": ["iOS 17+", "iPadOS 17+", "macOS 14+", "watchOS 10+ remote"],
   "languages": ["English", "简体中文", "繁體中文"],
   "appStoreUrl": "https://apps.apple.com/us/app/quaver-metronome-tuner/id6752542780",
+  "appStoreUrlCN": "https://apps.apple.com/cn/app/quaver-%E8%8A%82%E6%8B%8D%E5%99%A8%E4%B8%8E%E8%B0%83%E9%9F%B3%E5%99%A8/id6752542780",
   "productUrl": "https://lesstk.com/en/quaver",
   "practiceUrl": "https://lesstk.com/en",
   "demo": {
@@ -87,7 +88,7 @@
       },
       {
         "q": "How do I find Quaver if the download link opens the App Store home page?",
-        "a": "Search the App Store for Quaver: Metronome & Tuner. The app ID is 6752542780. Availability depends on your storefront."
+        "a": "For the mainland China store, use 中国区下载 on the Quaver product page. You can also search the App Store for Quaver: Metronome & Tuner or Quaver 节拍器与调音器. Both listings have app ID 6752542780."
       },
       {
         "q": "Can I use my App Store purchase in the browser?",

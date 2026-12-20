@@ -125,6 +125,12 @@ export function validateAll() {
         `${rel}: demo caption and description are required`, errors);
     }
 
+    if (app.appStoreUrlCN !== undefined) {
+      const primaryId = String(app.appStoreUrl).match(/\/id([0-9]+)\/?(?:[?#]|$)/)?.[1];
+      const chinaId = String(app.appStoreUrlCN).match(/^https:\/\/apps\.apple\.com\/cn\/app\/(?:[^/?#\s]+\/)?id([0-9]+)\/?$/)?.[1];
+      assert(app.status === 'released' && isNonEmptyString(app.appStoreUrlCN) && primaryId && primaryId === chinaId,
+        `${rel}: appStoreUrlCN must point to the same released app on the China mainland App Store`, errors);
+    }
     if (app.status !== 'released') {
       assert(app.appStoreUrl === '', `${rel}: appStoreUrl must be empty unless status === "released"`, errors);
     } else {

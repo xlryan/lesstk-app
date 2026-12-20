@@ -274,7 +274,11 @@ function renderProductAction(app, detail = false) {
     return '';
   }
   const target = url === app.appStoreUrl ? ' target="_blank" rel="noopener"' : '';
-  return `<a class="btn${detail ? ' big' : ''}" href="${esc(url)}"${target}>${esc(label)} <span class="arr">→</span></a>`;
+  const primary = `<a class="btn${detail ? ' big' : ''}" href="${esc(url)}"${target}>${esc(label)} <span class="arr">→</span></a>`;
+  if (!app.appStoreUrlCN) return primary;
+  return `<div class="store-links">${primary}
+        <a class="link" lang="zh-CN" href="${esc(app.appStoreUrlCN)}" target="_blank" rel="noopener" aria-label="中国区下载 ${esc(app.shortName)}">中国区下载 ↗</a>
+      </div>`;
 }
 
 function renderChapter(app, index) {
@@ -716,6 +720,7 @@ export function buildSite() {
       platforms: a.platforms,
       url: `${site.brand.domain}/apps/${a.slug}/`,
       appStoreUrl: a.appStoreUrl || null,
+      ...(a.appStoreUrlCN ? { appStoreUrlCN: a.appStoreUrlCN } : {}),
       ...(a.productUrl ? { productUrl: a.productUrl } : {}),
       ...(a.practiceUrl ? { practiceUrl: a.practiceUrl } : {}),
     })),

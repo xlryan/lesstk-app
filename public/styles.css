@@ -74,6 +74,9 @@ nav .container{display:flex;align-items:center;justify-content:space-between;hei
 .released-links a{gap:8px;min-height:44px;font-weight:600}
 .released-links a:hover{text-decoration:underline;text-underline-offset:4px}
 .released-links img{border-radius:22.5%}
+.store-links{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px}
+.store-links .link{font-size:14px}
+.sub-head .store-links{flex-basis:100%}
 .app-demo{width:min(100%,336px);justify-self:center;align-self:center}
 .app-demo video{display:block;width:100%;border-radius:18px;background:var(--night);aspect-ratio:4/5}
 .app-demo figcaption{text-align:center;font-size:14px;margin-top:12px}
@@ -82,7 +85,9 @@ nav .container{display:flex;align-items:center;justify-content:space-between;hei
 @media (max-width:600px){
   .sub-head:has(.app-demo){gap:26px}
   .sub-head:has(.app-demo) .app-actions{gap:14px 18px}
-  .sub-head:has(.app-demo) .btn.big{width:100%;justify-content:center;padding:0 12px}
+  .sub-head:has(.app-demo) .btn.big{height:46px;justify-content:center;padding:0 14px;font-size:14px}
+  .sub-head .store-links{gap:12px}
+  .sub-head .store-links .link{white-space:nowrap}
   .sub-head:has(.app-demo) .link{font-size:14px}
   .sub-head:has(.app-demo) .sub-summary{font-size:16px;line-height:1.45}
 }
@@ -359,7 +364,7 @@ footer{padding:80px 0 36px}
   .nav-r a.l{display:none}
   .sec-head,.sub-head,.info-grid{grid-template-columns:1fr}
   .sec-head p{justify-self:start}
-  .chapter,.chapter.flip{grid-template-columns:1fr}
+  .chapter,.chapter.flip{grid-template-columns:minmax(0,1fr)}
   .chapter.flip .copy{order:0}
   .craft,.promise,.cap-grid{grid-template-columns:1fr}
   .shell{grid-template-columns:1fr;height:auto}
@@ -370,6 +375,13 @@ footer{padding:80px 0 36px}
   .paper-ui{grid-template-columns:1fr}
   .tools{display:none}
   .sq-side{display:none}
+}
+@media (max-width:480px){
+  .phone{max-width:100%}
+  .pick-tb,.pick-ft{flex-wrap:wrap;gap:8px 12px;justify-content:center}
+  .pick-ft .prog{margin:auto}
+  .pick-ft .prog i{width:80px}
+  .pick-ui{height:420px;grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}

@@ -49,6 +49,11 @@ for (const [i, app] of apps.entries()) {
   } else {
     assert.ok(!detail.includes('href="https://apps.apple.com/'), slug + ' unexpected download link');
   }
+  if (app.appStoreUrlCN) {
+    const link = 'href="' + escape(app.appStoreUrlCN) + '"';
+    assert.ok(home.includes(link) && detail.includes(link), slug + ' missing mainland China download link');
+    assert.equal(catalog[i].appStoreUrlCN, app.appStoreUrlCN);
+  }
   if (app.productUrl) {
     assert.equal(catalog[i].productUrl, app.productUrl, slug + ' product site missing from catalog');
     const link = 'href="' + escape(app.productUrl) + '"';
