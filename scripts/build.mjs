@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { buildResources, structured } from './ssh.mjs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -38,7 +39,7 @@ function copyDirRecursive(src, dest) {
   }
 }
 
-function renderNav(site, currentPath = '/') {
+function renderNav(site, currentPath = '/', ssh = false) {
   const links = site.navigation
     .map((item) => {
       const active = currentPath === item.href ? ' aria-current="page"' : '';
@@ -50,7 +51,7 @@ function renderNav(site, currentPath = '/') {
     <a class="logo" href="/" aria-label="${esc(site.brand.name)}"><span class="logo-mark"></span>${esc(site.brand.name)}<i>.</i></a>
     <div class="nav-r">
       ${links}
-      <a class="btn" href="/#beta">Join the beta <span class="arr">→</span></a>
+      <a class="btn" href="${ssh ? (currentPath === '/ssh/' ? '/apps/ai-server/' : '/ssh/') : '/#beta'}">${ssh ? (currentPath === '/ssh/' ? 'Lesstk SSH' : 'Guides &amp; tools') : 'Join the beta'} <span class="arr">→</span></a>
     </div>
   </div>
 </nav>`;
@@ -82,7 +83,7 @@ function renderFooter(site) {
 </footer>`;
 }
 
-function renderLayout({ site, title, description, canonicalPath, currentPath, body, preview }) {
+function renderLayout({ site, title, description, canonicalPath, currentPath, body, preview, ssh = false, schema = '' }) {
   const canonicalUrl = `${site.brand.domain}${canonicalPath}`;
   return `<!doctype html>
 <html lang="en">
@@ -104,10 +105,12 @@ function renderLayout({ site, title, description, canonicalPath, currentPath, bo
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=${STYLE_VERSION}">
+${ssh ? '<meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">' : ''}
+${schema}
 </head>
 <body>
 
-${renderNav(site, currentPath)}
+${renderNav(site, currentPath, ssh)}
 
 ${body}
 
@@ -462,6 +465,7 @@ function buildHome(site, apps) {
 }
 
 function buildAppPage(site, app) {
+  const ssh = app.slug === 'ai-server';
   const facts = `<div class="meta-card">
         <div class="meta-row"><span>Category</span><b>${esc(app.category)}</b></div>
         <div class="meta-row"><span>Platforms</span><b>${esc(app.platforms.join(', '))}</b></div>
@@ -470,7 +474,7 @@ function buildAppPage(site, app) {
         <div class="meta-row"><span>Highlights</span><b>${esc(app.pricing.highlights.join(' · '))}</b></div>
       </div>`;
   const demo = app.demo ? `<figure class="app-demo" style="min-width:0">
-        <video controls playsinline preload="none" width="336" style="max-width:100%;height:auto" poster="${esc(app.demo.poster)}" src="${esc(app.demo.src)}" aria-label="${esc(app.demo.caption)}" aria-describedby="demo-description">
+        <video controls playsinline preload="none" width="${ssh ? 960 : 336}" style="max-width:100%;height:auto" poster="${esc(app.demo.poster)}" src="${esc(app.demo.src)}" aria-label="${esc(app.demo.caption)}" aria-describedby="demo-description">
           <a href="${esc(app.demo.src)}">Watch the demo</a>
         </video>
         <figcaption>${esc(app.demo.caption)}</figcaption>
@@ -537,7 +541,7 @@ function buildAppPage(site, app) {
         <p class="sub-lede">${esc(app.pitch)} ${esc(app.pitchEmphasis || '')}</p>
         <p class="sub-summary">${esc(app.summary)}</p>
         <div class="app-actions" style="margin-top:28px">
-          ${renderProductAction(app, true)}${app.practiceUrl ? `
+          ${renderProductAction(app, true)}${ssh ? '<a class="link" href="/ssh/">Guides &amp; free tools</a>' : ''}${app.practiceUrl ? `
           <a class="link" href="${esc(app.practiceUrl)}">Practice in your browser</a>` : ''}${app.status === 'released' && app.productUrl ? `
           <a class="link" href="${esc(app.productUrl)}">Visit the ${esc(app.shortName)} website</a>` : ''}
           <a class="link" href="/privacy/#${esc(app.slug)}">Privacy &amp; data handling</a>
@@ -574,7 +578,12 @@ ${faqHtml}`;
 
   return renderLayout({
     site,
-    preview: app.preview,
+    preview: app.preview, ssh,
+    schema: ssh ? structured('SoftwareApplication', {
+      name:app.name,alternateName:'AI Server',url:site.brand.domain+'/apps/ai-server/',
+      downloadUrl:app.appStoreUrl,operatingSystem:app.platforms.join(', '),
+      description:app.tagline,applicationCategory:'DeveloperApplication'
+    }) : '',
     title: `${app.pageTitle || app.name} — ${site.brand.name}`,
     description: app.tagline,
     canonicalPath: `/apps/${app.slug}/`,
@@ -748,7 +757,14 @@ export function buildSite() {
   }]);
   writeOut('store-channels.js', 'export default new Map(' + JSON.stringify(channels, null, 2) + ');\n');
 
+  const resources = buildResources({
+    site, app:apps.find(a=>a.slug === 'ai-server'), renderLayout, renderProductAction, esc, writeOut
+  });
+  for (const f of ['ssh.css','ssh-tools.mjs','ssh-ops.mjs','ssh-data.mjs','ssh-yaml.mjs']) {
+    fs.copyFileSync(path.join(SRC_DIR,f),path.join(PUBLIC_DIR,f));
+  }
   const urls = [
+    ...resources,
     `${site.brand.domain}/`,
     `${site.brand.domain}/privacy/`,
     `${site.brand.domain}/support/`,

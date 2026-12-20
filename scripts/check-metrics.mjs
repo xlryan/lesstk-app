@@ -40,7 +40,8 @@ function load(pathname='/', webdriver=false, userAgent=ua, search='', referrer='
   const listen = (key, fn) => { handlers[key] = fn; };
   const window = { addEventListener: listen };
   window.top = window;
-  const document = { referrer, visibilityState:'visible', addEventListener:listen, documentElement:{scrollHeight:2000} };
+  const document = { querySelector: selector => selector === 'meta[name="ssh-resource"]' &&
+      pathname.startsWith('/tools/'), referrer, visibilityState:'visible', addEventListener:listen, documentElement:{scrollHeight:2000} };
   let timer;
   const context = { window, document, URL, URLSearchParams, location:{hostname:'lesstk.app',pathname,search},
     navigator:{webdriver,userAgent}, Date:{now:()=>now}, performance:{now:()=>now},
@@ -139,3 +140,15 @@ for (const file of ['index.html','apps/mood/index.html','privacy/index.html','su
   }
 }
 console.log('Verified attribution, social links, outbound clicks and unique converting visits.');
+
+storage.clear();
+sent.length = 0;
+const landing = load('/tools/docker/', false, ua, '?utm_source=bluesky&extra=ignored');
+landing.timer().fn();
+const ssh = load('/apps/ai-server/',false,ua,'','https://lesstk.app/tools/docker/');
+ssh.handlers.click({isTrusted:true,target:{closest:()=>({dataset:{download:'ai-server:store'}})}});
+assert.deepEqual(sent,[
+  {event:'engaged',app:'ai-server',channel:'',source:'bluesky',first:false},
+  {event:'click',app:'ai-server',channel:'store',source:'bluesky',first:true}
+]);
+for(const data of sent) assert.equal(await post(data),202);
