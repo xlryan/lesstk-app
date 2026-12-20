@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { validateAll } from './validate.mjs';
 
@@ -6,6 +7,11 @@ const { site, apps, errors } = validateAll();
 assert.deepEqual(errors, []);
 const read = file => readFileSync(new URL('../public/' + file, import.meta.url), 'utf8');
 const home = read('index.html');
+const styleVersion = createHash('sha256').update(read('styles.css')).digest('hex').slice(0, 12);
+const cssLink = 'href="/styles.css?v=' + styleVersion + '"';
+for (const file of ['index.html', 'privacy/index.html', 'support/index.html', '404.html']) {
+  assert.ok(read(file).includes(cssLink), file + ' missing current stylesheet');
+}
 const releasedLinks = home.match(/<div class="released-links">([\s\S]*?)<\/div>/)?.[1] || '';
 const privacy = read('privacy/index.html');
 const support = read('support/index.html');
@@ -20,6 +26,7 @@ for (const [i, app] of apps.entries()) {
   const route = '/apps/' + slug + '/';
   const url = site.brand.domain + route;
   const detail = read('apps/' + slug + '/index.html');
+  assert.ok(detail.includes(cssLink), slug + ' missing current stylesheet');
   const released = status === 'released';
   assert.equal(releasedLinks.includes('href="' + route + '"'), released, slug + ' homepage availability');
   assert.ok(home.includes('id="app-' + slug + '"') && home.includes('href="' + route + '"'), slug + ' missing on home');
@@ -58,6 +65,7 @@ for (const [i, app] of apps.entries()) {
   }
   if (app.demo) {
     const video = detail.match(/<video\b[^>]*>/)?.[0] || '';
+    assert.ok(video.includes('max-width:100%'), slug + ' demo must fit narrow screens without cached styles');
     assert.ok(/\bcontrols\b/.test(video) && /\bplaysinline\b/.test(video) && !/\bautoplay\b/.test(video), slug + ' demo playback');
     for (const key of ['src', 'poster']) {
       const path = app.demo[key];

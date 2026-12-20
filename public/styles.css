@@ -78,6 +78,14 @@ nav .container{display:flex;align-items:center;justify-content:space-between;hei
 .app-demo video{display:block;width:100%;border-radius:18px;background:var(--night);aspect-ratio:4/5}
 .app-demo figcaption{text-align:center;font-size:14px;margin-top:12px}
 .sub-head:has(.app-demo){align-items:center}
+.sub-head>*{min-width:0}
+@media (max-width:600px){
+  .sub-head:has(.app-demo){gap:26px}
+  .sub-head:has(.app-demo) .app-actions{gap:14px 18px}
+  .sub-head:has(.app-demo) .btn.big{width:100%;justify-content:center;padding:0 12px}
+  .sub-head:has(.app-demo) .link{font-size:14px}
+  .sub-head:has(.app-demo) .sub-summary{font-size:16px;line-height:1.45}
+}
 .info-grid .meta-card{align-self:start}
 @media (max-width:420px){.released-links .mono{width:100%}}
 

@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateAll } from './validate.mjs';
@@ -7,6 +8,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC_DIR = path.join(ROOT, 'src');
 const ASSETS_DIR = path.join(ROOT, 'content', 'assets');
 const PUBLIC_DIR = path.join(ROOT, 'public');
+
+const STYLESHEET = fs.readFileSync(path.join(SRC_DIR, 'styles.css'));
+const STYLE_VERSION = createHash('sha256').update(STYLESHEET).digest('hex').slice(0, 12);
 
 function esc(value) {
   return String(value ?? '')
@@ -88,7 +92,7 @@ function renderLayout({ site, title, description, canonicalPath, currentPath, bo
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=${STYLE_VERSION}">
 </head>
 <body>
 
@@ -448,8 +452,8 @@ function buildAppPage(site, app) {
         <div class="meta-row"><span>Pricing</span><b>${esc(app.pricing.summary)}</b></div>
         <div class="meta-row"><span>Highlights</span><b>${esc(app.pricing.highlights.join(' · '))}</b></div>
       </div>`;
-  const demo = app.demo ? `<figure class="app-demo">
-        <video controls playsinline preload="none" poster="${esc(app.demo.poster)}" src="${esc(app.demo.src)}" aria-label="${esc(app.demo.caption)}" aria-describedby="demo-description">
+  const demo = app.demo ? `<figure class="app-demo" style="min-width:0">
+        <video controls playsinline preload="none" width="336" style="max-width:100%;height:auto" poster="${esc(app.demo.poster)}" src="${esc(app.demo.src)}" aria-label="${esc(app.demo.caption)}" aria-describedby="demo-description">
           <a href="${esc(app.demo.src)}">Watch the demo</a>
         </video>
         <figcaption>${esc(app.demo.caption)}</figcaption>
@@ -518,7 +522,7 @@ function buildAppPage(site, app) {
         <div class="app-actions" style="margin-top:28px">
           ${renderProductAction(app, true)}${app.practiceUrl ? `
           <a class="link" href="${esc(app.practiceUrl)}">Practice in your browser</a>` : ''}${app.status === 'released' && app.productUrl ? `
-          <a class="link" href="${esc(app.productUrl)}">Visit ${esc(app.shortName)} website</a>` : ''}
+          <a class="link" href="${esc(app.productUrl)}">Visit the ${esc(app.shortName)} website</a>` : ''}
           <a class="link" href="/privacy/#${esc(app.slug)}">Privacy &amp; data handling</a>
         </div>
       </div>
@@ -687,7 +691,7 @@ export function buildSite() {
   fs.rmSync(PUBLIC_DIR, { recursive: true, force: true });
   fs.mkdirSync(PUBLIC_DIR, { recursive: true });
 
-  fs.copyFileSync(path.join(SRC_DIR, 'styles.css'), path.join(PUBLIC_DIR, 'styles.css'));
+  writeOut('styles.css', STYLESHEET);
   fs.copyFileSync(path.join(SRC_DIR, 'app.js'), path.join(PUBLIC_DIR, 'app.js'));
   copyDirRecursive(ASSETS_DIR, path.join(PUBLIC_DIR, 'assets'));
 
