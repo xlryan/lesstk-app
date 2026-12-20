@@ -102,6 +102,10 @@
     "summary": "Join the TestFlight beta or get notified when new tools launch. One email per launch — nothing else.",
     "footnote": "We’ll never share your address. Unsubscribe anytime."
   },
+  "social": [
+    { "id": "x", "label": "X", "href": "https://x.com/xiaolianme" },
+    { "id": "bluesky", "label": "Bluesky", "href": "https://bsky.app/profile/lesstk.bsky.social" }
+  ],
   "footerLinks": [
     { "label": "Apps", "href": "/#apps" },
     { "label": "AI Server", "href": "/apps/ai-server/" },

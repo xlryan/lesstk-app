@@ -6,7 +6,7 @@ import { onRequest } from '../functions/api/metrics.js';
 
 const db = new DatabaseSync(':memory:');
 db.exec(readFileSync('scripts/metrics.sql','utf8'));
-const env = { METRICS: { prepare(sql) {
+const env = { METRICS: { batch: statements => statements.map(s => s.run()), prepare(sql) {
   return { bind: (...args) => ({ run: () => db.prepare(sql).run(...args) }) };
 } } };
 const origin = 'https://lesstk.app';
@@ -35,14 +35,14 @@ assert.equal(db.prepare('SELECT count(*) AS n FROM daily_metrics').get().n, 0);
 let now = 10000000;
 const storage = new Map();
 const sent = [];
-function load(pathname='/', webdriver=false, userAgent=ua) {
+function load(pathname='/', webdriver=false, userAgent=ua, search='', referrer='') {
   const handlers = {};
   const listen = (key, fn) => { handlers[key] = fn; };
   const window = { addEventListener: listen };
   window.top = window;
-  const document = { visibilityState:'visible', addEventListener:listen, documentElement:{scrollHeight:2000} };
+  const document = { referrer, visibilityState:'visible', addEventListener:listen, documentElement:{scrollHeight:2000} };
   let timer;
-  const context = { window, document, location:{hostname:'lesstk.app',pathname},
+  const context = { window, document, URL, URLSearchParams, location:{hostname:'lesstk.app',pathname,search},
     navigator:{webdriver,userAgent}, Date:{now:()=>now}, performance:{now:()=>now},
     sessionStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
     setTimeout(fn,ms){timer={fn,ms}}, clearTimeout(){timer=null},
@@ -94,3 +94,48 @@ for (const app of JSON.parse(readFileSync('public/apps.json','utf8')).apps) {
   }
 }
 console.log('Verified metrics, visit boundaries, download channels, bot filtering and SQLite counters.');
+
+for (const [search, referrer, expected] of [
+  ['?utm_source=X','https://bsky.app/','x'], ['', 'https://t.co/example','x'],
+  ['', 'https://bsky.app/profile/example','bluesky'], ['?utm_source=bsky','','bluesky'],
+  ['', 'https://old.reddit.com/r/test','reddit'], ['', 'https://www.google.com/','search'],
+  ['', 'https://notx.com/','other'], ['?utm_source=private-value','','other'],
+  ['', 'https://lesstk.app/apps/quaver/','direct'],
+]) {
+  storage.clear();
+  const tab = load('/',false,ua,search,referrer);
+  tab.timer().fn();
+  assert.equal(sent.at(-1).source, expected);
+}
+storage.clear();
+sent.length = 0;
+load('/',false,ua,'?utm_source=twitter').timer().fn();
+const detail = load('/apps/quaver/',false,ua,'','https://lesstk.app/');
+const social = {isTrusted:true,target:{closest:()=>({dataset:{social:'bluesky'}})}};
+detail.handlers.click(social);
+detail.handlers.click(social);
+detail.handlers.click(click);
+now+=2500;
+detail.handlers.click(click);
+assert.deepEqual(sent.map(e=>e.event),['engaged','outbound','click','click']);
+assert.deepEqual(sent.map(e=>e.first),[false,false,true,false]);
+assert.ok(sent.every(e=>e.source==='x'));
+for (const data of sent) assert.equal(await post(data),202);
+now+=1800001;
+detail.handlers.click(social);
+assert.equal(sent.at(-1).source,'direct');
+storage.clear();
+load('/',false,ua,'?utm_source=x').timer().fn();
+assert.equal(await post(sent.at(-1)),202);
+const totals = db.prepare("SELECT * FROM daily_sources WHERE source='x'").get();
+assert.deepEqual([totals.engaged_visits,totals.download_clicks,totals.converted_visits,
+  totals.conversion_pct,totals.bluesky_clicks,totals.x_clicks],[2,2,1,50,1,0]);
+for (const data of [{...event,source:'private'}, {...event,first:true}, {...event,first:'no'},
+  {...event,source:'x',event:'outbound',channel:'hack'}]) assert.equal(await post(data),400);
+for (const file of ['index.html','apps/mood/index.html','privacy/index.html','support/index.html']) {
+  const html = readFileSync('public/'+file,'utf8');
+  for (const [id,href] of [['x','https://x.com/xiaolianme'],['bluesky','https://bsky.app/profile/lesstk.bsky.social']]) {
+    assert.equal(html.split('href="'+href+'" data-social="'+id+'"').length-1, file==='index.html'?2:1);
+  }
+}
+console.log('Verified attribution, social links, outbound clicks and unique converting visits.');

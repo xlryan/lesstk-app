@@ -56,6 +56,12 @@ function renderNav(site, currentPath = '/') {
 </nav>`;
 }
 
+function socialLinks(site) {
+  return site.social.map(({ id, label, href }) =>
+    `<a href="${esc(href)}" data-social="${esc(id)}" target="_blank" rel="noopener noreferrer">${esc(label)} <span aria-hidden="true">↗</span></a>`
+  ).join(' ');
+}
+
 function renderFooter(site) {
   const links = site.footerLinks
     .map((item) => `<li><a href="${esc(item.href)}">${esc(item.label)}</a></li>`)
@@ -64,9 +70,12 @@ function renderFooter(site) {
   <div class="container">
     <div class="foot">
       <div class="sig2" aria-hidden="true">${esc(site.brand.name)}<i>.</i></div>
-      <ul>
-        ${links}
-      </ul>
+      <div class="foot-links">
+        <div class="social">${socialLinks(site)}</div>
+        <ul>
+          ${links}
+        </ul>
+      </div>
     </div>
     <div class="copyline mono"><span>${esc(site.brand.copyright)}</span><span>${esc(site.brand.colophon)}</span></div>
   </div>
@@ -418,6 +427,7 @@ function buildHome(site, apps) {
       <div class="sign">
         <div><div class="sig">${esc(site.letter.signature)}</div><small>${esc(site.letter.subline)}</small></div>
       </div>
+      <div class="social"><span>Follow along as I build</span> ${socialLinks(site)}</div>
     </div>
   </div>
 </section>
@@ -587,7 +597,7 @@ function buildPrivacy(site, apps) {
     <div class="info-grid">
       <div class="info-box">
         <h3>Website (${esc(site.brand.domain.replace('https://', ''))})</h3>
-        <p>We use Cloudflare Web Analytics and count engaged visits, deeper browsing and App Store link clicks. To avoid counting a visit twice, we keep activity times, product and click information in your tab’s session storage. A visit expires after 30 minutes of inactivity. Our event database stores daily totals by page or product and channel, without visitor IDs or IP addresses. We use no tracking cookies or advertising trackers. If you join the early access list via email, your address is used solely for TestFlight and launch notifications.</p>
+        <p>We use Cloudflare Web Analytics and count engaged visits, deeper browsing, App Store clicks and clicks to our social profiles. We group visits by the first referral source or campaign source tag. We never send full referral URLs or raw campaign tags to our event database. To avoid counting a visit twice, we keep the source category, activity times, product and click information in your tab’s session storage. A visit expires after 30 minutes of inactivity. Our event database stores daily totals by source, page or product and destination, without visitor IDs or IP addresses. We use no tracking cookies or advertising trackers. If you join the early access list via email, your address is used solely for TestFlight and launch notifications.</p>
         <ul>
           <li>Hosted on Cloudflare Pages with TLS encryption.</li>
           <li>Contact anytime at ${esc(site.brand.email)} to delete an email inquiry.</li>
