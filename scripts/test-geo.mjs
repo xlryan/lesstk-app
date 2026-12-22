@@ -75,7 +75,7 @@ test('a disallowed page, unavailable robots file or unrelated redirect stops the
   for (const [response,reason] of [
     [new Response('User-agent: *\nDisallow: /demo/'),/denied/],
     [new Response('User-agent: LesstkGeoBot\nDisallow: /'),/denied/],
-    [new Response(null,{status:503}),/unreadable/],
+    [new Response(null,{status:503}),{message:'rulesUnavailable',httpStatus:503}],
     [Response.redirect('https://example.org/robots.txt'),/redirect/]
   ]) {
     let attempts=0;
@@ -161,6 +161,25 @@ test('one network retry can recover, aborted requests do not retry',async()=>{
   assert.equal(result.url,page);
   assert.equal(attempts,4);
   attempts=0;
-  await assert.rejects(audit(page,AbortSignal.abort(),send,()=>sample),/network error/);
+  await assert.rejects(audit(page,AbortSignal.abort(),send,()=>sample),/rulesUnavailable/);
   assert.equal(attempts,1);
+});
+
+test('failed checks distinguish upstream robots, page access and parser errors without relaying responses',async()=>{
+  const url='http://127.0.0.1:8793';
+  const body=JSON.stringify({url:page});
+  for (const [rules,document,expected] of [
+    [new Response('untrusted',{status:403}),null,{error:'rulesUnavailable',httpStatus:403}],
+    [new Response('<html>untrusted</html>'),null,{error:'rulesHtml'}],
+    [new Response('User-agent: *\nAllow: /'),new Response('untrusted',{status:403}),{error:'pageUnavailable',httpStatus:403}]
+  ]) {
+    const request=new Request(url+'/api/geo',{method:'POST',body,headers:{
+      origin:url,'Content-Type':'application/json','Content-Length':String(body.length)}});
+    const env={PUBLIC_WEB:{fetch:async href=>href.endsWith('/robots.txt')?rules:document}};
+    const response=await onRequest({request,env});
+    assert.equal(response.status,422);
+    assert.deepEqual(await response.json(),expected);
+  }
+  await assert.rejects(audit(page,null,url=>url===page?html():new Response(''),()=>{ throw Error('untrusted'); }),
+    {message:'parseFailed'});
 });

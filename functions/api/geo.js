@@ -1,4 +1,4 @@
-import { audit, target } from '../lib/geo.mjs';
+import { AuditError, audit, target } from '../lib/geo.mjs';
 
 // A short, per-isolate burst guard. A zone rate limiting rule is needed for
 // global enforcement. No persistence or analytics for submitted URLs.
@@ -39,7 +39,8 @@ export async function onRequest({request,env}) {
     const send = local && env.PUBLIC_WEB ? env.PUBLIC_WEB.fetch.bind(env.PUBLIC_WEB) : fetch;
     return reply(await audit(url.href,controller.signal,send));
   } catch (err) {
-    const code = ['invalid','denied','large','notHtml','redirect'].includes(err.message) ? err.message : 'unreadable';
-    return error(code,code==='invalid'?400:422);
+    if (controller.signal.aborted) return error('timeout',504);
+    if (!(err instanceof AuditError)) return error('unreadable',422);
+    return reply({error:err.message,httpStatus:err.httpStatus},err.message==='invalid'?400:422);
   } finally { clearTimeout(timer); }
 }

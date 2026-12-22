@@ -2,7 +2,15 @@
 // cookies, query string or an unchecked Location to outbound fetch().
 export const agents = ['OAI-SearchBot','PerplexityBot','Claude-SearchBot','Googlebot','Bingbot'];
 const checker = 'LesstkGeoBot';
-const failure = code => { throw new Error(code); };
+// Expose only our own error categories and the HTTP status, never an
+// upstream error body, response headers or an exception's raw message.
+export class AuditError extends Error {
+  constructor(code,httpStatus) {
+    super(code);
+    this.httpStatus=httpStatus;
+  }
+}
+const failure = (code,status) => { throw new AuditError(code,status); };
 
 export function target(input) {
   if (typeof input !== 'string' || input.length > 2048) failure('invalid');
@@ -96,23 +104,20 @@ export async function inspect(html) {
   // Prefer article/main content over repeated menus. Ignore decorative SVG
   // titles, templates and scripts even when embedded inside a paragraph.
   const primary = {h2:[],p:[]};
-  let skip = 0;
-  parser.on('nav,footer,aside,svg,template,style,script,noscript,[hidden]',{
-    element(el) {
-      if (el.canHaveContent) {
-        skip++;
-        el.onEndTag(()=>{ skip--; });
-      }
-    }
-  });
+  // Remove whole subtrees before collecting text. HTMLRewriter still
+  // calls descendant handlers for removed elements in the same pass.
+  const clean = new HTMLRewriter()
+    .on('nav,footer,aside,svg,template,style,noscript,[hidden],script:not([type="application/ld+json" i])',
+      {element(el){ el.remove(); }})
+    .transform(new Response(html,{headers:{'content-type':'text/html;charset=utf-8'}}));
   function collect(selector,list) {
     let i=-1;
     parser.on(selector,{
       element() {
-        i=skip || list.length>=40 ? -1 : list.push('')-1;
+        i=list.length>=40 ? -1 : list.push('')-1;
       },
       text(chunk) {
-        if (!skip && i>=0 && list[i].length<800) list[i]+=chunk.text.slice(0,800);
+        if (i>=0 && list[i].length<800) list[i]+=chunk.text.slice(0,800);
       }
     });
   }
@@ -154,7 +159,7 @@ export async function inspect(html) {
       },
       text(chunk) { json+=chunk.text; }
     });
-  await parser.transform(new Response(html, {headers:{'content-type':'text/html;charset=utf-8'}})).arrayBuffer();
+  await parser.transform(clean).arrayBuffer();
   for (const key of ['title','h1','h2','p']) {
     const preferred=primary[key]?.map(decode).filter(Boolean);
     data[key]=preferred?.length ? preferred : data[key].map(decode).filter(Boolean);
@@ -242,9 +247,9 @@ async function readRules(url,signal,send) {
     const next = redirect(response,current,url.hostname.replace(/^www\./,''));
     if (next) { await response.body?.cancel(); current=next; continue; }
     if ([404,410].includes(response.status)) return robots('');
-    if (!response.ok) failure('unreadable');
+    if (!response.ok) failure('rulesUnavailable',response.status);
     const text = await read(response,512000);
-    if (/^\s*</.test(text)) failure('unreadable');
+    if (/^\s*</.test(text)) failure('rulesHtml');
     return robots(text);
   }
   failure('redirect');
@@ -276,18 +281,26 @@ export async function audit(input,signal,send=fetch,parse=inspect) {
   const root = url.hostname.replace(/^www\./,'');
   for (let i=0;i<4;i++) {
     if (url.origin!==origin) {
-      rules=await readRules(url,signal,send);
+      try { rules=await readRules(url,signal,send); }
+      catch (err) {
+        if (err instanceof AuditError) throw err;
+        failure('rulesUnavailable');
+      }
       origin=url.origin;
     }
     if (!policy(rules,checker,url.pathname).allowed) failure('denied');
-    const response = await get(url,signal,send);
+    const response = await get(url,signal,send).catch(()=>failure('pageUnavailable'));
     const next = redirect(response,url,root);
     if (next) { await response.body?.cancel(); url=next; continue; }
-    if (!response.ok) failure('unreadable');
+    if (!response.ok) failure('pageUnavailable',response.status);
     if (!/^(text\/html|application\/xhtml\+xml)\b/i.test(response.headers.get('content-type')||'')) failure('notHtml');
-    const html = await read(response,1536*1024);
-    if (!html.trim()) failure('unreadable');
-    const page = await parse(html);
+    const html = await read(response,1536*1024).catch(err=>{
+      if (err instanceof AuditError) throw err;
+      failure('pageUnavailable');
+    });
+    if (!html.trim()) failure('pageUnavailable',response.status);
+    let page;
+    try { page = await parse(html); } catch { failure('parseFailed'); }
     const map = await sitemap(url,rules,signal,send);
     return report(url,rules,page,response.headers.get('x-robots-tag'),map);
   }

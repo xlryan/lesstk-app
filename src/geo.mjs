@@ -136,7 +136,11 @@ form.addEventListener('submit',async event=>{
     const response=await fetch('/api/geo',{method:'POST',credentials:'omit',referrerPolicy:'origin',
       headers:{'Content-Type':'application/json'},body:JSON.stringify({url:url.href}),signal:AbortSignal.timeout(22000)});
     const data=await response.json();
-    if (!response.ok) { message=t[data.error]||message; throw Error(); }
+    if (!response.ok) {
+      const code=Number.isInteger(data.httpStatus) ? ' (HTTP '+data.httpStatus+')' : '';
+      message=(t[data.error]||message)+code;
+      throw Error();
+    }
     status.textContent='';
     render(data);
   } catch {
