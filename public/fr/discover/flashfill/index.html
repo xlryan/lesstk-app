@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="fr" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlashFill — lesstk Discover</title>
+<meta name="description" content="Preview and fill web forms in Chrome and Edge from PDFs, screenshots, messy text, or Excel spreadsheets.">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/fr/discover/flashfill/">
+<meta property="og:description" content="Preview and fill web forms in Chrome and Edge from PDFs, screenshots, messy text, or Excel spreadsheets.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/fr/discover/flashfill/">
+<meta name="twitter:description" content="Preview and fill web forms in Chrome and Edge from PDFs, screenshots, messy text, or Excel spreadsheets.">
+<meta property="og:site_name" content="lesstk">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="FlashFill — lesstk Discover">
+<meta property="og:image" content="https://lesstk.app/assets/discover/fr/flashfill-og.png?v=d13cbf599f63">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FlashFill — lesstk Discover">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@xiaolianme">
+<meta name="twitter:title" content="FlashFill — lesstk Discover">
+<meta name="twitter:image" content="https://lesstk.app/assets/discover/fr/flashfill-x.png?v=06ac8c71b033">
+<meta name="twitter:image:alt" content="FlashFill — lesstk Discover">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('chatgpt.com', 'chat.openai.com') || tag === 'chatgpt') return 'chatgpt';
+  if (matches('perplexity.ai') || tag === 'perplexity') return 'perplexity';
+  if (matches('claude.ai') || tag === 'claude') return 'claude';
+  if (matches('gemini.google.com') || tag === 'gemini') return 'gemini';
+  if (matches('copilot.microsoft.com') || tag === 'copilot') return 'copilot';
+  if (matches('deepseek.com') || tag === 'deepseek') return 'deepseek';
+  if (matches('doubao.com') || tag === 'doubao') return 'doubao';
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/discover/flashfill/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/discover/flashfill/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/discover/flashfill/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/discover/flashfill/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/discover/flashfill/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/discover/flashfill/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/discover/flashfill/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/discover/flashfill/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/discover/flashfill/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=35990b004a62">
+
+<link rel="stylesheet" href="/discover.css?v=140d6346733e">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"FlashFill — lesstk Discover","url":"https://lesstk.app/fr/discover/flashfill/","description":"Preview and fill web forms in Chrome and Edge from PDFs, screenshots, messy text, or Excel spreadsheets.","inLanguage":"fr","about":{"@type":"Thing","name":"FlashFill","url":"https://flashfillapp.com/"}}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/fr/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Langue"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr" selected>Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/fr/#apps">Apps</a>
+      <a class="l" href="/fr/discover/" aria-current="page">Découvrir</a>
+      <a class="l" href="/fr/geo/">Audit GEO</a>
+      <a class="l" href="/fr/ssh/#tools">Outils</a>
+      <a class="l" href="/fr/ssh/#guides">Guides</a>
+      <a class="l" href="/fr/#letter">À propos</a>
+      <a class="btn" href="/fr/discover/submit/">Proposer un projet <span class="arr">→</span></a>
+      <details class="mobile-nav"><summary aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/fr/#apps">Apps</a>
+      <a class="l" href="/fr/discover/" aria-current="page">Découvrir</a>
+      <a class="l" href="/fr/geo/">Audit GEO</a>
+      <a class="l" href="/fr/ssh/#tools">Outils</a>
+      <a class="l" href="/fr/ssh/#guides">Guides</a>
+      <a class="l" href="/fr/#letter">À propos</a><a href="/fr/support/">Assistance</a></div></details>
+    </div>
+  </div>
+</nav>
+
+<main class="container dc">
+    <div class="dc-crumb"><a href="/fr/discover/">← Découvrir</a> / <a href="/fr/discover/?category=productivity">Productivité</a></div>
+    <header class="dc-detail dc-productivity">
+      <div><span class="dc-meta mono">Projet tiers · Productivité · Offre gratuite</span>
+        <h1>FlashFill</h1><p><span lang="en">Preview and fill web forms in Chrome and Edge from PDFs, screenshots, messy text, or Excel spreadsheets.</span></p>
+        <div class="dc-actions"><a href="https://flashfillapp.com/" class="btn big" rel="noopener noreferrer ugc" target="_blank" data-discover="website">Site officiel ↗</a>
+        </div>
+      </div>
+      <div class="dc-print" aria-hidden="true"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l13-6 13 6-13 6zM3 16l13 6 13-6M3 22l13 6 13-6"/></svg></div>
+    </header>
+    <div class="dc-notes"><div><h2>Quand l’utiliser</h2><p><span lang="en">Run a Row-1 dry check on a local Excel sheet, then batch-fill a back-office web portal row by row.</span></p></div>
+      <div><h2>À savoir</h2><p><span lang="en">Requires desktop Chrome or Edge. The free plan covers the first five rows of each batch.</span></p></div></div>
+    <div class="dc-actions dc-manage"><a class="link" href="/fr/discover/submit/?edit=flashfill">Proposer une correction ↗</a>
+      <details class="dc-badge"><summary>Intégrer ce badge</summary>
+        <div><img src="/assets/discover/badge.svg" alt="Featured on lesstk" width="188" height="40"><button type="button" class="btn ghost" data-badge data-copied="Copié">Copier le Markdown</button></div>
+        <textarea aria-label="Markdown" rows="3" readonly>[![Featured on lesstk](https://lesstk.app/assets/discover/badge.svg)](https://lesstk.app/discover/flashfill/)</textarea>
+      </details>
+    </div>
+
+    <h2 class="dc-heading">Dans la même catégorie</h2><div class="dc-list"><a class="dc-item dc-productivity" href="/fr/discover/calibre/" data-category="productivity" data-pricing="free" data-open="true" data-terms="calibre Catalog e-books and convert between reading formats. Prepare an EPUB collection for a new e-reader. Préparer des EPUB pour une nouvelle liseuse.">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l13-6 13 6-13 6zM3 16l13 6 13-6M3 22l13 6 13-6"/></svg></span>
+    <span class="dc-name"><strong>calibre</strong><small>Productivité</small></span>
+    <span class="dc-description"><span lang="fr">Classer des livres numériques et convertir leurs formats.</span></span>
+    <span class="dc-type"><span>Open source</span>Gratuit</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-productivity" href="/fr/discover/joplin/" data-category="productivity" data-pricing="freemium" data-open="true" data-terms="joplin Organize notes and attachments in notebooks across devices. Keep research notes and PDFs together. Réunir notes de recherche et PDF.">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l13-6 13 6-13 6zM3 16l13 6 13-6M3 22l13 6 13-6"/></svg></span>
+    <span class="dc-name"><strong>Joplin</strong><small>Productivité</small></span>
+    <span class="dc-description"><span lang="fr">Classer notes et pièces jointes sur plusieurs appareils.</span></span>
+    <span class="dc-type"><span>Open source</span>Offre gratuite</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-productivity" href="/fr/discover/keepassxc/" data-category="productivity" data-pricing="free" data-open="true" data-terms="keepassxc Manage passwords in an encrypted local database. Organize logins for different projects into groups. Grouper les identifiants par projet.">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l13-6 13 6-13 6zM3 16l13 6 13-6M3 22l13 6 13-6"/></svg></span>
+    <span class="dc-name"><strong>KeePassXC</strong><small>Productivité</small></span>
+    <span class="dc-description"><span lang="fr">Gérer ses mots de passe dans une base locale chiffrée.</span></span>
+    <span class="dc-type"><span>Open source</span>Gratuit</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a></div>
+  </main><script type="module" src="/discover.mjs?v=1481a50269d1"></script>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Langue"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr" selected>Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/fr/#apps">Apps</a></li>
+        <li><a href="/fr/discover/">Découvrir</a></li>
+        <li><a href="/fr/geo/">Audit GEO</a></li>
+        <li><a href="/fr/discover/submit/">Proposer un projet</a></li>
+        <li><a href="/fr/#details">Détails</a></li>
+        <li><a href="/fr/#promise">Tarifs</a></li>
+        <li><a href="/fr/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/fr/ssh/">Guides et outils SSH</a></li>
+        <li><a href="/fr/privacy/">Confidentialité</a></li>
+        <li><a href="/fr/support/">Assistance</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Conçu et développé sur Mac</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=9d0c1d01bf7c"></script>
+<script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
+<script type="module" src="/metrics.js?v=728eb326e78b"></script>
+</body>
+</html>

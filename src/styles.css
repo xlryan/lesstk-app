@@ -273,15 +273,15 @@ h2.idx,.letter h2.mono{font-weight:400}
 .sign small{display:block;color:var(--ink-3);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
 
 /* ---------------- beta ---------------- */
-.beta{background:var(--paper-2);border-radius:28px;padding:clamp(48px,7vw,104px) var(--pad);text-align:center;position:relative;overflow:hidden}
-.beta .section-title{font-size:clamp(40px,5.4vw,84px);font-weight:700;letter-spacing:-.05em;line-height:1}
-.beta .section-title .serif{font-style:italic;color:var(--ink-2);letter-spacing:-.02em}
-.beta p{color:var(--ink-2);font-size:18px;margin-top:18px}
+#beta .beta{background:var(--paper-2);border-radius:28px;padding:clamp(48px,7vw,104px) var(--pad);text-align:center;position:relative;overflow:hidden}
+#beta .beta .section-title{font-size:clamp(40px,5.4vw,84px);font-weight:700;letter-spacing:-.05em;line-height:1}
+#beta .beta .section-title .serif{font-style:italic;color:var(--ink-2);letter-spacing:-.02em}
+#beta .beta p{color:var(--ink-2);font-size:18px;margin-top:18px}
 .form{display:flex;gap:8px;max-width:480px;margin:36px auto 0;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px;box-shadow:0 10px 30px -15px rgba(0,0,0,.2)}
 .form input{flex:1;border:0;background:transparent;padding:0 18px;font-size:16px;outline:none;min-width:0}
 .form input::placeholder{color:var(--ink-3)}
 .form .btn{height:46px}
-.beta .small{font-size:13px;color:var(--ink-3);margin-top:16px}
+#beta .beta .small{font-size:13px;color:var(--ink-3);margin-top:16px}
 .picker{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:28px}
 .picker label{cursor:pointer}
 .picker input{display:none}
@@ -407,7 +407,7 @@ footer{padding:80px 0 36px}
 :is(h1,h2,h3,h4,.meta-row,.pr,.details,.mock-cap,.caption,.ssh-index,.btn){overflow-wrap:anywhere;hyphens:auto}
 html:not(:lang(en)) .btn{height:auto;min-height:40px;padding-block:9px;text-align:center;justify-content:center}
 html:not(:lang(en)) .btn.big{min-height:50px}
-html:is(:lang(zh),:lang(ja),:lang(ko)) :is(.hero h1.tag,.pitch,.sub-lede,.letter p,.sec-head .section-title,.pr .big,.beta .section-title){line-height:1.36;letter-spacing:normal}
+html:is(:lang(zh),:lang(ja),:lang(ko)) :is(.hero h1.tag,.pitch,.sub-lede,.letter p,.sec-head .section-title,.pr .big,#beta .beta .section-title){line-height:1.36;letter-spacing:normal}
 html:is(:lang(zh),:lang(ja),:lang(ko)) .letter p:first-of-type::first-letter{float:none;font-size:inherit;line-height:inherit;padding:0;color:inherit}
 html:is(:lang(zh),:lang(ja),:lang(ko)) .mono{letter-spacing:.025em}
 @media(max-width:1150px){.nav-r a.l{display:none}}

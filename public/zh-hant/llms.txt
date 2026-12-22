@@ -1,6 +1,6 @@
 # lesstk
 
-> lesstk 是為 iPhone、iPad 與 Mac 開發原生 App 的獨立工作室。檔案在裝置上處理，無廣告、無追蹤，免註冊 lesstk 帳號。每款 App 都清楚列出計價與購買方式。
+> lesstk 是為 iPhone、iPad 和 Mac 開發原生 App 的獨立工作室。每款 App 都會說明哪些資料保留在裝置上，以及哪些功能需要連網。
 
 ## 應用程式
 
@@ -27,6 +27,10 @@
 - [What Happens Next?](https://lesstk.app/zh-hant/apps/storycards/): 已在 App Store 上架 · iOS 17+, iPadOS 17+ · 一次買斷全部 8 個故事 · 離線使用，無需帳號
   iPhone 與 iPad 兒童互動繪本與看圖說故事 App · 5 個排序故事、3 個雙結局故事，支援 8 種語言。
   - App Store · 美國 · 一次買斷 USD 0.99
+- [Tendea](https://lesstk.app/zh-hant/apps/tendea/): 審核中 · iOS 18+ · 1 隻寵物核心照護永久免費；可選 Household Pro · iPhone 離線優先，永久免費匯出 CSV 與 JSON
+  專為 iPhone 設計的高齡寵物慢病照護與用藥日誌 · 防重複用藥鎖、靜默呼吸計時與保母網頁通行證
+- [EasyRead](https://lesstk.app/zh-hant/apps/easyread/): GitHub 預覽版 · macOS 13+ · Apple silicon · 免費開源（GPL-3.0）；自備服務商 API 金鑰 · AI 預設關閉；API 金鑰儲存在 macOS Keychain
+  專為 Mac 設計的行內 AI 英文翻譯與長難句文法拆解工具 · Option+D 劃詞翻譯與子句結構解析
 
 ## 指南和工具
 

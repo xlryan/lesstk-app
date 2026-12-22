@@ -107,8 +107,12 @@ export function validateAll() {
 
     if (app.productUrl !== undefined) {
       const productSite = /^https:\/\/[a-z0-9]+(?:-[a-z0-9]+)*\.lesstk\.app\/$/;
-      const quaverSite = app.slug === 'quaver' && app.productUrl === 'https://lesstk.com/en/quaver';
-      assert(isNonEmptyString(app.productUrl) && (productSite.test(app.productUrl) || quaverSite),
+      const externalSites = {
+        quaver: 'https://lesstk.com/en/quaver',
+        tendea: 'https://tendea.app/',
+        easyread: 'https://github.com/RickyW0529/EasyRead'
+      };
+      assert(isNonEmptyString(app.productUrl) && (productSite.test(app.productUrl) || externalSites[app.slug] === app.productUrl),
         `${rel}: productUrl must be a verified HTTPS product homepage`, errors);
     }
     if (app.practiceUrl !== undefined) {

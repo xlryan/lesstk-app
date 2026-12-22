@@ -111,7 +111,7 @@ function entrySource() {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=5729545a091d">
+<link rel="stylesheet" href="/styles.css?v=35990b004a62">
 <meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"PostgreSQL 잠금 대기와 차단 세션 찾기","description":"pg_stat_activity 및 pg_blocking_pids를 사용하여 차단된 세션을 식별하고, 트랜잭션 기간을 읽고, PostgreSQL 잠금 대기 체인을 인식합니다.","mainEntityOfPage":"https://lesstk.app/ko/postgres-lock-wait/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://www.postgresql.org/docs/current/functions-info.html","https://www.postgresql.org/docs/current/monitoring-stats.html","https://www.postgresql.org/docs/current/app-psql.html"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"쿼리가 행을 반환하지 않는 이유는 무엇입니까?","acceptedAnswer":{"@type":"Answer","text":"대기가 끝났을 수도 있고, 귀하의 역할이 제한적으로 표시될 수도 있고, 느린 요청이 다른 것을 기다리고 있을 수도 있습니다. 지연되는 동안 데이터베이스 이름과 샘플을 다시 확인하세요."}},{"@type":"Question","name":"차단 PID가 0인 이유는 무엇입니까?","acceptedAnswer":{"@type":"Answer","text":"PostgreSQL는 차단 준비 트랜잭션에 0을 사용합니다. 왼쪽 조인은 해당하는 라이브 백엔드가 없더라도 해당 행을 유지합니다. 데이터베이스 소유자에게 준비된 트랜잭션을 검토하도록 요청하세요."}}]}</script>
 

@@ -198,5 +198,25 @@
     "es": "Una alternativa a Termius para pocos equipos Linux",
     "fr": "Une alternative à Termius pour quelques hôtes Linux",
     "de": "Eine Termius-Alternative für wenige Linux-Hosts"
+  },
+  "tendea": {
+    "en": "Calm daily care for senior pets",
+    "zh-Hans": "为老年宠物设计的慢病照护日志",
+    "zh-Hant": "為高齡寵物設計的慢病照護日誌",
+    "ja": "シニアペットのための穏やかな毎日のケア記録",
+    "ko": "노령 반려동물을 위한 차분한 일일 케어 기록",
+    "es": "Cuidado diario tranquilo para mascotas mayores",
+    "fr": "Un suivi quotidien serein pour les animaux seniors",
+    "de": "Ruhige tägliche Pflege für ältere Haustiere"
+  },
+  "easyread": {
+    "en": "Select English, understand it in place",
+    "zh-Hans": "选中英文，在原文旁看译文与语法拆解",
+    "zh-Hant": "選取英文，在原文旁看譯文與文法拆解",
+    "ja": "英語を選んで、その場で訳と文法を確認",
+    "ko": "영문 선택 후 바로 번역과 문장 구조 확인",
+    "es": "Selecciona texto en inglés y entiéndelo en el sitio",
+    "fr": "Sélectionnez l’anglais, comprenez-le sur place",
+    "de": "Englisch markieren und direkt im Kontext verstehen"
   }
 }

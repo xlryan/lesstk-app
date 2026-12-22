@@ -111,7 +111,7 @@ function entrySource() {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=5729545a091d">
+<link rel="stylesheet" href="/styles.css?v=35990b004a62">
 <meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"定位 PostgreSQL 锁等待与阻塞会话","description":"通过 pg_stat_activity 和 pg_blocking_pids 定位被阻塞的会话，查看事务持续时间，理清 PostgreSQL 锁等待链。","mainEntityOfPage":"https://lesstk.app/zh-hans/postgres-lock-wait/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://www.postgresql.org/docs/current/functions-info.html","https://www.postgresql.org/docs/current/monitoring-stats.html","https://www.postgresql.org/docs/current/app-psql.html"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么查询没有返回任何行？","acceptedAnswer":{"@type":"Answer","text":"等待可能已结束，你的角色可见性可能有限，或者缓慢的请求可能正在等待其他内容。在延迟期间再次检查数据库名称和样本。"}},{"@type":"Question","name":"为什么阻塞 PID 为零？","acceptedAnswer":{"@type":"Answer","text":"如果阻塞源是已预备的事务，PostgreSQL 会返回 0。即使没有对应的活动后端进程，左连接也会保留这一行。请数据库负责人检查已预备的事务。"}}]}</script>
 

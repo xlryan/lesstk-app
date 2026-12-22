@@ -1,9 +1,9 @@
 {
   "title": "lesstk — Independent productivity and privacy apps for iPhone, iPad and Mac",
-  "description": "Explore 8 native apps from lesstk, an independent studio. Cull RAW photos, compress video, redact PDFs offline, rename files in bulk or connect over SSH. No ads or trackers.",
-  "intro": "lesstk is an independent studio making native apps for iPhone, iPad and Mac. Files are processed on your device. The apps have no ads or trackers and require no lesstk account.",
+  "description": "Explore 10 native apps from lesstk. Compare tools for RAW photos, video compression, PDF redaction, SSH, senior pet care and English reading on Apple devices.",
+  "intro": "lesstk is an independent studio making native apps for iPhone, iPad and Mac. Each app explains what stays on your device and which features use online services.",
   "scope": "Independent productivity tools for Apple devices",
-  "kit": "Five apps are on the App Store. Three are in development. Compare features, supported devices and prices below.",
+  "kit": "Five apps are on the App Store. Tendea is in review, EasyRead is in preview on GitHub and three more apps are in development.",
   "alias": "(App Store name: AI Server)",
   "faqTitle": "Frequently asked questions",
   "faq": [

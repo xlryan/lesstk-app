@@ -111,7 +111,7 @@ function entrySource() {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=5729545a091d">
+<link rel="stylesheet" href="/styles.css?v=35990b004a62">
 <meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"PostgreSQL のロック待ちとブロック元を調べる","description":"pg_stat_activity と pg_blocking_pids を使用して、ブロックされたセッションを特定し、トランザクション経過時間を読み取り、PostgreSQL ロック待機のチェーンを認識します。","mainEntityOfPage":"https://lesstk.app/ja/postgres-lock-wait/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://www.postgresql.org/docs/current/functions-info.html","https://www.postgresql.org/docs/current/monitoring-stats.html","https://www.postgresql.org/docs/current/app-psql.html"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"クエリが行を返さなかったのはなぜですか?","acceptedAnswer":{"@type":"Answer","text":"待機が終了したか、ロールの可視性が制限されているか、遅いリクエストが他のものを待機している可能性があります。データベース名を確認し、遅延中に再度サンプリングを行ってください。"}},{"@type":"Question","name":"ブロッキング PID がゼロなのはなぜですか?","acceptedAnswer":{"@type":"Answer","text":"PostgreSQL は、ブロッキング準備済みトランザクションにゼロを使用します。対応するライブ バックエンドがない場合でも、左結合はその行を保持します。データベース所有者に、準備されたトランザクションを確認するよう依頼します。"}}]}</script>
 

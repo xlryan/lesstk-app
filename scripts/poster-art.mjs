@@ -4,7 +4,8 @@ const paper='#fffdf5', ink='#17191c', orange='#ff4a1c', gold='#ffbc3b', teal='#0
 export const palette = {
   lesstk:['#f3f0e9',orange], 'ai-server':['#e6eff2','#14818b'], quaver:['#e3f1e7',teal],
   mood:['#f3e9fa','#8650be'], storycards:['#fff0d4','#bb5529'], pick:['#f7eade',orange],
-  squeeze:['#ffebdf','#d54624'], paper:['#e9edff','#3a56bb'], 'tidy-sense':['#dcf2ea','#087a69']
+  squeeze:['#ffebdf','#d54624'], paper:['#e9edff','#3a56bb'], 'tidy-sense':['#dcf2ea','#087a69'],
+  tendea:['#e3f2ec','#0f6e56'], easyread:['#e8eef8','#2850a7']
 };
 const rect=(x,y,w,h,r,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
 const dot=(cx,cy,r,c)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${c}"/>`;
@@ -46,6 +47,15 @@ function subject(key,a) {
       return tilt(-6,dot(146,122,57,'#9a542e')+dot(334,122,57,'#9a542e')+dot(240,203,130,'#c97d42')+
         dot(197,181,10,ink)+dot(283,181,10,ink)+dot(240,234,48,'#ffda9d')+dot(240,215,15,ink)+line('M220 244Q240 263 260 244',ink,6)+
         path('M77 274H403V413H77Z','#dd7435')+path('M77 274L34 331H193L240 274L286 331H446L403 274Z',gold)+dot(137,269,31,'#ad642e')+dot(343,269,31,'#ad642e'));
+    case 'tendea':
+      return dot(150,180,38,'#0f6e56')+dot(240,130,40,'#0f6e56')+dot(330,180,38,'#0f6e56')+
+        path('M132 292Q132 225 240 225Q348 225 348 292Q348 368 240 375Q132 368 132 292Z','#0f6e56')+
+        line('M192 300l26 26 52 -52',paper,16);
+    case 'easyread':
+      return tilt(-6,sheet(88,78,'#c8d8f2'))+tilt(4,sheet(136,84,paper)+
+        rect(164,148,185,22,4,'#d9e5fa')+rect(164,148,120,22,4,'#2850a7')+
+        rect(164,196,170,10,5,'#9db3d8')+rect(164,226,150,10,5,'#9db3d8')+
+        dot(358,342,56,'#2850a7')+line('M334 342h48M358 318v48',paper,10));
     case 'ai-server':
       return tilt(-10,terminal(56,69,teal))+tilt(6,terminal(129,183,ink)+line('M158 354h46l24 -18 35 36 35 -59 21 41h88','#7de1c6',7));
     case 'privacy':return path('M240 47L402 112V220Q396 353 240 435Q84 353 78 220V112Z',a)+line('M157 232L217 292 330 171',paper,29);

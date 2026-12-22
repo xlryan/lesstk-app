@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="de" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tendea: Pflege für ältere Haustiere auf dem iPhone — lesstk</title>
+<meta name="description" content="Organisiere tägliche Medikamente, Infusionen, Schlafatmung und Betreuer-Check-ins auf deinem iPhone.">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/de/apps/tendea/">
+<meta property="og:description" content="Organisiere tägliche Medikamente, Infusionen, Schlafatmung und Betreuer-Check-ins auf deinem iPhone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/de/apps/tendea/">
+<meta name="twitter:description" content="Organisiere tägliche Medikamente, Infusionen, Schlafatmung und Betreuer-Check-ins auf deinem iPhone.">
+<meta property="og:site_name" content="lesstk">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Tendea — Ruhige tägliche Pflege für ältere Haustiere">
+<meta property="og:image" content="https://lesstk.app/assets/posters/de/tendea-og.jpg?v=9c42aeb62cfb">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tendea — Ruhige tägliche Pflege für ältere Haustiere · In Prüfung">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@xiaolianme">
+<meta name="twitter:title" content="Tendea — Ruhige tägliche Pflege für ältere Haustiere">
+<meta name="twitter:image" content="https://lesstk.app/assets/share/de/tendea.jpg?v=a77c04bcbd71">
+<meta name="twitter:image:alt" content="Tendea · Pflege für ältere Haustiere auf dem iPhone · In Prüfung">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('chatgpt.com', 'chat.openai.com') || tag === 'chatgpt') return 'chatgpt';
+  if (matches('perplexity.ai') || tag === 'perplexity') return 'perplexity';
+  if (matches('claude.ai') || tag === 'claude') return 'claude';
+  if (matches('gemini.google.com') || tag === 'gemini') return 'gemini';
+  if (matches('copilot.microsoft.com') || tag === 'copilot') return 'copilot';
+  if (matches('deepseek.com') || tag === 'deepseek') return 'deepseek';
+  if (matches('doubao.com') || tag === 'doubao') return 'doubao';
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/apps/tendea/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/apps/tendea/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/apps/tendea/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/apps/tendea/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/apps/tendea/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/apps/tendea/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/apps/tendea/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/apps/tendea/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/apps/tendea/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=35990b004a62">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/de/","description":"lesstk ist ein unabhängiges Studio für native Apps für iPhone, iPad und Mac. Bei jeder App erfährst du, welche Daten auf dem Gerät bleiben und welche Funktionen Online-Dienste nutzen.","email":"hello@lesstk.app","sameAs":["https://x.com/xiaolianme","https://bsky.app/profile/lesstk.bsky.social"]},{"@type":"SoftwareApplication","@id":"https://lesstk.app/apps/tendea/#software","name":"Tendea","url":"https://lesstk.app/de/apps/tendea/","headline":"Pflege- und Medikationstagebuch für ältere Haustiere auf dem iPhone","description":"Erfasse 12-Stunden-Medikamente, Infusionsstellen-Wechsel, ruhige Ruheatmung und Lebensqualität offline auf dem iPhone und teile browserbasierte Check-Links ohne App-Installation.","operatingSystem":["iOS 18+"],"applicationCategory":"LifestyleApplication","featureList":["Doppeldosis-Schutz, stiller Atem-Timer und Betreuer-Links","Offline zuerst auf dem iPhone mit kostenlosem CSV- und JSON-Export"],"creativeWorkStatus":"In Prüfung","publisher":{"@id":"https://lesstk.app/#organization"}},{"@type":"FAQPage","@id":"https://lesstk.app/de/apps/tendea/#faq","url":"https://lesstk.app/de/apps/tendea/#faq","inLanguage":"de","about":{"@id":"https://lesstk.app/apps/tendea/#software"},"mainEntity":[{"@type":"Question","name":"Ist Tendea bereits im App Store verfügbar?","acceptedAnswer":{"@type":"Answer","text":"Tendea für iOS befindet sich in der Vorabprüfung. Die Basispflege für ein Tier ist zum Start kostenlos."}},{"@type":"Question","name":"Müssen Tiersitter oder Android-Familienmitglieder die App installieren?","acceptedAnswer":{"@type":"Answer","text":"Nein. Mit Household Pro teilst du einen Live-Web-Pass zum direkten Abhaken im Browser."}}]}]}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/de/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Sprache"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de" selected>Deutsch</option></select></label>
+      <a class="l" href="/de/#apps" aria-current="page">Apps</a>
+      <a class="l" href="/de/discover/">Entdecken</a>
+      <a class="l" href="/de/geo/">GEO-Check</a>
+      <a class="l" href="/de/ssh/#tools">Tools</a>
+      <a class="l" href="/de/ssh/#guides">Anleitungen</a>
+      <a class="l" href="/de/#letter">Über uns</a>
+      <a class="btn" href="/de/discover/submit/">Projekt einreichen <span class="arr">→</span></a>
+      <details class="mobile-nav"><summary aria-label="Menü"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/de/#apps" aria-current="page">Apps</a>
+      <a class="l" href="/de/discover/">Entdecken</a>
+      <a class="l" href="/de/geo/">GEO-Check</a>
+      <a class="l" href="/de/ssh/#tools">Tools</a>
+      <a class="l" href="/de/ssh/#guides">Anleitungen</a>
+      <a class="l" href="/de/#letter">Über uns</a><a href="/de/support/">Support</a></div></details>
+    </div>
+  </div>
+</nav>
+
+<header class="sub-hero">
+  <div class="container">
+    <div class="breadcrumb mono">
+      <a href="/de/">lesstk</a><span>/</span><a href="/de/#apps">Apps</a><span>/</span><span>Tendea</span>
+    </div>
+    <div class="sub-head">
+      <div>
+        <span class="status-pill in_review mono">In Prüfung</span>
+        <div class="sub-title-row">
+          <div class="icon img-icon"><img src="/assets/tendea/icon.webp" alt="Tendea-Symbol"></div>
+          <h1>Tendea</h1>
+        </div>
+        <p class="sub-lede">Medikamente dokumentieren und Atemzüge im Schlaf zählen. Für ältere Haustiere gemacht.</p>
+        <p class="sub-summary">Erfasse 12-Stunden-Medikamente, Infusionsstellen-Wechsel, ruhige Ruheatmung und Lebensqualität offline auf dem iPhone und teile browserbasierte Check-Links ohne App-Installation.</p>
+        <div class="app-actions" style="margin-top:28px">
+          <a class="btn big" href="https://tendea.app/">Tendea-Website besuchen <span class="arr">→</span></a>
+          <a class="link" href="/de/privacy/#tendea">Datenschutz und Datenverarbeitung</a>
+        </div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-row"><span>Kategorie</span><b>Pflege für ältere Haustiere auf dem iPhone</b></div>
+        <div class="meta-row"><span>Plattformen</span><b>iOS 18+</b></div>
+        <div class="meta-row"><span>Sprachen</span><b>Englisch, Chinesisch (vereinfacht), Chinesisch (traditionell), Deutsch, Französisch</b></div>
+        <div class="meta-row"><span>Preise</span><b>Die tägliche Pflege für ein Tier bleibt ohne Konto kostenlos. Household Pro schaltet Mehr-Tier-Sync und Web-Pässe frei.</b></div>
+        <div class="meta-row"><span>Höhepunkte</span><b>1 Tier kostenlos · Apple-Familienfreigabe · Kostenloser CSV- und JSON-Export</b></div>
+      </div>
+    </div>
+
+    <div class="stage" style="margin-top:56px;padding:0">
+      <div class="shot-frame"><img src="/assets/tendea/preview.webp" alt="Heute-Ansicht von Tendea auf dem iPhone mit schlafender Katze, anstehender Methimazol-Gel-Dosis mit Rechtes-Ohr-Hinweis, Ruheatemfrequenz, subkutaner Infusion und täglicher Check-in-Karte." loading="eager"></div>
+      <div class="caption mono">
+        <span>Tendea für iPhone</span>
+        <span>Heute-Ansicht · Beispieldaten</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="sub-sec">
+      <div class="container">
+        <h2>Funktionen <span class="serif">und Architektur</span></h2>
+        <div class="cap-grid">
+          <div class="cap-card">
+                <h3>Ruhiger Tagesablauf</h3>
+                <ul><li>Plane tägliche, 12-stündliche, mehrtägige oder bedarfsweise Medikamente mit Wechselhinweisen.</li><li>Erfasse Gewicht, Infusionen, Stimmungskalender und Lebensqualität in einer gemeinsamen Zeitleiste.</li></ul>
+              </div>
+          <div class="cap-card">
+                <h3>Pflegekreis ohne App-Zwang</h3>
+                <ul><li>Lade bis zu fünf Familienmitglieder ein, um Pflegeeinträge auf dem iPhone zu synchronisieren.</li><li>Erstelle zeitlich begrenzte Browser-Checklinks für Tiersitter und Android-Partner.</li></ul>
+              </div>
+        </div>
+      </div>
+    </section>
+
+<section class="sub-sec">
+  <div class="container">
+    <div class="info-grid">
+      <div class="info-box">
+        <h2>Datenschutz und lokale Sicherheit</h2>
+        <p>Tendea arbeitet auf dem iPhone offline zuerst, ohne Werbung oder Tracking-SDKs von Drittanbietern.</p>
+        <ul><li>Medikations-, Infusions- und Atemdaten bleiben lokal auf dem Gerät, sofern du keine Synchronisierung oder Web-Pässe aktivierst.</li><li>Hochgeladene Labor-PDFs sind mit AES-256-GCM verschlüsselt; optionale Zusammenfassungen unterstützen lokale PII-Schwärzung.</li><li>Du kannst lesbare CSV-Dateien, JSON-Backups und originale Labor-PDFs jederzeit kostenlos exportieren.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="sub-sec" style="border-bottom:0">
+      <div class="container">
+        <h2>Fragen <span class="serif">und Support</span></h2>
+        <div class="faq-list">
+    <div class="faq-item"><h3>Ist Tendea bereits im App Store verfügbar?</h3><p>Tendea für iOS befindet sich in der Vorabprüfung. Die Basispflege für ein Tier ist zum Start kostenlos.</p></div>
+    <div class="faq-item"><h3>Müssen Tiersitter oder Android-Familienmitglieder die App installieren?</h3><p>Nein. Mit Household Pro teilst du einen Live-Web-Pass zum direkten Abhaken im Browser.</p></div>
+  </div>
+        <div style="margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+          <a class="btn" href="mailto:hello@lesstk.app?subject=Tendea%20support">E-Mail-Support <span class="arr">→</span></a>
+          <a class="link" href="/de/privacy/#tendea">Datenschutzrichtlinie</a>
+          <a class="link" href="/de/#apps">Zurück zu allen Apps</a>
+        </div>
+      </div>
+    </section>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Sprache"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de" selected>Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/de/#apps">Apps</a></li>
+        <li><a href="/de/discover/">Entdecken</a></li>
+        <li><a href="/de/geo/">GEO-Check</a></li>
+        <li><a href="/de/discover/submit/">Projekt einreichen</a></li>
+        <li><a href="/de/#details">Details</a></li>
+        <li><a href="/de/#promise">Preise</a></li>
+        <li><a href="/de/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/de/ssh/">SSH-Ratgeber und Tools</a></li>
+        <li><a href="/de/privacy/">Datenschutz</a></li>
+        <li><a href="/de/support/">Support</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Auf dem Mac gestaltet und entwickelt</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=9d0c1d01bf7c"></script>
+<script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
+<script type="module" src="/metrics.js?v=728eb326e78b"></script>
+</body>
+</html>

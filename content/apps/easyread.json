@@ -1,0 +1,85 @@
+{
+  "slug": "easyread",
+  "order": 10,
+  "featured": false,
+  "name": "EasyRead",
+  "shortName": "EasyRead",
+  "discovery": {
+    "headline": "Inline AI English translation and grammar breakdown for Mac",
+    "featureLabel": "Option+D selection translation and clause analysis",
+    "applicationCategory": "ReferenceApplication",
+    "priceLabel": "Free and open source (GPL-3.0); bring your own API key",
+    "privacyLabel": "AI off by default; API keys stored in macOS Keychain"
+  },
+  "category": "English reading assistant for Mac",
+  "tagline": "Select English text on macOS to inspect translations and sentence grammar breakdowns right beside the source.",
+  "status": "beta",
+  "statusLabel": "Preview on GitHub",
+  "platforms": ["macOS 13+ · Apple silicon"],
+  "languages": ["English", "简体中文"],
+  "appStoreUrl": "",
+  "productUrl": "https://github.com/RickyW0529/EasyRead",
+  "pricing": {
+    "model": "free",
+    "summary": "Free open-source software under GPL-3.0. Local Apple Dictionary lookups cost nothing; AI reading uses your own provider API key.",
+    "highlights": ["GPL-3.0 open source", "Bring your own API key", "No account server"]
+  },
+  "icon": {
+    "type": "image",
+    "src": "/assets/easyread/icon.webp"
+  },
+  "preview": {
+    "type": "image",
+    "src": "/assets/easyread/preview.webp",
+    "alt": "EasyRead macOS floating window showing inline English-to-Chinese translation and color-coded clause-by-clause grammar analysis.",
+    "captionLeft": "EasyRead for Mac",
+    "captionRight": "Option+D · Grammar analysis"
+  },
+  "pitch": "Select an English sentence.",
+  "pitchEmphasis": "Understand its structure in place.",
+  "summary": "Highlight dense English paragraphs in any supported Mac app and press Option+D to read an inline translation and clause-by-clause grammar breakdown without losing your place.",
+  "highlights": [
+    { "lead": "Translate and parse in place", "tail": "with a configurable shortcut instead of hover spam.", "keys": ["⌥", "D"] },
+    { "lead": "Keep API keys in Keychain", "tail": "with direct HTTPS requests to your chosen model provider." },
+    { "lead": "Guard sensitive fields", "tail": "by filtering secure inputs, excluded apps, and local paths before capture." }
+  ],
+  "sections": [
+    {
+      "title": "Focused reading flow",
+      "items": [
+        "Hovering over the selection icon never submits a query automatically — nothing leaves your Mac until you trigger it.",
+        "Grammar excerpts are checked against the original sentence so clause breakdowns stay anchored to what you selected."
+      ]
+    },
+    {
+      "title": "Open-source macOS native",
+      "items": [
+        "Built on top of Easydict in Swift and Objective-C under the GPL-3.0 license.",
+        "Works offline with installed Apple Dictionary resources even before configuring an AI endpoint."
+      ]
+    }
+  ],
+  "roadmap": [
+    "Apple Developer ID notarization for Gatekeeper-free DMG installation."
+  ],
+  "privacy": {
+    "summary": "EasyRead does not run an account server or translation proxy. AI reading and surrounding context capture are off by default.",
+    "bullets": [
+      "Provider API keys and optional local HTTP bearer tokens are stored in macOS Keychain.",
+      "AI requests use an ephemeral URLSession with no disk cache or cookies and go straight to the endpoint you configure.",
+      "Recent query history is disabled by default; enabling history or favorites saves entries locally on your Mac."
+    ]
+  },
+  "support": {
+    "faq": [
+      {
+        "q": "Where can I download EasyRead?",
+        "a": "Preview DMG and ZIP builds (v0.1.1) and full Xcode build instructions are available on GitHub Releases."
+      },
+      {
+        "q": "Why does macOS Gatekeeper warn when opening the preview build?",
+        "a": "Current v0.1.1 preview archives are signed with a development certificate and have not been notarized by Apple yet. Follow the release notes on GitHub to verify and open the app, or build from source."
+      }
+    ]
+  }
+}

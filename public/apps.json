@@ -189,6 +189,32 @@
         "AU",
         "MX"
       ]
+    },
+    {
+      "slug": "tendea",
+      "name": "Tendea",
+      "category": "Senior-pet care for iPhone",
+      "status": "in_review",
+      "statusLabel": "In review",
+      "platforms": [
+        "iOS 18+"
+      ],
+      "url": "https://lesstk.app/apps/tendea/",
+      "appStoreUrl": null,
+      "productUrl": "https://tendea.app/"
+    },
+    {
+      "slug": "easyread",
+      "name": "EasyRead",
+      "category": "English reading assistant for Mac",
+      "status": "beta",
+      "statusLabel": "Preview on GitHub",
+      "platforms": [
+        "macOS 13+ · Apple silicon"
+      ],
+      "url": "https://lesstk.app/apps/easyread/",
+      "appStoreUrl": null,
+      "productUrl": "https://github.com/RickyW0529/EasyRead"
     }
   ]
 }

@@ -1,6 +1,6 @@
 # lesstk
 
-> lesstk は iPhone、iPad、Mac 向けのネイティブアプリを手がける独立系スタジオです。ファイルは端末内で処理。広告やトラッキングはなく、lesstk アカウントも不要です。
+> lesstk は iPhone、iPad、Mac 向けのネイティブアプリを作る独立系スタジオです。端末に残るデータとオンラインサービスを使う機能をアプリごとに説明しています。
 
 ## アプリ
 
@@ -27,6 +27,10 @@
 - [What Happens Next?](https://lesstk.app/ja/apps/storycards/): App Store で配信中 · iOS 17+, iPadOS 17+ · 全8話を一括購入 · オフライン対応、登録不要
   iPhone・iPad で親子一緒に楽しむ参加型の絵本 · 絵を並べるお話5本と結末を選べるお話3本。8言語に対応。
   - App Store · アメリカ合衆国 · 買い切り USD 0.99
+- [Tendea](https://lesstk.app/ja/apps/tendea/): 審査中 · iOS 18+ · 1匹の基本ケアはずっと無料。必要に応じてHousehold Pro · iPhoneオフライン優先、CSV・JSON書き出しはずっと無料
+  iPhone向けシニアペットの慢性ケア・投薬記録 · 二重投与防止、静かな呼吸タイマー、シッター用Webパス
+- [EasyRead](https://lesstk.app/ja/apps/easyread/): GitHub プレビュー · macOS 13+ · Apple silicon · 無料・オープンソース（GPL-3.0）、APIキーは各自用意 · AIは既定でオフ、APIキーは macOS Keychain に保存
+  Mac向けインラインAI英文翻訳・文法解説ツール · Option+D 選択翻訳・節分析
 
 ## ガイドとツール
 

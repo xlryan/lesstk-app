@@ -6,7 +6,7 @@ export const locales = {
 };
 const decode = s => s.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&');
 export const escape = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
-const literal = /^(?:\&nbsp;|MB|(?:(?:iOS|macOS|iPadOS|watchOS)(?: [\d.]+\+?)?(?:, | · |$))+(?:Apple silicon)?|lesstk|lesstk\.|Lesstk SSH|AI Server|What Happens Next\?|Mood|Lesstk Mood|Pick|Paper|TidySense|Quaver|Bluesky|X|PDF|OCR|HDR|HEVC|RAW \+ JPEG|JSON|YAML|Mac|iPhone|iPad|App Store|TestFlight|Apple silicon|macOS|iOS|iPadOS|© 2026 lesstk|[a-zA-Z]|[\d., ]+(?:GB|MB|KB|fps|px)|\S+@\S+|https?:\/\/.*)$/;
+const literal = /^(?:\&nbsp;|MB|(?:(?:iOS|macOS|iPadOS|watchOS)(?: [\d.]+\+?)?(?:, | · |$))+(?:Apple silicon)?|lesstk|lesstk\.|Lesstk SSH|AI Server|What Happens Next\?|Mood|Lesstk Mood|Pick|Paper|TidySense|Quaver|Tendea|EasyRead|Bluesky|X|PDF|OCR|HDR|HEVC|RAW \+ JPEG|JSON|YAML|Mac|iPhone|iPad|App Store|TestFlight|Apple silicon|macOS|iOS|iPadOS|© 2026 lesstk|[a-zA-Z]|[\d., ]+(?:GB|MB|KB|fps|px)|\S+@\S+|https?:\/\/.*)$/;
 export function productName(app, translate) {
   return literal.test(app.name) ? app.name : translate(app.name);
 }

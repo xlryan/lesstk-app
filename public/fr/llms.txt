@@ -1,6 +1,6 @@
 # lesstk
 
-> lesstk est un studio indépendant qui crée des apps natives pour iPhone, iPad et Mac. Vos fichiers sont traités sur votre appareil. Aucune publicité, aucun traçage, aucun compte lesstk requis.
+> lesstk est un studio indépendant qui crée des apps natives pour iPhone, iPad et Mac. Chaque app précise quelles données restent sur votre appareil et quelles fonctions utilisent des services en ligne.
 
 ## Apps
 
@@ -27,6 +27,10 @@ Prix relevés le 22 déc. 2026. Consultez l’App Store pour connaître le tarif
 - [What Happens Next?](https://lesstk.app/fr/apps/storycards/): Disponible sur l’App Store · iOS 17+, iPadOS 17+ · Un achat pour les 8 histoires · Hors ligne, sans compte
   Histoires illustrées interactives pour enfants sur iPhone et iPad · 5 histoires à remettre dans l’ordre et 3 à deux fins, en 8 langues.
   - App Store · États-Unis · Achat unique 0,99 USD
+- [Tendea](https://lesstk.app/fr/apps/tendea/): En cours de validation · iOS 18+ · Suivi de base gratuit pour 1 animal ; Household Pro en option · Hors ligne d’abord sur iPhone avec export CSV et JSON gratuit
+  Journal de soins chroniques et médicaments pour animaux seniors sur iPhone · Garde-fou de dose, minuteur silencieux et pass web
+- [EasyRead](https://lesstk.app/fr/apps/easyread/): Aperçu sur GitHub · macOS 13+ · Apple silicon · Gratuit et open source (GPL-3.0) ; apportez votre propre clé API · IA désactivée par défaut ; clés API stockées dans macOS Keychain
+  Traduction anglaise IA en ligne et analyse grammaticale pour Mac · Traduction et analyse de clauses via Option+D
 
 ## Guides et outils
 

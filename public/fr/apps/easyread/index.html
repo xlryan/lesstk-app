@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="fr" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EasyRead : assistant de lecture en anglais pour Mac — lesstk</title>
+<meta name="description" content="Sélectionnez du texte anglais sur macOS pour afficher la traduction et la grammaire à côté de la source.">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/fr/apps/easyread/">
+<meta property="og:description" content="Sélectionnez du texte anglais sur macOS pour afficher la traduction et la grammaire à côté de la source.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/fr/apps/easyread/">
+<meta name="twitter:description" content="Sélectionnez du texte anglais sur macOS pour afficher la traduction et la grammaire à côté de la source.">
+<meta property="og:site_name" content="lesstk">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="EasyRead — Sélectionnez l’anglais, comprenez-le sur place">
+<meta property="og:image" content="https://lesstk.app/assets/posters/fr/easyread-og.jpg?v=17380f774b5e">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EasyRead — Sélectionnez l’anglais, comprenez-le sur place · Aperçu sur GitHub">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@xiaolianme">
+<meta name="twitter:title" content="EasyRead — Sélectionnez l’anglais, comprenez-le sur place">
+<meta name="twitter:image" content="https://lesstk.app/assets/share/fr/easyread.jpg?v=4ae3d6ae6ac4">
+<meta name="twitter:image:alt" content="EasyRead · Assistant de lecture en anglais pour Mac · Aperçu sur GitHub">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('chatgpt.com', 'chat.openai.com') || tag === 'chatgpt') return 'chatgpt';
+  if (matches('perplexity.ai') || tag === 'perplexity') return 'perplexity';
+  if (matches('claude.ai') || tag === 'claude') return 'claude';
+  if (matches('gemini.google.com') || tag === 'gemini') return 'gemini';
+  if (matches('copilot.microsoft.com') || tag === 'copilot') return 'copilot';
+  if (matches('deepseek.com') || tag === 'deepseek') return 'deepseek';
+  if (matches('doubao.com') || tag === 'doubao') return 'doubao';
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/apps/easyread/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/apps/easyread/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/apps/easyread/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/apps/easyread/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/apps/easyread/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/apps/easyread/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/apps/easyread/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/apps/easyread/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/apps/easyread/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=35990b004a62">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/fr/","description":"lesstk est un studio indépendant qui crée des apps natives pour iPhone, iPad et Mac. Chaque app précise quelles données restent sur votre appareil et quelles fonctions utilisent des services en ligne.","email":"hello@lesstk.app","sameAs":["https://x.com/xiaolianme","https://bsky.app/profile/lesstk.bsky.social"]},{"@type":"SoftwareApplication","@id":"https://lesstk.app/apps/easyread/#software","name":"EasyRead","url":"https://lesstk.app/fr/apps/easyread/","headline":"Traduction anglaise IA en ligne et analyse grammaticale pour Mac","description":"Surlignez un paragraphe anglais dans n’importe quelle app Mac compatible et appuyez sur Option+D pour voir la traduction et l’analyse sans perdre votre place.","operatingSystem":["macOS 13+ · Apple silicon"],"applicationCategory":"ReferenceApplication","featureList":["Traduction et analyse de clauses via Option+D","IA désactivée par défaut ; clés API stockées dans macOS Keychain"],"creativeWorkStatus":"Aperçu sur GitHub","publisher":{"@id":"https://lesstk.app/#organization"}},{"@type":"FAQPage","@id":"https://lesstk.app/fr/apps/easyread/#faq","url":"https://lesstk.app/fr/apps/easyread/#faq","inLanguage":"fr","about":{"@id":"https://lesstk.app/apps/easyread/#software"},"mainEntity":[{"@type":"Question","name":"Où télécharger EasyRead ?","acceptedAnswer":{"@type":"Answer","text":"Les versions d’aperçu DMG et ZIP (v0.1.1) et les instructions Xcode sont sur GitHub Releases."}},{"@type":"Question","name":"Pourquoi macOS Gatekeeper avertit-il à l’ouverture de l’aperçu ?","acceptedAnswer":{"@type":"Answer","text":"Les archives v0.1.1 sont signées avec un certificat de développement et pas encore notariées par Apple. Suivez les notes GitHub pour les vérifier ou compiler depuis les sources."}}]}]}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/fr/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Langue"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr" selected>Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/fr/#apps" aria-current="page">Apps</a>
+      <a class="l" href="/fr/discover/">Découvrir</a>
+      <a class="l" href="/fr/geo/">Audit GEO</a>
+      <a class="l" href="/fr/ssh/#tools">Outils</a>
+      <a class="l" href="/fr/ssh/#guides">Guides</a>
+      <a class="l" href="/fr/#letter">À propos</a>
+      <a class="btn" href="/fr/discover/submit/">Proposer un projet <span class="arr">→</span></a>
+      <details class="mobile-nav"><summary aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/fr/#apps" aria-current="page">Apps</a>
+      <a class="l" href="/fr/discover/">Découvrir</a>
+      <a class="l" href="/fr/geo/">Audit GEO</a>
+      <a class="l" href="/fr/ssh/#tools">Outils</a>
+      <a class="l" href="/fr/ssh/#guides">Guides</a>
+      <a class="l" href="/fr/#letter">À propos</a><a href="/fr/support/">Assistance</a></div></details>
+    </div>
+  </div>
+</nav>
+
+<header class="sub-hero">
+  <div class="container">
+    <div class="breadcrumb mono">
+      <a href="/fr/">lesstk</a><span>/</span><a href="/fr/#apps">Apps</a><span>/</span><span>EasyRead</span>
+    </div>
+    <div class="sub-head">
+      <div>
+        <span class="status-pill beta mono">Aperçu sur GitHub</span>
+        <div class="sub-title-row">
+          <div class="icon img-icon"><img src="/assets/easyread/icon.webp" alt="Icône de EasyRead"></div>
+          <h1>EasyRead</h1>
+        </div>
+        <p class="sub-lede">Sélectionnez une phrase en anglais. Comprenez sa structure sur place.</p>
+        <p class="sub-summary">Surlignez un paragraphe anglais dans n’importe quelle app Mac compatible et appuyez sur Option+D pour voir la traduction et l’analyse sans perdre votre place.</p>
+        <div class="app-actions" style="margin-top:28px">
+          <a class="btn big" href="https://github.com/RickyW0529/EasyRead">Voir EasyRead sur GitHub <span class="arr">→</span></a>
+          <a class="link" href="/fr/privacy/#easyread">Confidentialité et traitement des données</a>
+        </div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-row"><span>Catégorie</span><b>Assistant de lecture en anglais pour Mac</b></div>
+        <div class="meta-row"><span>Plateformes</span><b>macOS 13+ · Apple silicon</b></div>
+        <div class="meta-row"><span>Langues</span><b>anglais, chinois simplifié</b></div>
+        <div class="meta-row"><span>Tarifs</span><b>Logiciel libre GPL-3.0. Le dictionnaire local Apple est gratuit ; la lecture IA utilise votre propre clé API.</b></div>
+        <div class="meta-row"><span>Points forts</span><b>Open source GPL-3.0 · Clé API personnelle · Sans serveur de compte</b></div>
+      </div>
+    </div>
+
+    <div class="stage" style="margin-top:56px;padding:0">
+      <div class="shot-frame"><img src="/assets/easyread/preview.webp" alt="Fenêtre flottante EasyRead sur macOS affichant une traduction anglais-chinois intégrée et une analyse grammaticale par proposition codée par couleur." loading="eager"></div>
+      <div class="caption mono">
+        <span>EasyRead pour Mac</span>
+        <span>Option+D · Analyse grammaticale</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="sub-sec">
+      <div class="container">
+        <h2>Fonctions <span class="serif">et architecture</span></h2>
+        <div class="cap-grid">
+          <div class="cap-card">
+                <h3>Lecture sans distraction</h3>
+                <ul><li>Survoler l’icône n’envoie jamais de requête ; rien ne quitte votre Mac avant votre action.</li><li>Les extraits grammaticaux sont vérifiés par rapport à la phrase d’origine pour rester exacts.</li></ul>
+              </div>
+          <div class="cap-card">
+                <h3>App macOS native open source</h3>
+                <ul><li>Construit sur Easydict en Swift et Objective-C sous licence GPL-3.0.</li><li>Fonctionne hors ligne avec le dictionnaire Apple installé avant même de configurer l’IA.</li></ul>
+              </div>
+        </div>
+      </div>
+    </section>
+
+<section class="sub-sec">
+  <div class="container">
+    <div class="info-grid">
+      <div class="info-box">
+        <h2>Confidentialité et sécurité locale</h2>
+        <p>EasyRead n’exploite aucun serveur de compte ni proxy de traduction. La lecture IA et le contexte sont désactivés par défaut.</p>
+        <ul><li>Les clés API et les jetons HTTP locaux éventuels sont stockés dans macOS Keychain.</li><li>Les requêtes IA utilisent une URLSession éphémère sans cache disque ni cookies vers l’endpoint configuré.</li><li>L’historique récent est désactivé par défaut ; s’il est activé, tout reste local sur votre Mac.</li></ul>
+      </div>
+      <div class="info-box">
+        <h2>Quelle est la prochaine étape</h2>
+        <p>Ces fonctionnalités sont prévues. Ils ne seront publiés qu’après avoir été testés sur des appareils réels.</p>
+        <ul><li>Notarisation Apple Developer ID pour une installation DMG sans alerte Gatekeeper.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="sub-sec" style="border-bottom:0">
+      <div class="container">
+        <h2>Questions <span class="serif">et assistance</span></h2>
+        <div class="faq-list">
+    <div class="faq-item"><h3>Où télécharger EasyRead ?</h3><p>Les versions d’aperçu DMG et ZIP (v0.1.1) et les instructions Xcode sont sur GitHub Releases.</p></div>
+    <div class="faq-item"><h3>Pourquoi macOS Gatekeeper avertit-il à l’ouverture de l’aperçu ?</h3><p>Les archives v0.1.1 sont signées avec un certificat de développement et pas encore notariées par Apple. Suivez les notes GitHub pour les vérifier ou compiler depuis les sources.</p></div>
+  </div>
+        <div style="margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+          <a class="btn" href="mailto:hello@lesstk.app?subject=EasyRead%20support">Assistance par e-mail <span class="arr">→</span></a>
+          <a class="link" href="/fr/privacy/#easyread">Politique de confidentialité</a>
+          <a class="link" href="/fr/#apps">Retour à toutes les applications</a>
+        </div>
+      </div>
+    </section>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Langue"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr" selected>Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/fr/#apps">Apps</a></li>
+        <li><a href="/fr/discover/">Découvrir</a></li>
+        <li><a href="/fr/geo/">Audit GEO</a></li>
+        <li><a href="/fr/discover/submit/">Proposer un projet</a></li>
+        <li><a href="/fr/#details">Détails</a></li>
+        <li><a href="/fr/#promise">Tarifs</a></li>
+        <li><a href="/fr/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/fr/ssh/">Guides et outils SSH</a></li>
+        <li><a href="/fr/privacy/">Confidentialité</a></li>
+        <li><a href="/fr/support/">Assistance</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Conçu et développé sur Mac</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=9d0c1d01bf7c"></script>
+<script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
+<script type="module" src="/metrics.js?v=728eb326e78b"></script>
+</body>
+</html>

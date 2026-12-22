@@ -62,5 +62,21 @@ export default new Map([
       "appStoreUrl": true,
       "appStoreUrlCN": false
     }
+  ],
+  [
+    "tendea",
+    {
+      "status": "in_review",
+      "appStoreUrl": false,
+      "appStoreUrlCN": false
+    }
+  ],
+  [
+    "easyread",
+    {
+      "status": "beta",
+      "appStoreUrl": false,
+      "appStoreUrlCN": false
+    }
   ]
 ]);

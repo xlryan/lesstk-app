@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-Hans" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tendea：iPhone 老年宠物照护 — lesstk</title>
+<meta name="description" content="在 iPhone 上有序记录日常用药、皮下补液、睡眠呼吸计数与宠托师打卡。">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/zh-hans/apps/tendea/">
+<meta property="og:description" content="在 iPhone 上有序记录日常用药、皮下补液、睡眠呼吸计数与宠托师打卡。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/zh-hans/apps/tendea/">
+<meta name="twitter:description" content="在 iPhone 上有序记录日常用药、皮下补液、睡眠呼吸计数与宠托师打卡。">
+<meta property="og:site_name" content="lesstk">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Tendea — 为老年宠物设计的慢病照护日志">
+<meta property="og:image" content="https://lesstk.app/assets/posters/zh-hans/tendea-og.jpg?v=50a6d83a3a07">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tendea — 为老年宠物设计的慢病照护日志 · 审核中">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@xiaolianme">
+<meta name="twitter:title" content="Tendea — 为老年宠物设计的慢病照护日志">
+<meta name="twitter:image" content="https://lesstk.app/assets/share/zh-hans/tendea.jpg?v=806c2513df3f">
+<meta name="twitter:image:alt" content="Tendea · iPhone 老年宠物照护 · 审核中">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('chatgpt.com', 'chat.openai.com') || tag === 'chatgpt') return 'chatgpt';
+  if (matches('perplexity.ai') || tag === 'perplexity') return 'perplexity';
+  if (matches('claude.ai') || tag === 'claude') return 'claude';
+  if (matches('gemini.google.com') || tag === 'gemini') return 'gemini';
+  if (matches('copilot.microsoft.com') || tag === 'copilot') return 'copilot';
+  if (matches('deepseek.com') || tag === 'deepseek') return 'deepseek';
+  if (matches('doubao.com') || tag === 'doubao') return 'doubao';
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/apps/tendea/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/apps/tendea/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/apps/tendea/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/apps/tendea/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/apps/tendea/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/apps/tendea/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/apps/tendea/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/apps/tendea/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/apps/tendea/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=35990b004a62">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/zh-hans/","description":"lesstk 是为 iPhone、iPad 和 Mac 开发原生应用的独立工作室。每款应用都会说明哪些数据保留在设备上，以及哪些功能需要联网。","email":"hello@lesstk.app","sameAs":["https://x.com/xiaolianme","https://bsky.app/profile/lesstk.bsky.social"]},{"@type":"SoftwareApplication","@id":"https://lesstk.app/apps/tendea/#software","name":"Tendea","url":"https://lesstk.app/zh-hans/apps/tendea/","headline":"面向 iPhone 的老年宠物慢病照护与用药日志","description":"在 iPhone 上离线记录每 12 小时用药、皮下补液部位轮换、静息呼吸频率与生活质量趋势，并可向家人或宠托师分享免安装的网页打卡链接。","operatingSystem":["iOS 18+"],"applicationCategory":"LifestyleApplication","featureList":["防重复用药锁、静默呼吸计时与宠托师网页通行证","iPhone 离线优先，永久免费导出 CSV 与 JSON"],"creativeWorkStatus":"审核中","publisher":{"@id":"https://lesstk.app/#organization"}},{"@type":"FAQPage","@id":"https://lesstk.app/zh-hans/apps/tendea/#faq","url":"https://lesstk.app/zh-hans/apps/tendea/#faq","inLanguage":"zh-Hans","about":{"@id":"https://lesstk.app/apps/tendea/#software"},"mainEntity":[{"@type":"Question","name":"Tendea 目前已经上架 App Store 了吗？","acceptedAnswer":{"@type":"Answer","text":"Tendea iOS 版目前正处于发布前审核阶段，上线后单只宠物核心照护功能将永久免费。"}},{"@type":"Question","name":"宠托师或使用 Android 手机的家人需要安装 App 吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。开通 Household Pro 后可分享实时网页通行证，宠托师与 Android 家人直接在浏览器里就能完成照护打卡。"}}]}]}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/zh-hans/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="语言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans" selected>简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/zh-hans/#apps" aria-current="page">应用</a>
+      <a class="l" href="/zh-hans/discover/">发现</a>
+      <a class="l" href="/zh-hans/geo/">GEO 检测</a>
+      <a class="l" href="/zh-hans/ssh/#tools">工具</a>
+      <a class="l" href="/zh-hans/ssh/#guides">指南</a>
+      <a class="l" href="/zh-hans/#letter">关于</a>
+      <a class="btn" href="/zh-hans/discover/submit/">提交项目 <span class="arr">→</span></a>
+      <details class="mobile-nav"><summary aria-label="菜单"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/zh-hans/#apps" aria-current="page">应用</a>
+      <a class="l" href="/zh-hans/discover/">发现</a>
+      <a class="l" href="/zh-hans/geo/">GEO 检测</a>
+      <a class="l" href="/zh-hans/ssh/#tools">工具</a>
+      <a class="l" href="/zh-hans/ssh/#guides">指南</a>
+      <a class="l" href="/zh-hans/#letter">关于</a><a href="/zh-hans/support/">支持</a></div></details>
+    </div>
+  </div>
+</nav>
+
+<header class="sub-hero">
+  <div class="container">
+    <div class="breadcrumb mono">
+      <a href="/zh-hans/">lesstk</a><span>/</span><a href="/zh-hans/#apps">应用</a><span>/</span><span>Tendea</span>
+    </div>
+    <div class="sub-head">
+      <div>
+        <span class="status-pill in_review mono">审核中</span>
+        <div class="sub-title-row">
+          <div class="icon img-icon"><img src="/assets/tendea/icon.webp" alt="Tendea 图标"></div>
+          <h1>Tendea</h1>
+        </div>
+        <p class="sub-lede">记录日常用药，数一数宠物熟睡时的呼吸。专为老年宠物打造。</p>
+        <p class="sub-summary">在 iPhone 上离线记录每 12 小时用药、皮下补液部位轮换、静息呼吸频率与生活质量趋势，并可向家人或宠托师分享免安装的网页打卡链接。</p>
+        <div class="app-actions" style="margin-top:28px">
+          <a class="btn big" href="https://tendea.app/">访问 Tendea 官网 <span class="arr">→</span></a>
+          <a class="link" href="/zh-hans/privacy/#tendea">隐私和数据处理</a>
+        </div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-row"><span>类别</span><b>iPhone 老年宠物照护</b></div>
+        <div class="meta-row"><span>平台</span><b>iOS 18+</b></div>
+        <div class="meta-row"><span>语言</span><b>英语、简体中文、繁体中文、德语、法语</b></div>
+        <div class="meta-row"><span>价格</span><b>单只宠物日常照护永久免费且无需注册账号；Household Pro 解锁多宠同步与宠托师实时网页通行证。</b></div>
+        <div class="meta-row"><span>亮点</span><b>1 只宠物永久免费 · Apple 家人共享 · CSV 与 JSON 永久免费导出</b></div>
+      </div>
+    </div>
+
+    <div class="stage" style="margin-top:56px;padding:0">
+      <div class="shot-frame"><img src="/assets/tendea/preview.webp" alt="iPhone 上的 Tendea 今日界面，顶部为熟睡猫咪插画，展示即将到来的甲巯咪唑凝胶用药提醒与右耳标识、静息呼吸频率、皮下补液及每日状态卡片。" loading="eager"></div>
+      <div class="caption mono">
+        <span>iPhone 版 Tendea</span>
+        <span>今日视图 · 示例数据</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="sub-sec">
+      <div class="container">
+        <h2>功能 <span class="serif">与架构</span></h2>
+        <div class="cap-grid">
+          <div class="cap-card">
+                <h3>安心的日常照护节奏</h3>
+                <ul><li>安排每日、每 12 小时、每 N 天或按需用药计划，并附带注射/涂抹部位轮换提醒。</li><li>在同一时间线上记录体重、皮下补液量、心情日历与 Villalobos 生活质量评估。</li></ul>
+              </div>
+          <div class="cap-card">
+                <h3>零负担协作的照护圈</h3>
+                <ul><li>最多可邀请 5 位家人在 iPhone 上同步照护记录。</li><li>为宠托师与使用 Android 的伴侣生成限时网页打卡链接。</li></ul>
+              </div>
+        </div>
+      </div>
+    </section>
+
+<section class="sub-sec">
+  <div class="container">
+    <div class="info-grid">
+      <div class="info-box">
+        <h2>隐私和本地安全</h2>
+        <p>Tendea 在 iPhone 上采用离线优先架构，不含任何广告或第三方追踪 SDK。</p>
+        <ul><li>除非你主动开启家庭同步或生成网页通行证，否则用药、补液与呼吸记录均保留在本机。</li><li>上传的化验单 PDF 采用 AES-256-GCM 加密保护，可选的诊前摘要支持端侧个人隐私脱敏。</li><li>你可以随时免费导出可读的 CSV 表格、JSON 备份与原始化验单 PDF。</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="sub-sec" style="border-bottom:0">
+      <div class="container">
+        <h2>常见问题 <span class="serif">与支持</span></h2>
+        <div class="faq-list">
+    <div class="faq-item"><h3>Tendea 目前已经上架 App Store 了吗？</h3><p>Tendea iOS 版目前正处于发布前审核阶段，上线后单只宠物核心照护功能将永久免费。</p></div>
+    <div class="faq-item"><h3>宠托师或使用 Android 手机的家人需要安装 App 吗？</h3><p>不需要。开通 Household Pro 后可分享实时网页通行证，宠托师与 Android 家人直接在浏览器里就能完成照护打卡。</p></div>
+  </div>
+        <div style="margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+          <a class="btn" href="mailto:hello@lesstk.app?subject=Tendea%20support">电子邮件支持 <span class="arr">→</span></a>
+          <a class="link" href="/zh-hans/privacy/#tendea">隐私政策</a>
+          <a class="link" href="/zh-hans/#apps">返回所有应用</a>
+        </div>
+      </div>
+    </section>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="语言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans" selected>简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/zh-hans/#apps">应用</a></li>
+        <li><a href="/zh-hans/discover/">发现</a></li>
+        <li><a href="/zh-hans/geo/">GEO 检测</a></li>
+        <li><a href="/zh-hans/discover/submit/">提交项目</a></li>
+        <li><a href="/zh-hans/#details">设计细节</a></li>
+        <li><a href="/zh-hans/#promise">价格</a></li>
+        <li><a href="/zh-hans/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/zh-hans/ssh/">SSH 指南与工具</a></li>
+        <li><a href="/zh-hans/privacy/">隐私</a></li>
+        <li><a href="/zh-hans/support/">支持</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上设计与开发</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=9d0c1d01bf7c"></script>
+<script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
+<script type="module" src="/metrics.js?v=728eb326e78b"></script>
+</body>
+</html>

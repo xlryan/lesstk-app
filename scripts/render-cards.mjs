@@ -19,7 +19,8 @@ const palette = {
   'ai-server': ['#f2eee5','#ff4a1c'], quaver: ['#efeadd','#006353'],
   mood: ['#f4edf3','#9b38ce'], storycards: ['#f6edda','#ee7423'],
   'tidy-sense': ['#e4f2ec','#009d84'], pick: ['#f3efe6','#ff4a1c'],
-  squeeze: ['#faeade','#f34716'], paper: ['#edece8','#524d4a']
+  squeeze: ['#faeade','#f34716'], paper: ['#edece8','#524d4a'],
+  tendea: ['#e3f2ec','#0f6e56'], easyread: ['#e8eef8','#2850a7']
 };
 
 function homepage({line, emphasis}) {

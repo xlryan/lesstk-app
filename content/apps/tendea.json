@@ -1,0 +1,108 @@
+{
+  "slug": "tendea",
+  "order": 9,
+  "featured": false,
+  "name": "Tendea",
+  "shortName": "Tendea",
+  "discovery": {
+    "headline": "Senior-pet chronic care and medication journal for iPhone",
+    "featureLabel": "Medication guard, silent breath timer and sitter web passes",
+    "applicationCategory": "LifestyleApplication",
+    "priceLabel": "Free core care for 1 pet; optional Household Pro",
+    "privacyLabel": "Offline-first on iPhone with free CSV and JSON export"
+  },
+  "category": "Senior-pet care for iPhone",
+  "tagline": "Keep daily medications, Sub-Q fluids, sleeping breath counts, and sitter check-ins organized on your iPhone.",
+  "status": "in_review",
+  "statusLabel": "In review",
+  "platforms": [
+    "iOS 18+"
+  ],
+  "languages": [
+    "English",
+    "简体中文",
+    "繁體中文",
+    "Deutsch",
+    "Français"
+  ],
+  "appStoreUrl": "",
+  "productUrl": "https://tendea.app/",
+  "pricing": {
+    "model": "freemium",
+    "summary": "Daily care for one pet stays free forever with no account required. Household Pro unlocks multi-pet sync and live sitter web passes.",
+    "highlights": [
+      "1 pet free forever",
+      "Apple Family Sharing",
+      "Always-free CSV & JSON export"
+    ]
+  },
+  "icon": {
+    "type": "image",
+    "src": "/assets/tendea/icon.webp"
+  },
+  "preview": {
+    "type": "image",
+    "src": "/assets/tendea/preview.webp",
+    "alt": "Tendea Today screen on iPhone showing a sleeping cat header, upcoming Methimazole Gel dose with right ear badge, resting breathing rate, Sub-Q fluids, and daily check-in card.",
+    "captionLeft": "Tendea for iPhone",
+    "captionRight": "Today view · Sample data"
+  },
+  "pitch": "Log daily medications and count sleeping breaths.",
+  "pitchEmphasis": "Built for senior pets.",
+  "summary": "Track q12h medications, Sub-Q fluid site rotation, silent bedside breathing rates, and quality-of-life trends offline on your iPhone — then share zero-install browser check-off links with family or pet sitters.",
+  "highlights": [
+    {
+      "lead": "Check the last dose",
+      "tail": "and application site before the next caregiver takes over."
+    },
+    {
+      "lead": "Count sleeping breaths in the dark",
+      "tail": "on a true-black haptic timer with zero microphone access."
+    },
+    {
+      "lead": "Share temporary sitter passes",
+      "tail": "or print an offline precautions QR card with no app install needed."
+    },
+    {
+      "lead": "Export 1-page vet summaries",
+      "tail": "alongside open CSV spreadsheets and checksum-verified JSON backups."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Calm daily routine",
+      "items": [
+        "Schedule daily, q12h, every-N-days, or as-needed medications with site rotation reminders.",
+        "Record weight, Sub-Q fluids, mood calendars, and Villalobos quality-of-life reflections in one timeline."
+      ]
+    },
+    {
+      "title": "Care Circle without app fatigue",
+      "items": [
+        "Invite up to five family members to sync care records on iPhone.",
+        "Generate time-limited browser check-off links for pet sitters and Android partners."
+      ]
+    }
+  ],
+  "roadmap": [],
+  "privacy": {
+    "summary": "Tendea works offline on your iPhone first with zero advertising or third-party tracking SDKs.",
+    "bullets": [
+      "Core medication, fluid, and breath logs stay local on your device unless you enable household sync or create a web pass.",
+      "Uploaded lab PDFs are protected with AES-256-GCM encryption, and optional pre-visit summaries support on-device PII redaction.",
+      "You can export human-readable CSV files, JSON backups, and original lab PDFs at any time for free."
+    ]
+  },
+  "support": {
+    "faq": [
+      {
+        "q": "Is Tendea available on the App Store yet?",
+        "a": "Tendea for iOS is currently in pre-release review. Core single-pet tracking will be free upon launch."
+      },
+      {
+        "q": "Do pet sitters or Android family members need to install the app?",
+        "a": "No. Household Pro lets you share a live mobile web pass so sitters and Android partners can check off care tasks directly in their browser."
+      }
+    ]
+  }
+}

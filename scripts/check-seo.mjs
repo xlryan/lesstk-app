@@ -93,7 +93,10 @@ for (const id of languages) {
   const translate = key => dictionary[key] ?? key;
   const expectedName = app => translate(app.name);
   assert.equal(text(html.match(/<title>(.*?)<\/title>/)[1]),translate(seo.title),path);
-  assert.equal(text(html.match(/<meta name="description" content="([^"]+)"/)[1]),translate(seo.description),path);
+  const description = text(html.match(/<meta name="description" content="([^"]+)"/)[1]);
+  assert.equal(description,translate(seo.description),path);
+  // The visible list and localized search previews must describe the same catalog.
+  assert.equal(Number(description.match(/\d+/)?.[0]),apps.length,path+' app count in search preview');
   assert.ok(text(html.match(/<h1[^>]*>(.*?)<\/h1>/)[1]).includes(translate(seo.scope)),path);
   assert.equal(text(html.match(/<p class="lede">(.*?)<\/p>/)[1]),translate(site.brand.lede),path);
   const chapters = [...html.matchAll(/<h2\b(?! class="app-name")[^>]*>(.*?)<\/h2>/g)].map(m=>text(m[1]));

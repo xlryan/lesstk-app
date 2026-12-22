@@ -111,7 +111,7 @@ function entrySource() {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=5729545a091d">
+<link rel="stylesheet" href="/styles.css?v=35990b004a62">
 <meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"找出 PostgreSQL 鎖定等待與阻塞來源","description":"透過 pg_stat_activity 和 pg_blocking_pids 找出遭阻塞的工作階段，查看交易持續時間，釐清 PostgreSQL 鎖定等待鏈。","mainEntityOfPage":"https://lesstk.app/zh-hant/postgres-lock-wait/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://www.postgresql.org/docs/current/functions-info.html","https://www.postgresql.org/docs/current/monitoring-stats.html","https://www.postgresql.org/docs/current/app-psql.html"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"為什麼查詢沒有回傳任何行？","acceptedAnswer":{"@type":"Answer","text":"等待可能已結束，你的角色可見性可能有限，或者緩慢的請求可能正在等待其他內容。在延遲期間再次檢查資料庫名稱和樣本。"}},{"@type":"Question","name":"為什麼阻塞 PID 為零？","acceptedAnswer":{"@type":"Answer","text":"如果阻塞來源是已備妥的交易，PostgreSQL 會傳回 0。即使沒有對應的執行中後端程序，左外連接也會保留該列。請資料庫負責人檢查已備妥的交易。"}}]}</script>
 
