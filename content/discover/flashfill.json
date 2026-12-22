@@ -1,0 +1,18 @@
+{
+  "slug": "flashfill",
+  "name": "FlashFill",
+  "website": "https://flashfillapp.com/",
+  "category": "productivity",
+  "pricing": "freemium",
+  "openSource": false,
+  "summary": "Preview and fill web forms in Chrome and Edge from PDFs, screenshots, messy text, or Excel spreadsheets.",
+  "useCase": "Run a Row-1 dry check on a local Excel sheet, then batch-fill a back-office web portal row by row.",
+  "limitation": "Requires desktop Chrome or Edge. The free plan covers the first five rows of each batch.",
+  "translations": {
+    "zh-Hans": {
+      "summary": "在 Chrome 与 Edge 中从 PDF、截图、杂乱文本或 Excel 表格预览并自动填充网页表单。",
+      "useCase": "导入本地 Excel 后先在网页上试跑核对第 1 行，确认无误再逐行批量录入后台表单。",
+      "limitation": "需使用桌面版 Chrome 或 Edge。免费版每次批量填表可处理前 5 行。"
+    }
+  }
+}
