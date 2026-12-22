@@ -31,6 +31,13 @@ function entrySource() {
   try { host = new URL(document.referrer).hostname; } catch {}
   const name = tag || host;
   const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('chatgpt.com', 'chat.openai.com') || tag === 'chatgpt') return 'chatgpt';
+  if (matches('perplexity.ai') || tag === 'perplexity') return 'perplexity';
+  if (matches('claude.ai') || tag === 'claude') return 'claude';
+  if (matches('gemini.google.com') || tag === 'gemini') return 'gemini';
+  if (matches('copilot.microsoft.com') || tag === 'copilot') return 'copilot';
+  if (matches('deepseek.com') || tag === 'deepseek') return 'deepseek';
+  if (matches('doubao.com') || tag === 'doubao') return 'doubao';
   if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
   if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
   if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
@@ -117,12 +124,14 @@ function entrySource() {
     <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="语言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans" selected>简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
       <a class="l" href="/zh-hans/#apps">应用</a>
       <a class="l" href="/zh-hans/discover/">发现</a>
+      <a class="l" href="/zh-hans/geo/">GEO 检测</a>
       <a class="l" href="/zh-hans/ssh/#tools">工具</a>
       <a class="l" href="/zh-hans/ssh/#guides">指南</a>
       <a class="l" href="/zh-hans/#letter">关于</a>
       <a class="btn" href="/zh-hans/discover/submit/">提交项目 <span class="arr">→</span></a>
       <details class="mobile-nav"><summary aria-label="菜单"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/zh-hans/#apps">应用</a>
       <a class="l" href="/zh-hans/discover/">发现</a>
+      <a class="l" href="/zh-hans/geo/">GEO 检测</a>
       <a class="l" href="/zh-hans/ssh/#tools">工具</a>
       <a class="l" href="/zh-hans/ssh/#guides">指南</a>
       <a class="l" href="/zh-hans/#letter">关于</a><a href="/zh-hans/support/">支持</a></div></details>
@@ -155,6 +164,7 @@ function entrySource() {
         <ul>
           <li><a href="/zh-hans/#apps">应用</a></li>
         <li><a href="/zh-hans/discover/">发现</a></li>
+        <li><a href="/zh-hans/geo/">GEO 检测</a></li>
         <li><a href="/zh-hans/discover/submit/">提交项目</a></li>
         <li><a href="/zh-hans/#details">设计细节</a></li>
         <li><a href="/zh-hans/#promise">价格</a></li>
@@ -172,6 +182,6 @@ function entrySource() {
 
 <script id="messages" type="application/json">{"Ready":"就绪","Check input":"检查输入","Edited":"已编辑","Copied":"已复制","Copy selection":"请复制选中的内容","Opening your mail app — thanks for your interest.":"打开你的邮件应用 - 感谢你的关注。","Email":"电子邮件","Interested in":"感兴趣","any":"任何","Use a valid cron field and check the range and step.":"使用有效的 cron 字段并检查范围和步骤。","Check the timestamp, format and stream on this line.":"检查该行的时间戳、格式和流。","Invalid YAML":"YAML 无效","Line":"行","Column":"列","Paste a PostgreSQL EXPLAIN (FORMAT JSON) result.":"粘贴 PostgreSQL EXPLAIN (FORMAT JSON) 结果。","Paste a PostgreSQL statement.":"粘贴 PostgreSQL 语句。","Next 5 runs in UTC":"接下来 5 次执行时间（UTC）","Either day field can match. The month still has to match.":"日期或星期匹配其一即可，月份必须匹配。","Minutes":"分钟","Hours":"小时","Days of the month":"日（每月）","Months":"月份","Weekdays":"星期","Every day":"每天","entry":"条记录","entries":"条记录","input order":"输入顺序","without stream labels":"条未标注输出流","Owner":"所有者","Group":"所属组","Other":"其他用户","read":"读取","write":"写入","execute":"执行","none":"无","Special bits":"特殊位","On directories, execute means search or traverse.":"在目录上，执行意味着搜索或遍历。","Plan":"执行计划","Planning":"规划","Execution":"执行","Inclusive time × loops (ms)":"单次耗时（含子节点）× 循环次数（毫秒）","Estimated total cost (planner units)":"预计总成本（计划单位）","Bars scale to the largest node. Parent and child values overlap.":"最长条对应数值最大的节点。父节点的值包含子节点，不要重复相加。","est. rows":"预计行数","never executed":"从未被执行过","rows/loop":"行/循环","loops":"循环","Enter a five-field cron expression up to 512 characters long. Use minute, hour, day of month, month and weekday.":"输入最多 512 个字符的五字段 cron 表达式。使用分钟、小时、月份中的某一天、月份和工作日。","No matching calendar date. Check the day of month, month and weekday.":"没有匹配的日历日期。检查月份、月份和工作日。","Use octal digits such as 0750, permissions such as rwxr-x--- or a full assignment such as u=rwx,g=rx,o=.":"使用八进制数字（例如 0750）、权限（例如 rwxr-x---）或完整赋值（例如 u=rwx,g=rx,o=）。","Use s for the owner or group and t for others.":"使用 s 表示所有者或组，使用 t 表示其他人。","Assign each class once. Use u=, g= and o= or combine classes with identical permissions.":"每班分配一次。使用 u=、g= 和 o= 或组合具有相同权限的类。","Include all three classes. Use an empty assignment such as o= for no permissions.":"包括所有三个类。使用空赋值（例如 o=）表示没有权限。","Paste up to 100,000 characters at a time.":"一次最多粘贴 100,000 个字符。","Paste up to 5,000 log entries at a time.":"一次最多粘贴 5,000 个日志条目。","Paste Docker json-file entries or lines from docker logs --timestamps.":"粘贴 docker log --timestamps 中的 Docker json 文件条目或行。","Use a sample of at most 100,000 characters.":"使用最多 100,000 个字符的样本。","The formatted result is too large. Try a smaller sample.":"格式化的结果太大。尝试较小的样本。","Use JSON output from EXPLAIN (FORMAT JSON), without psql headers or borders.":"使用 EXPLAIN (FORMAT JSON) 的 JSON 输出，不带 psql 标头或边框。","The result contains no plans.":"结果不包含任何计划。","Use a plan with up to 500 nodes and 48 levels.":"使用最多 500 个节点和 48 个级别的计划。","Each plan node needs a PostgreSQL \"Node Type\".":"每个 PostgreSQL 执行计划节点都必须包含 “Node Type” 字段。","Expected a \"Plans\" array of child nodes.":"子节点应放在 “Plans” 数组中。","Close the block comment with */.":"用 */ 关闭块注释。","Close the quoted string or identifier.":"关闭带引号的字符串或标识符。","Close the dollar-quoted body with the same tag.":"使用相同的标签关闭美元引用的正文。","Use a SQL statement without psql backslash commands.":"使用不带 psql 反斜杠命令的 SQL 语句。","COPY data streams are not supported. Paste a standalone query.":"不支持 COPY 数据流。粘贴独立查询。","Remove the unmatched closing parenthesis.":"删除不匹配的右括号。","Use SQL with at most 64 nested parentheses.":"使用最多 64 个嵌套括号的 SQL。","Close the open parenthesis.":"关闭左括号。","Expand YAML anchors and aliases before converting.":"在转换之前展开 YAML 锚点和别名。","Use simple string keys for YAML mappings.":"使用简单的字符串键进行 YAML 映射。","Quote large integers and non-finite numbers so their values stay intact.":"引用大整数和非有限数字，以便它们的值保持不变。","Line ":"线","Paste one JSON or YAML object or array.":"粘贴一个 JSON 或 YAML 对象或数组。","This document resolves differently in JSON and YAML. Quote ambiguous values.":"本文档在 JSON 和 YAML 中的解析方式不同。引用不明确的值。","Choose JSON or YAML.":"选择 JSON 或 YAML。"}</script><script src="/app.js?v=9d0c1d01bf7c"></script>
 <script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
-<script type="module" src="/metrics.js?v=1364cb647886"></script>
+<script type="module" src="/metrics.js?v=728eb326e78b"></script>
 </body>
 </html>

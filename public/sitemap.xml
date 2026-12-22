@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://lesstk.app/geo/</loc></url>
   <url><loc>https://lesstk.app/discover/</loc></url>
   <url><loc>https://lesstk.app/discover/submit/</loc></url>
   <url><loc>https://lesstk.app/discover/audacity/</loc></url>
@@ -58,6 +59,13 @@
   <url><loc>https://lesstk.app/apps/tidy-sense/</loc></url>
   <url><loc>https://lesstk.app/apps/quaver/</loc></url>
   <url><loc>https://lesstk.app/apps/storycards/</loc></url>
+  <url><loc>https://lesstk.app/zh-hans/geo/</loc></url>
+  <url><loc>https://lesstk.app/zh-hant/geo/</loc></url>
+  <url><loc>https://lesstk.app/ja/geo/</loc></url>
+  <url><loc>https://lesstk.app/ko/geo/</loc></url>
+  <url><loc>https://lesstk.app/es/geo/</loc></url>
+  <url><loc>https://lesstk.app/fr/geo/</loc></url>
+  <url><loc>https://lesstk.app/de/geo/</loc></url>
   <url><loc>https://lesstk.app/zh-hans/discover/</loc></url>
   <url><loc>https://lesstk.app/zh-hant/discover/</loc></url>
   <url><loc>https://lesstk.app/ja/discover/</loc></url>

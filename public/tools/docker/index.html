@@ -31,6 +31,13 @@ function entrySource() {
   try { host = new URL(document.referrer).hostname; } catch {}
   const name = tag || host;
   const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('chatgpt.com', 'chat.openai.com') || tag === 'chatgpt') return 'chatgpt';
+  if (matches('perplexity.ai') || tag === 'perplexity') return 'perplexity';
+  if (matches('claude.ai') || tag === 'claude') return 'claude';
+  if (matches('gemini.google.com') || tag === 'gemini') return 'gemini';
+  if (matches('copilot.microsoft.com') || tag === 'copilot') return 'copilot';
+  if (matches('deepseek.com') || tag === 'deepseek') return 'deepseek';
+  if (matches('doubao.com') || tag === 'doubao') return 'doubao';
   if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
   if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
   if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
@@ -117,12 +124,14 @@ function entrySource() {
     <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Language"><option lang="en" value="en" selected>English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
       <a class="l" href="/#apps">Apps</a>
       <a class="l" href="/discover/">Discover</a>
+      <a class="l" href="/geo/">GEO checker</a>
       <a class="l" href="/ssh/#tools">Tools</a>
       <a class="l" href="/ssh/#guides">Guides</a>
       <a class="l" href="/#letter">About</a>
       <a class="btn" href="/discover/submit/">Submit a project <span class="arr">→</span></a>
       <details class="mobile-nav"><summary aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/#apps">Apps</a>
       <a class="l" href="/discover/">Discover</a>
+      <a class="l" href="/geo/">GEO checker</a>
       <a class="l" href="/ssh/#tools">Tools</a>
       <a class="l" href="/ssh/#guides">Guides</a>
       <a class="l" href="/#letter">About</a><a href="/support/">Support</a></div></details>
@@ -156,6 +165,7 @@ function entrySource() {
         <ul>
           <li><a href="/#apps">Apps</a></li>
         <li><a href="/discover/">Discover</a></li>
+        <li><a href="/geo/">GEO checker</a></li>
         <li><a href="/discover/submit/">Submit a project</a></li>
         <li><a href="/#details">Details</a></li>
         <li><a href="/#promise">Pricing</a></li>
@@ -173,6 +183,6 @@ function entrySource() {
 
 <script id="messages" type="application/json">{"Ready":"Ready","Check input":"Check input","Edited":"Edited","Copied":"Copied","Copy selection":"Copy selection","Opening your mail app — thanks for your interest.":"Opening your mail app — thanks for your interest.","Email":"Email","Interested in":"Interested in","any":"any","Use a valid cron field and check the range and step.":"Use a valid cron field and check the range and step.","Check the timestamp, format and stream on this line.":"Check the timestamp, format and stream on this line.","Invalid YAML":"Invalid YAML","Line":"Line","Column":"Column","Paste a PostgreSQL EXPLAIN (FORMAT JSON) result.":"Paste a PostgreSQL EXPLAIN (FORMAT JSON) result.","Paste a PostgreSQL statement.":"Paste a PostgreSQL statement.","Next 5 runs in UTC":"Next 5 runs in UTC","Either day field can match. The month still has to match.":"Either day field can match. The month still has to match.","Minutes":"Minutes","Hours":"Hours","Days of the month":"Days of the month","Months":"Months","Weekdays":"Weekdays","Every day":"Every day","entry":"entry","entries":"entries","input order":"input order","without stream labels":"without stream labels","Owner":"Owner","Group":"Group","Other":"Other","read":"read","write":"write","execute":"execute","none":"none","Special bits":"Special bits","On directories, execute means search or traverse.":"On directories, execute means search or traverse.","Plan":"Plan","Planning":"Planning","Execution":"Execution","Inclusive time × loops (ms)":"Inclusive time × loops (ms)","Estimated total cost (planner units)":"Estimated total cost (planner units)","Bars scale to the largest node. Parent and child values overlap.":"Bars scale to the largest node. Parent and child values overlap.","est. rows":"est. rows","never executed":"never executed","rows/loop":"rows/loop","loops":"loops","Enter a five-field cron expression up to 512 characters long. Use minute, hour, day of month, month and weekday.":"Enter a five-field cron expression up to 512 characters long. Use minute, hour, day of month, month and weekday.","No matching calendar date. Check the day of month, month and weekday.":"No matching calendar date. Check the day of month, month and weekday.","Use octal digits such as 0750, permissions such as rwxr-x--- or a full assignment such as u=rwx,g=rx,o=.":"Use octal digits such as 0750, permissions such as rwxr-x--- or a full assignment such as u=rwx,g=rx,o=.","Use s for the owner or group and t for others.":"Use s for the owner or group and t for others.","Assign each class once. Use u=, g= and o= or combine classes with identical permissions.":"Assign each class once. Use u=, g= and o= or combine classes with identical permissions.","Include all three classes. Use an empty assignment such as o= for no permissions.":"Include all three classes. Use an empty assignment such as o= for no permissions.","Paste up to 100,000 characters at a time.":"Paste up to 100,000 characters at a time.","Paste up to 5,000 log entries at a time.":"Paste up to 5,000 log entries at a time.","Paste Docker json-file entries or lines from docker logs --timestamps.":"Paste Docker json-file entries or lines from docker logs --timestamps.","Use a sample of at most 100,000 characters.":"Use a sample of at most 100,000 characters.","The formatted result is too large. Try a smaller sample.":"The formatted result is too large. Try a smaller sample.","Use JSON output from EXPLAIN (FORMAT JSON), without psql headers or borders.":"Use JSON output from EXPLAIN (FORMAT JSON), without psql headers or borders.","The result contains no plans.":"The result contains no plans.","Use a plan with up to 500 nodes and 48 levels.":"Use a plan with up to 500 nodes and 48 levels.","Each plan node needs a PostgreSQL \"Node Type\".":"Each plan node needs a PostgreSQL \"Node Type\".","Expected a \"Plans\" array of child nodes.":"Expected a \"Plans\" array of child nodes.","Close the block comment with */.":"Close the block comment with */.","Close the quoted string or identifier.":"Close the quoted string or identifier.","Close the dollar-quoted body with the same tag.":"Close the dollar-quoted body with the same tag.","Use a SQL statement without psql backslash commands.":"Use a SQL statement without psql backslash commands.","COPY data streams are not supported. Paste a standalone query.":"COPY data streams are not supported. Paste a standalone query.","Remove the unmatched closing parenthesis.":"Remove the unmatched closing parenthesis.","Use SQL with at most 64 nested parentheses.":"Use SQL with at most 64 nested parentheses.","Close the open parenthesis.":"Close the open parenthesis.","Expand YAML anchors and aliases before converting.":"Expand YAML anchors and aliases before converting.","Use simple string keys for YAML mappings.":"Use simple string keys for YAML mappings.","Quote large integers and non-finite numbers so their values stay intact.":"Quote large integers and non-finite numbers so their values stay intact.","Line ":"Line ","Paste one JSON or YAML object or array.":"Paste one JSON or YAML object or array.","This document resolves differently in JSON and YAML. Quote ambiguous values.":"This document resolves differently in JSON and YAML. Quote ambiguous values.","Choose JSON or YAML.":"Choose JSON or YAML."}</script><script src="/app.js?v=9d0c1d01bf7c"></script>
 <script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
-<script type="module" src="/metrics.js?v=1364cb647886"></script>
+<script type="module" src="/metrics.js?v=728eb326e78b"></script>
 </body>
 </html>

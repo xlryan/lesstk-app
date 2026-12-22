@@ -53,9 +53,11 @@ export function entityGraph(site, apps, route, base, lang, translate) {
     '@type':'ItemList', '@id':domain+base+'/#apps', name:translate('Apps'),
     numberOfItems:items.length, itemListElement:items
   });
-  if (home) graph.push({
-    '@type':'FAQPage', '@id':domain+base+'/#faq', url:domain+base+'/#faq', inLanguage:lang,
-    mainEntity:seo.faq.map(({q,a})=>({
+  const faq = home ? seo.faq : products[0].support?.faq;
+  if (faq?.length) graph.push({
+    '@type':'FAQPage', '@id':domain+base+route+'#faq', url:domain+base+route+'#faq', inLanguage:lang,
+    ...(!home && {about:items[0].item}),
+    mainEntity:faq.map(({q,a})=>({
       '@type':'Question', name:translate(q), acceptedAnswer:{'@type':'Answer', text:translate(a)}
     }))
   });
@@ -79,17 +81,19 @@ export function llmsText(site, apps, base, lang, translate) {
     if (offer) lines.push('  - App Store · '+offer.description);
   }
   lines.push('', '## '+translate('Guides & tools'), '');
-  for (const item of site.footerLinks.filter(link=>['/discover/','/discover/submit/','/ssh/','/privacy/','/support/'].includes(link.href))) {
+  for (const item of site.footerLinks.filter(link=>['/geo/','/discover/','/discover/submit/','/ssh/','/privacy/','/support/'].includes(link.href))) {
     lines.push('- ['+translate(item.label)+']('+root+item.href+')');
     if (item.href === '/ssh/') {
       for (const [path, title] of toolLinks) lines.push('  - ['+translate(title)+']('+root+path+')');
     }
   }
+  lines.push('', '## '+translate(seo.faqTitle), '');
+  for (const {q,a} of seo.faq) lines.push('### '+translate(q),'',translate(a),'');
   if (!base) {
-    lines.push('', '## '+translate('Languages'), '');
+    lines.push('## '+translate('Languages'), '');
     for (const [id,label] of Object.entries(locales)) {
       if (id!=='en') lines.push('- ['+label+']('+root+'/'+id.toLowerCase()+'/llms.txt)');
     }
   }
-  return lines.join('\n')+'\n';
+  return lines.join('\n').trimEnd()+'\n';
 }

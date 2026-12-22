@@ -103,6 +103,11 @@ for (const [search, referrer, expected] of [
   ['?utm_source=X','https://bsky.app/','x'], ['', 'https://t.co/example','x'],
   ['', 'https://bsky.app/profile/example','bluesky'], ['?utm_source=bsky','','bluesky'],
   ['', 'https://old.reddit.com/r/test','reddit'], ['', 'https://www.google.com/','search'],
+  ['?utm_source=chatgpt.com','','chatgpt'], ['', 'https://chat.openai.com/','chatgpt'],
+  ['', 'https://www.perplexity.ai/','perplexity'], ['', 'https://claude.ai/','claude'],
+  ['', 'https://gemini.google.com/app','gemini'], ['', 'https://copilot.microsoft.com/','copilot'],
+  ['', 'https://chat.deepseek.com/','deepseek'], ['?utm_source=doubao','','doubao'],
+  ['', 'https://chatgpt.com.other.org/','other'], ['?utm_source=x','https://claude.ai/','x'],
   ['', 'https://notx.com/','other'], ['?utm_source=private-value','','other'],
   ['', 'https://lesstk.app/apps/quaver/','direct'],
 ]) {
@@ -110,7 +115,14 @@ for (const [search, referrer, expected] of [
   const tab = load('/',false,ua,search,referrer);
   tab.timer().fn();
   assert.equal(sent.at(-1).source, expected);
+  if (['chatgpt','perplexity','claude','gemini','copilot','deepseek','doubao'].includes(expected)) {
+    assert.equal(await post({...sent.at(-1),app:'geo'}),202);
+  }
 }
+storage.clear();
+load('/zh-hans/geo/',false,ua,'','https://chatgpt.com/').timer().fn();
+assert.equal(sent.at(-1).app,'geo');
+assert.equal(sent.at(-1).source,'chatgpt');
 storage.clear();
 sent.length = 0;
 load('/',false,ua,'?utm_source=twitter').timer().fn();

@@ -31,6 +31,13 @@ function entrySource() {
   try { host = new URL(document.referrer).hostname; } catch {}
   const name = tag || host;
   const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('chatgpt.com', 'chat.openai.com') || tag === 'chatgpt') return 'chatgpt';
+  if (matches('perplexity.ai') || tag === 'perplexity') return 'perplexity';
+  if (matches('claude.ai') || tag === 'claude') return 'claude';
+  if (matches('gemini.google.com') || tag === 'gemini') return 'gemini';
+  if (matches('copilot.microsoft.com') || tag === 'copilot') return 'copilot';
+  if (matches('deepseek.com') || tag === 'deepseek') return 'deepseek';
+  if (matches('doubao.com') || tag === 'doubao') return 'doubao';
   if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
   if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
   if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
@@ -117,12 +124,14 @@ function entrySource() {
     <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="言語"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja" selected>日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
       <a class="l" href="/ja/#apps">アプリ</a>
       <a class="l" href="/ja/discover/">見つける</a>
+      <a class="l" href="/ja/geo/">GEO チェック</a>
       <a class="l" href="/ja/ssh/#tools">ツール</a>
       <a class="l" href="/ja/ssh/#guides">ガイド</a>
       <a class="l" href="/ja/#letter">私たちについて</a>
       <a class="btn" href="/ja/discover/submit/">プロジェクトを投稿 <span class="arr">→</span></a>
       <details class="mobile-nav"><summary aria-label="メニュー"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/ja/#apps">アプリ</a>
       <a class="l" href="/ja/discover/">見つける</a>
+      <a class="l" href="/ja/geo/">GEO チェック</a>
       <a class="l" href="/ja/ssh/#tools">ツール</a>
       <a class="l" href="/ja/ssh/#guides">ガイド</a>
       <a class="l" href="/ja/#letter">私たちについて</a><a href="/ja/support/">サポート</a></div></details>
@@ -149,6 +158,7 @@ df -i /var/log</code></pre></section>
         <ul>
           <li><a href="/ja/#apps">アプリ</a></li>
         <li><a href="/ja/discover/">見つける</a></li>
+        <li><a href="/ja/geo/">GEO チェック</a></li>
         <li><a href="/ja/discover/submit/">プロジェクトを投稿</a></li>
         <li><a href="/ja/#details">こだわり</a></li>
         <li><a href="/ja/#promise">料金</a></li>
@@ -166,6 +176,6 @@ df -i /var/log</code></pre></section>
 
 <script src="/app.js?v=9d0c1d01bf7c"></script>
 <script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
-<script type="module" src="/metrics.js?v=1364cb647886"></script>
+<script type="module" src="/metrics.js?v=728eb326e78b"></script>
 </body>
 </html>

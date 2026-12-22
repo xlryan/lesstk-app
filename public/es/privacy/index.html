@@ -31,6 +31,13 @@ function entrySource() {
   try { host = new URL(document.referrer).hostname; } catch {}
   const name = tag || host;
   const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('chatgpt.com', 'chat.openai.com') || tag === 'chatgpt') return 'chatgpt';
+  if (matches('perplexity.ai') || tag === 'perplexity') return 'perplexity';
+  if (matches('claude.ai') || tag === 'claude') return 'claude';
+  if (matches('gemini.google.com') || tag === 'gemini') return 'gemini';
+  if (matches('copilot.microsoft.com') || tag === 'copilot') return 'copilot';
+  if (matches('deepseek.com') || tag === 'deepseek') return 'deepseek';
+  if (matches('doubao.com') || tag === 'doubao') return 'doubao';
   if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
   if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
   if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
@@ -117,12 +124,14 @@ function entrySource() {
     <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Idioma"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es" selected>Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
       <a class="l" href="/es/#apps">Apps</a>
       <a class="l" href="/es/discover/">Descubrir</a>
+      <a class="l" href="/es/geo/">Análisis GEO</a>
       <a class="l" href="/es/ssh/#tools">Herramientas</a>
       <a class="l" href="/es/ssh/#guides">Guías</a>
       <a class="l" href="/es/#letter">Acerca de</a>
       <a class="btn" href="/es/discover/submit/">Proponer un proyecto <span class="arr">→</span></a>
       <details class="mobile-nav"><summary aria-label="Menú"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/es/#apps">Apps</a>
       <a class="l" href="/es/discover/">Descubrir</a>
+      <a class="l" href="/es/geo/">Análisis GEO</a>
       <a class="l" href="/es/ssh/#tools">Herramientas</a>
       <a class="l" href="/es/ssh/#guides">Guías</a>
       <a class="l" href="/es/#letter">Acerca de</a><a href="/es/support/">Soporte</a></div></details>
@@ -145,6 +154,7 @@ function entrySource() {
         <h2>Sitio web (lesstk.app)</h2>
         <p>Usamos Cloudflare Web Analytics y contamos visitas comprometidas, navegación más profunda, clics de App Store y clics en nuestros perfiles sociales. Agrupamos las visitas por la primera fuente de referencia o etiqueta de fuente de campaña. Nunca enviamos URL de referencia completas ni etiquetas de campaña sin procesar a nuestra base de datos de eventos. Para evitar contar una visita dos veces, mantenemos la categoría de fuente, los tiempos de actividad, el producto y la información de clics en el almacenamiento de sesión de su pestaña. Una visita caduca después de 30 minutos de inactividad. Nuestra base de datos de eventos almacena totales diarios por fuente, página o producto y destino, sin identificaciones de visitantes ni direcciones IP. No utilizamos cookies de seguimiento ni rastreadores de publicidad. Si se une a la lista de acceso temprano por correo electrónico, su dirección se utilizará únicamente para TestFlight y notificaciones de lanzamiento.</p>
         <ul>
+          <li><a href="/es/geo/">Análisis GEO</a> — El servidor consulta la URL pública. No guardamos URL ni informes en las estadísticas. Guarda una referencia en este navegador y vuelve a probar la misma página. Evita enlaces privados.</li>
           <li>Alojado en páginas de Cloudflare con cifrado TLS.</li>
           <li>Comuníquese en cualquier momento a hello@lesstk.app para eliminar una consulta por correo electrónico.</li>
         </ul>
@@ -202,6 +212,7 @@ function entrySource() {
         <ul>
           <li><a href="/es/#apps">Apps</a></li>
         <li><a href="/es/discover/">Descubrir</a></li>
+        <li><a href="/es/geo/">Análisis GEO</a></li>
         <li><a href="/es/discover/submit/">Proponer un proyecto</a></li>
         <li><a href="/es/#details">Detalles</a></li>
         <li><a href="/es/#promise">Precios</a></li>
@@ -219,6 +230,6 @@ function entrySource() {
 
 <script src="/app.js?v=9d0c1d01bf7c"></script>
 <script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
-<script type="module" src="/metrics.js?v=1364cb647886"></script>
+<script type="module" src="/metrics.js?v=728eb326e78b"></script>
 </body>
 </html>

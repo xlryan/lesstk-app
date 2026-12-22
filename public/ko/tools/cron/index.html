@@ -31,6 +31,13 @@ function entrySource() {
   try { host = new URL(document.referrer).hostname; } catch {}
   const name = tag || host;
   const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('chatgpt.com', 'chat.openai.com') || tag === 'chatgpt') return 'chatgpt';
+  if (matches('perplexity.ai') || tag === 'perplexity') return 'perplexity';
+  if (matches('claude.ai') || tag === 'claude') return 'claude';
+  if (matches('gemini.google.com') || tag === 'gemini') return 'gemini';
+  if (matches('copilot.microsoft.com') || tag === 'copilot') return 'copilot';
+  if (matches('deepseek.com') || tag === 'deepseek') return 'deepseek';
+  if (matches('doubao.com') || tag === 'doubao') return 'doubao';
   if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
   if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
   if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
@@ -117,12 +124,14 @@ function entrySource() {
     <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="언어"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko" selected>한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
       <a class="l" href="/ko/#apps">앱</a>
       <a class="l" href="/ko/discover/">둘러보기</a>
+      <a class="l" href="/ko/geo/">GEO 검사</a>
       <a class="l" href="/ko/ssh/#tools">도구</a>
       <a class="l" href="/ko/ssh/#guides">가이드</a>
       <a class="l" href="/ko/#letter">소개</a>
       <a class="btn" href="/ko/discover/submit/">프로젝트 등록 <span class="arr">→</span></a>
       <details class="mobile-nav"><summary aria-label="메뉴"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/ko/#apps">앱</a>
       <a class="l" href="/ko/discover/">둘러보기</a>
+      <a class="l" href="/ko/geo/">GEO 검사</a>
       <a class="l" href="/ko/ssh/#tools">도구</a>
       <a class="l" href="/ko/ssh/#guides">가이드</a>
       <a class="l" href="/ko/#letter">소개</a><a href="/ko/support/">지원</a></div></details>
@@ -155,6 +164,7 @@ function entrySource() {
         <ul>
           <li><a href="/ko/#apps">앱</a></li>
         <li><a href="/ko/discover/">둘러보기</a></li>
+        <li><a href="/ko/geo/">GEO 검사</a></li>
         <li><a href="/ko/discover/submit/">프로젝트 등록</a></li>
         <li><a href="/ko/#details">세부 정보</a></li>
         <li><a href="/ko/#promise">가격</a></li>
@@ -172,6 +182,6 @@ function entrySource() {
 
 <script id="messages" type="application/json">{"Ready":"준비 완료","Check input":"입력 확인","Edited":"편집됨","Copied":"복사됨","Copy selection":"선택한 내용을 복사하세요","Opening your mail app — thanks for your interest.":"메일 앱 열기 — 관심을 가져주셔서 감사합니다.","Email":"이메일","Interested in":"관심이 있는","any":"어떤","Use a valid cron field and check the range and step.":"유효한 크론 필드를 사용하고 범위와 단계를 확인하세요.","Check the timestamp, format and stream on this line.":"이 줄에서 타임스탬프, 형식, 스트림을 확인하세요.","Invalid YAML":"잘못된 YAML","Line":"행","Column":"열","Paste a PostgreSQL EXPLAIN (FORMAT JSON) result.":"PostgreSQL EXPLAIN (FORMAT JSON) 결과를 붙여넣습니다.","Paste a PostgreSQL statement.":"PostgreSQL 문을 붙여넣습니다.","Next 5 runs in UTC":"다음 실행 시각 5개(UTC)","Either day field can match. The month still has to match.":"일과 요일 중 하나만 일치해도 되지만 월은 반드시 일치해야 합니다.","Minutes":"분","Hours":"시","Days of the month":"일","Months":"월","Weekdays":"요일","Every day":"매일","entry":"개","entries":"개","input order":"입력 순서","without stream labels":"개 스트림 레이블 없음","Owner":"소유자","Group":"그룹","Other":"기타 사용자","read":"읽기","write":"쓰기","execute":"실행","none":"없음","Special bits":"특수 비트","On directories, execute means search or traverse.":"디렉터리에서 실행은 검색 또는 탐색을 의미합니다.","Plan":"실행 계획","Planning":"기획","Execution":"실행","Inclusive time × loops (ms)":"하위 노드 포함 시간 × 반복 횟수(ms)","Estimated total cost (planner units)":"예상 총 비용(플래너 단위)","Bars scale to the largest node. Parent and child values overlap.":"막대는 가장 큰 노드로 확장됩니다. 상위 및 하위 값이 겹칩니다.","est. rows":"예상 행","never executed":"한번도 처형된 적이 없다","rows/loop":"행/루프","loops":"루프","Enter a five-field cron expression up to 512 characters long. Use minute, hour, day of month, month and weekday.":"최대 512자 길이의 5개 필드 크론 표현식을 입력하세요. 분, 시, 월, 월, 평일을 사용합니다.","No matching calendar date. Check the day of month, month and weekday.":"일치하는 달력 날짜가 없습니다. 월, 월, 요일을 확인하세요.","Use octal digits such as 0750, permissions such as rwxr-x--- or a full assignment such as u=rwx,g=rx,o=.":"0750과 같은 8진수, rwxr-x---와 같은 권한 또는 u=rwx,g=rx,o=와 같은 전체 할당을 사용합니다.","Use s for the owner or group and t for others.":"소유자 또는 그룹에는 s를 사용하고 다른 소유자에게는 t를 사용합니다.","Assign each class once. Use u=, g= and o= or combine classes with identical permissions.":"각 수업을 한 번씩 배정하세요. u=, g= 및 o=를 사용하거나 동일한 권한을 가진 클래스를 결합하세요.","Include all three classes. Use an empty assignment such as o= for no permissions.":"세 가지 클래스를 모두 포함합니다. 권한이 없는 경우 o=와 같은 빈 할당을 사용하세요.","Paste up to 100,000 characters at a time.":"한 번에 최대 100,000자를 붙여넣을 수 있습니다.","Paste up to 5,000 log entries at a time.":"한 번에 최대 5,000개의 로그 항목을 붙여넣을 수 있습니다.","Paste Docker json-file entries or lines from docker logs --timestamps.":"docker 로그 --timestamps의 Docker json 파일 항목이나 줄을 붙여넣습니다.","Use a sample of at most 100,000 characters.":"최대 100,000자의 샘플을 사용하세요.","The formatted result is too large. Try a smaller sample.":"형식화된 결과가 너무 큽니다. 더 작은 샘플을 사용해 보세요.","Use JSON output from EXPLAIN (FORMAT JSON), without psql headers or borders.":"psql 헤더나 테두리 없이 EXPLAIN (FORMAT JSON)의 JSON 출력을 사용합니다.","The result contains no plans.":"결과에는 계획이 없습니다.","Use a plan with up to 500 nodes and 48 levels.":"최대 500개 노드와 48개 레벨로 구성된 계획을 사용하세요.","Each plan node needs a PostgreSQL \"Node Type\".":"PostgreSQL 실행 계획의 각 노드에 “Node Type” 필드가 필요합니다.","Expected a \"Plans\" array of child nodes.":"하위 노드가 포함된 “Plans” 배열이 필요합니다.","Close the block comment with */.":"*/로 블록 주석을 닫습니다.","Close the quoted string or identifier.":"인용된 문자열이나 식별자를 닫습니다.","Close the dollar-quoted body with the same tag.":"달러 인용 본문을 동일한 태그로 닫습니다.","Use a SQL statement without psql backslash commands.":"psql 백슬래시 명령 없이 SQL 문을 사용합니다.","COPY data streams are not supported. Paste a standalone query.":"COPY 데이터 스트림은 지원되지 않습니다. 독립형 쿼리를 붙여넣습니다.","Remove the unmatched closing parenthesis.":"일치하지 않는 닫는 괄호를 제거합니다.","Use SQL with at most 64 nested parentheses.":"최대 64개의 중첩 괄호와 함께 SQL를 사용하세요.","Close the open parenthesis.":"여는 괄호를 닫습니다.","Expand YAML anchors and aliases before converting.":"변환하기 전에 YAML 앵커와 별칭을 확장하세요.","Use simple string keys for YAML mappings.":"YAML 매핑에는 간단한 문자열 키를 사용합니다.","Quote large integers and non-finite numbers so their values stay intact.":"큰 정수와 무한한 숫자를 인용하여 해당 값이 그대로 유지되도록 합니다.","Line ":"라인","Paste one JSON or YAML object or array.":"하나의 JSON 또는 YAML 개체나 배열을 붙여넣습니다.","This document resolves differently in JSON and YAML. Quote ambiguous values.":"이 문서는 JSON와 YAML에서 다르게 해결됩니다. 모호한 값을 인용하세요.","Choose JSON or YAML.":"JSON 또는 YAML를 선택하세요."}</script><script src="/app.js?v=9d0c1d01bf7c"></script>
 <script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
-<script type="module" src="/metrics.js?v=1364cb647886"></script>
+<script type="module" src="/metrics.js?v=728eb326e78b"></script>
 </body>
 </html>

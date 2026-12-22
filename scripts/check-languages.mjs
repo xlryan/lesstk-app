@@ -32,14 +32,15 @@ function checkShare(html, route, id) {
   titles.add(title);
   assert.ok(meta('og:locale').startsWith(id.split('-')[0]+'_'));
   const discover = route.startsWith('/discover/');
-  assert.equal(meta('og:image:type'), discover ? 'image/png' : 'image/jpeg');
+  const geo = route==='/geo/';
+  assert.equal(meta('og:image:type'), (discover || geo) ? 'image/png' : 'image/jpeg');
   assert.equal(meta('og:image:width'), '1200');
   assert.equal(meta('og:image:height'), '630');
   const slug = route.split('/').filter(Boolean).at(-1) || 'lesstk';
   for (const network of ['og','twitter']) {
     const icon = network==='twitter' && (route==='/' || route.startsWith('/apps/'));
     const suffix = network==='twitter' ? '-x' : '-og';
-    const file = discover
+    const file = geo ? '/assets/geo/'+id.toLowerCase()+'/geo'+suffix+'.png' : discover
       ? '/assets/discover/'+id.toLowerCase()+'/'+(route==='/discover/'?'index':slug)+suffix+'.png'
       : '/assets/'+(icon?'share':'posters')+'/'+id.toLowerCase()+'/'+slug+(icon?'':suffix)+'.jpg';
     const image = new URL(meta(network+':image'));

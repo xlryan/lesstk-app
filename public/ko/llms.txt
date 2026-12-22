@@ -31,6 +31,7 @@
 ## 가이드 및 도구
 
 - [둘러보기](https://lesstk.app/ko/discover/)
+- [GEO 검사](https://lesstk.app/ko/geo/)
 - [프로젝트 등록](https://lesstk.app/ko/discover/submit/)
 - [SSH 가이드 및 도구](https://lesstk.app/ko/ssh/)
   - [Docker 로그 포매터](https://lesstk.app/ko/tools/docker/)
@@ -41,3 +42,21 @@
   - [JSON 및 YAML 포매터](https://lesstk.app/ko/tools/json/)
 - [개인정보 보호](https://lesstk.app/ko/privacy/)
 - [지원](https://lesstk.app/ko/support/)
+
+## 자주 묻는 질문
+
+### lesstk 앱이 파일, 사진이나 서버 데이터를 업로드하나요?
+
+Pick, Lesstk Video Compressor, Paper, TidySense는 기기에서 파일을 처리하도록 설계되었습니다. Lesstk Mood와 Quaver에서는 iCloud 동기화를 선택할 수 있습니다. Lesstk SSH는 서버에 직접 연결하며 진단 공유는 기본적으로 꺼져 있습니다. 공유를 켜고 AI를 사용하면 선택한 모델 제공업체에 호스트 정보, 지표, 명령 출력과 로그 또는 파일 일부가 전송될 수 있습니다.
+
+### 어떤 앱을 한 번에 구입할 수 있나요? 구독이 필요한 앱도 있나요?
+
+출시된 앱 모두 구독 없이 사용할 수 있습니다. Lesstk SSH는 호스트 2대까지 무료이며 Pro는 월간·연간 구독 또는 평생 이용권을 선택할 수 있습니다. Lesstk Video Compressor, Lesstk Mood와 Quaver는 기본 기능이 무료이고 고급 기능은 한 번에 구입할 수 있습니다. Quaver 웹 버전 Pro는 별도입니다. What Happens Next?는 한 번 구입하면 이야기 8편이 모두 포함됩니다. Pick, Paper, TidySense는 일회성 구매 방식으로 출시할 예정입니다.
+
+### App Store에서 Lesstk SSH의 이름이 AI Server인 이유는 무엇인가요?
+
+Lesstk SSH는 AI Server의 새 이름입니다. App Store에서는 1.0 버전이 여전히 AI Server로 표시됩니다. 두 이름 모두 앱 ID가 6841816432인 같은 앱을 가리킵니다.
+
+### 지원하는 Apple 기기와 운영체제 버전은 무엇인가요?
+
+출시된 앱 모두 iOS 17 이상인 iPhone과 iPadOS 17 이상인 iPad를 지원합니다. Lesstk SSH와 Quaver는 macOS 14 이상도 지원합니다. Mac용 Lesstk Video Compressor는 macOS 14 이상이 필요합니다. 출시 여부는 제품 페이지에서 확인하세요. watchOS 10 이상의 Apple Watch에서 Quaver를 원격 제어할 수 있습니다. TidySense는 macOS 15 이상의 Apple Silicon Mac용입니다. Pick, Paper의 최소 OS 버전은 미정입니다.

@@ -31,6 +31,13 @@ function entrySource() {
   try { host = new URL(document.referrer).hostname; } catch {}
   const name = tag || host;
   const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('chatgpt.com', 'chat.openai.com') || tag === 'chatgpt') return 'chatgpt';
+  if (matches('perplexity.ai') || tag === 'perplexity') return 'perplexity';
+  if (matches('claude.ai') || tag === 'claude') return 'claude';
+  if (matches('gemini.google.com') || tag === 'gemini') return 'gemini';
+  if (matches('copilot.microsoft.com') || tag === 'copilot') return 'copilot';
+  if (matches('deepseek.com') || tag === 'deepseek') return 'deepseek';
+  if (matches('doubao.com') || tag === 'doubao') return 'doubao';
   if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
   if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
   if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
@@ -117,12 +124,14 @@ function entrySource() {
     <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="語言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant" selected>繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
       <a class="l" href="/zh-hant/#apps">應用程式</a>
       <a class="l" href="/zh-hant/discover/">探索</a>
+      <a class="l" href="/zh-hant/geo/">GEO 檢測</a>
       <a class="l" href="/zh-hant/ssh/#tools">工具</a>
       <a class="l" href="/zh-hant/ssh/#guides">指南</a>
       <a class="l" href="/zh-hant/#letter">關於</a>
       <a class="btn" href="/zh-hant/discover/submit/">提交專案 <span class="arr">→</span></a>
       <details class="mobile-nav"><summary aria-label="選單"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/zh-hant/#apps">應用程式</a>
       <a class="l" href="/zh-hant/discover/">探索</a>
+      <a class="l" href="/zh-hant/geo/">GEO 檢測</a>
       <a class="l" href="/zh-hant/ssh/#tools">工具</a>
       <a class="l" href="/zh-hant/ssh/#guides">指南</a>
       <a class="l" href="/zh-hant/#letter">關於</a><a href="/zh-hant/support/">支援</a></div></details>
@@ -145,6 +154,7 @@ function entrySource() {
         <h2>網站（lesstk.app）</h2>
         <p>我們使用 Cloudflare Web Analytics 來統計參與訪問、更深層瀏覽、App Store 點擊以及對我們社交資料的點擊。我們按第一個建議來源或活動來源標籤對訪問進行分組。我們絕不會將完整的推薦 URL 或原始活動標籤傳送到我們的活動資料庫。為了避免對存取進行兩次計數，我們將來源類別、活動時間、產品和點擊資訊保留在選項卡的會話儲存中。 30 分鐘不活動後，訪問就會過期。我們的事件資料庫按來源、頁面或產品和目的地儲存每日總計，無需訪客 ID 或 IP 位址。我們不使用追蹤 cookie 或廣告追蹤器。如果你透過電子郵件加入搶先體驗列表，你的地址將僅用於 TestFlight 和啟動通知。</p>
         <ul>
+          <li><a href="/zh-hant/geo/">GEO 檢測</a> — 伺服器會存取提交的公開網址。網址與報告不寫入統計資料庫。可在此瀏覽器儲存對照紀錄，再次檢查同一頁面時查看變化。請勿提交私人連結。</li>
           <li>託管在具有 TLS 加密的 Cloudflare Pages 上。</li>
           <li>請隨時聯絡 hello@lesstk.app 以刪除電子郵件查詢。</li>
         </ul>
@@ -202,6 +212,7 @@ function entrySource() {
         <ul>
           <li><a href="/zh-hant/#apps">應用程式</a></li>
         <li><a href="/zh-hant/discover/">探索</a></li>
+        <li><a href="/zh-hant/geo/">GEO 檢測</a></li>
         <li><a href="/zh-hant/discover/submit/">提交專案</a></li>
         <li><a href="/zh-hant/#details">設計細節</a></li>
         <li><a href="/zh-hant/#promise">價格</a></li>
@@ -219,6 +230,6 @@ function entrySource() {
 
 <script src="/app.js?v=9d0c1d01bf7c"></script>
 <script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
-<script type="module" src="/metrics.js?v=1364cb647886"></script>
+<script type="module" src="/metrics.js?v=728eb326e78b"></script>
 </body>
 </html>

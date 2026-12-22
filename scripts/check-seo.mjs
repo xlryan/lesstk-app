@@ -139,7 +139,17 @@ for (const id of languages) {
     assert.deepEqual(list.itemListElement[i],{
       '@type':'ListItem', position:i+1, url:domain+detail, item:{'@id':item['@id']}
     },detail);
-    assert.deepEqual(graphs.get(detail),[org,item],detail);
+    const detailHtml = read(detail+'index.html');
+    const pairs = [...detailHtml.matchAll(/<div class="faq-item"><h3>(.*?)<\/h3><p>(.*?)<\/p><\/div>/g)];
+    const expected = [org,item];
+    if (pairs.length) {
+      assert.ok(detailHtml.includes('id="faq"'));
+      expected.push({'@type':'FAQPage','@id':domain+detail+'#faq',url:domain+detail+'#faq',
+        inLanguage:id,about:{'@id':item['@id']},mainEntity:pairs.map(([,q,a])=>({
+          '@type':'Question',name:text(q),acceptedAnswer:{'@type':'Answer',text:text(a)}
+        }))});
+    }
+    assert.deepEqual(graphs.get(detail),expected,detail);
     assert.equal(item.url,domain+detail);
     assert.equal(item.alternateName,storeName || (item.name!==app.name ? app.name : undefined));
     assert.equal(item.publisher['@id'],org['@id']);
@@ -214,8 +224,9 @@ for (const id of languages) {
   })),path+' FAQ differs from JSON-LD');
 
   const guide = read(path+'llms.txt');
+  for (const {q,a} of seo.faq) assert.ok(guide.includes(translate(q)) && guide.includes(translate(a)));
   assert.doesNotMatch(guide,/TODO|待填|undefined/);
-  for (const href of [...apps.map(a=>'apps/'+a.slug+'/'),'ssh/','discover/','discover/submit/','privacy/','support/']) {
+  for (const href of [...apps.map(a=>'apps/'+a.slug+'/'),'geo/','ssh/','discover/','discover/submit/','privacy/','support/']) {
     assert.ok(guide.includes(']('+domain+path+href+')'),path+href);
   }
   for (const [,href] of guide.matchAll(/\]\((https:[^)]+)\)/g)) {

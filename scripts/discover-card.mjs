@@ -95,7 +95,7 @@ function compose(name,slug) {
 
 const categories = {
   developer:'DEVELOPER', server:'SERVER', ai:'LOCAL AI', photo:'PHOTOGRAPHY',
-  media:'MEDIA', productivity:'PRODUCTIVITY', discover:'TOOLS', submit:'COMMUNITY'
+  media:'MEDIA', productivity:'PRODUCTIVITY', discover:'TOOLS', submit:'COMMUNITY', geo:'AI SEARCH'
 };
 
 export function cardImage({slug,name,category,lang,height}) {
@@ -126,7 +126,7 @@ export function cardImage({slug,name,category,lang,height}) {
   rect(95,76,8,8,signal);
   const end = type('lesstk',128,51,5);
   rect(end+3,78,8,8,signal);
-  const edition = 'DISCOVER / ' + lang.toUpperCase();
+  const edition = (category==='geo' ? 'TOOLS / ' : 'DISCOVER / ') + lang.toUpperCase();
   type(edition,1136-measure(edition)*3,59,3,grey);
   rect(64,125,1072,2,line);
 
@@ -182,6 +182,14 @@ export function cardImage({slug,name,category,lang,height}) {
       pixel(16-i,i+2,2,2);
     }
     pixel(9,0,2,20); pixel(0,9,20,2); pixel(7,7,6,6,signal);
+  } else if (category==='geo') {
+    for (let i=0;i<16;i++) for (let j=0;j<16;j++) {
+      const r=Math.hypot(i-7.5,j-7.5);
+      if (r<8 && r>5.4) pixel(i,j);
+    }
+    for (let i=0;i<6;i++) pixel(12+i,12+i,3,3,signal);
+    pixel(4,6,8,1,signal);
+    pixel(4,9,5,1);
   } else if (category==='submit') {
     pixel(8,1,4,18,signal); pixel(1,8,18,4,signal);
   } else {
@@ -191,7 +199,7 @@ export function cardImage({slug,name,category,lang,height}) {
   rect(64,height-127,1072,2,line);
   rect(64,height-76,20,20,signal);
   type(categories[category],100,height-77,3);
-  const link = 'lesstk.app/discover';
+  const link = category==='geo' ? 'lesstk.app/geo' : 'lesstk.app/discover';
   type(link,1136-measure(link)*3,height-79,3,grey);
   return png(rows,height);
 }

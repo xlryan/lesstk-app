@@ -1,3 +1,4 @@
+import { prepareGeo } from './geo.mjs';
 import { prepareDiscover } from './discover.mjs';
 import { loadProjects } from './discover-data.mjs';
 import { buildLanguages } from './languages.mjs';
@@ -539,7 +540,7 @@ function buildAppPage(site, app) {
     : '';
 
   const faqHtml = Array.isArray(app.support?.faq) && app.support.faq.length
-    ? `<section class="sub-sec" style="border-bottom:0">
+    ? `<section id="faq" class="sub-sec" style="border-bottom:0">
       <div class="container">
         <h2>Questions <span class="serif">&amp; support.</span></h2>
         ${renderFaq(app.support.faq)}
@@ -625,6 +626,7 @@ function buildPrivacy(site, apps) {
         <h2>Website (${esc(site.brand.domain.replace('https://', ''))})</h2>
         <p>We use Cloudflare Web Analytics and count engaged visits, deeper browsing, App Store clicks and clicks to our social profiles. We group visits by the first referral source or campaign source tag. We never send full referral URLs or raw campaign tags to our event database. To avoid counting a visit twice, we keep the source category, activity times, product and click information in your tab’s session storage. A visit expires after 30 minutes of inactivity. Our event database stores daily totals by source, page or product and destination, without visitor IDs or IP addresses. We use no tracking cookies or advertising trackers. If you join the early access list via email, your address is used solely for TestFlight and launch notifications.</p>
         <ul>
+          <li><a href="/geo/">GEO checker</a> — <!-- geo-privacy --></li>
           <li>Hosted on Cloudflare Pages with TLS encryption.</li>
           <li>Contact anytime at ${esc(site.brand.email)} to delete an email inquiry.</li>
         </ul>
@@ -776,7 +778,7 @@ export function buildSite() {
   writeOut('styles.css', STYLESHEET);
   writeOut('storefront.mjs', storefront);
   writeOut('metrics.js', metrics);
-  writeOut('_routes.json', JSON.stringify({ version: 1, include: ['/api/metrics'], exclude: [] }) + '\n');
+  writeOut('_routes.json', JSON.stringify({ version: 1, include: ['/api/metrics','/api/geo'], exclude: [] }) + '\n');
   fs.copyFileSync(path.join(SRC_DIR, 'app.js'), path.join(PUBLIC_DIR, 'app.js'));
   copyDirRecursive(ASSETS_DIR, path.join(PUBLIC_DIR, 'assets'));
 
@@ -823,7 +825,9 @@ export function buildSite() {
     fs.copyFileSync(path.join(SRC_DIR,f),path.join(PUBLIC_DIR,f));
   }
   const discovery = prepareDiscover({ site, apps, projects, renderLayout, writeOut });
+  const geo = prepareGeo({site,renderLayout,writeOut});
   const urls = [
+    site.brand.domain+'/geo/',
     ...discovery.urls,
     ...resources,
     `${site.brand.domain}/`,
@@ -831,7 +835,7 @@ export function buildSite() {
     `${site.brand.domain}/support/`,
     ...apps.map((a) => `${site.brand.domain}/apps/${a.slug}/`),
   ];
-  urls.push(...buildLanguages(PUBLIC_DIR, site, apps, urls, socialCards(site, apps), discovery));
+  urls.push(...buildLanguages(PUBLIC_DIR, site, apps, urls, socialCards(site, apps), discovery, geo));
   writeOut(
     'sitemap.xml',
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls

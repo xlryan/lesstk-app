@@ -31,6 +31,13 @@ function entrySource() {
   try { host = new URL(document.referrer).hostname; } catch {}
   const name = tag || host;
   const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('chatgpt.com', 'chat.openai.com') || tag === 'chatgpt') return 'chatgpt';
+  if (matches('perplexity.ai') || tag === 'perplexity') return 'perplexity';
+  if (matches('claude.ai') || tag === 'claude') return 'claude';
+  if (matches('gemini.google.com') || tag === 'gemini') return 'gemini';
+  if (matches('copilot.microsoft.com') || tag === 'copilot') return 'copilot';
+  if (matches('deepseek.com') || tag === 'deepseek') return 'deepseek';
+  if (matches('doubao.com') || tag === 'doubao') return 'doubao';
   if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
   if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
   if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
@@ -117,12 +124,14 @@ function entrySource() {
     <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="言語"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja" selected>日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
       <a class="l" href="/ja/#apps">アプリ</a>
       <a class="l" href="/ja/discover/">見つける</a>
+      <a class="l" href="/ja/geo/">GEO チェック</a>
       <a class="l" href="/ja/ssh/#tools">ツール</a>
       <a class="l" href="/ja/ssh/#guides">ガイド</a>
       <a class="l" href="/ja/#letter">私たちについて</a>
       <a class="btn" href="/ja/discover/submit/">プロジェクトを投稿 <span class="arr">→</span></a>
       <details class="mobile-nav"><summary aria-label="メニュー"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/ja/#apps">アプリ</a>
       <a class="l" href="/ja/discover/">見つける</a>
+      <a class="l" href="/ja/geo/">GEO チェック</a>
       <a class="l" href="/ja/ssh/#tools">ツール</a>
       <a class="l" href="/ja/ssh/#guides">ガイド</a>
       <a class="l" href="/ja/#letter">私たちについて</a><a href="/ja/support/">サポート</a></div></details>
@@ -145,6 +154,7 @@ function entrySource() {
         <h2>ウェブサイト（lesstk.app）</h2>
         <p>私たちは Cloudflare Web Analytics を使用しており、エンゲージメント訪問、詳細なブラウジング、App Store のクリック数、およびソーシャル プロフィールへのクリック数をカウントしています。最初の参照ソースまたはキャンペーン ソース タグごとに訪問をグループ化します。完全な紹介 URL や生のキャンペーン タグをイベント データベースに送信することはありません。訪問が 2 回カウントされることを避けるために、ソース カテゴリ、アクティビティ時間、製品、クリック情報がタブのセッション ストレージに保存されます。訪問は 30 分間非アクティブな状態が続くと期限切れになります。当社のイベント データベースには、訪問者 ID や IP アドレスを使用せずに、ソース、ページ、製品、宛先ごとに毎日の合計が保存されます。当社は追跡 Cookie や広告トラッカーを使用しません。電子メールで早期アクセス リストに参加した場合、あなたのアドレスは TestFlight と発売通知にのみ使用されます。</p>
         <ul>
+          <li><a href="/ja/geo/">GEO チェック</a> — サーバーが公開 URL を取得します。URL と結果はアクセス解析に保存しません。このブラウザーに比較用の記録を保存し、同じページで再検査できます。秘密のリンクは入力しないでください。</li>
           <li>TLS暗号化を使用してCloudflareページでホストされます。</li>
           <li>メールによる問い合わせを削除するには、いつでも hello@lesstk.app までご連絡ください。</li>
         </ul>
@@ -202,6 +212,7 @@ function entrySource() {
         <ul>
           <li><a href="/ja/#apps">アプリ</a></li>
         <li><a href="/ja/discover/">見つける</a></li>
+        <li><a href="/ja/geo/">GEO チェック</a></li>
         <li><a href="/ja/discover/submit/">プロジェクトを投稿</a></li>
         <li><a href="/ja/#details">こだわり</a></li>
         <li><a href="/ja/#promise">料金</a></li>
@@ -219,6 +230,6 @@ function entrySource() {
 
 <script src="/app.js?v=9d0c1d01bf7c"></script>
 <script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
-<script type="module" src="/metrics.js?v=1364cb647886"></script>
+<script type="module" src="/metrics.js?v=728eb326e78b"></script>
 </body>
 </html>

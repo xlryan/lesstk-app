@@ -31,6 +31,13 @@ function entrySource() {
   try { host = new URL(document.referrer).hostname; } catch {}
   const name = tag || host;
   const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('chatgpt.com', 'chat.openai.com') || tag === 'chatgpt') return 'chatgpt';
+  if (matches('perplexity.ai') || tag === 'perplexity') return 'perplexity';
+  if (matches('claude.ai') || tag === 'claude') return 'claude';
+  if (matches('gemini.google.com') || tag === 'gemini') return 'gemini';
+  if (matches('copilot.microsoft.com') || tag === 'copilot') return 'copilot';
+  if (matches('deepseek.com') || tag === 'deepseek') return 'deepseek';
+  if (matches('doubao.com') || tag === 'doubao') return 'doubao';
   if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
   if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
   if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
@@ -107,7 +114,7 @@ function entrySource() {
 <link rel="stylesheet" href="/styles.css?v=5729545a091d">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/zh-hant/","description":"lesstk 是為 iPhone、iPad 與 Mac 開發原生 App 的獨立工作室。檔案在裝置上處理，無廣告、無追蹤，免註冊 lesstk 帳號。每款 App 都清楚列出計價與購買方式。","email":"hello@lesstk.app","sameAs":["https://x.com/xiaolianme","https://bsky.app/profile/lesstk.bsky.social"]},{"@type":"SoftwareApplication","@id":"https://lesstk.app/apps/storycards/#software","name":"What Happens Next?","url":"https://lesstk.app/zh-hant/apps/storycards/","headline":"iPhone 與 iPad 兒童互動繪本與看圖說故事 App","description":"和孩子一起替圖片排序，或從兩個結局中選一個。再回到第一張圖，讓孩子發揮想像，用自己的話說故事。8 個故事都能離線閱讀，沒有廣告或 App 內購買。","operatingSystem":["iOS 17+","iPadOS 17+"],"applicationCategory":"EducationalApplication","featureList":["圖片排序與雙結局故事 · 美區 App Store 分級 4+","離線使用，無需帳號"],"creativeWorkStatus":"已在 App Store 上架","publisher":{"@id":"https://lesstk.app/#organization"},"downloadUrl":"https://apps.apple.com/us/app/what-happens-next-by-lesstk/id6841764234","offers":[{"@type":"Offer","eligibleRegion":"US","url":"https://apps.apple.com/us/app/what-happens-next-by-lesstk/id6841764234","price":0.99,"priceCurrency":"USD","description":"美國 · 一次買斷 USD 0.99"},{"@type":"Offer","eligibleRegion":"HK","url":"https://apps.apple.com/hk/app/%E4%B8%8B%E4%B8%80%E5%BC%B5%E5%91%A2-%E7%9C%8B%E5%9C%96%E8%AA%AA%E6%95%85%E4%BA%8B/id6841764234","price":8,"priceCurrency":"HKD","description":"中國香港特別行政區 · 一次買斷 HKD 8.00"},{"@type":"Offer","eligibleRegion":"TW","url":"https://apps.apple.com/tw/app/%E4%B8%8B%E4%B8%80%E5%BC%B5%E5%91%A2-%E7%9C%8B%E5%9C%96%E8%AA%AA%E6%95%85%E4%BA%8B/id6841764234","price":30,"priceCurrency":"TWD","description":"台灣 · 一次買斷 TWD 30.00"},{"@type":"Offer","eligibleRegion":"SG","url":"https://apps.apple.com/sg/app/what-happens-next-by-lesstk/id6841764234","price":0.98,"priceCurrency":"SGD","description":"新加坡 · 一次買斷 SGD 0.98"},{"@type":"Offer","eligibleRegion":"JP","url":"https://apps.apple.com/jp/app/%E3%81%A4%E3%81%8E%E3%81%AF%E3%81%A9%E3%81%86%E3%81%AA%E3%82%8B-%E7%B5%B5%E3%82%AB%E3%83%BC%E3%83%89%E3%81%AE%E3%81%8A%E3%81%AF%E3%81%AA%E3%81%97/id6841764234","price":150,"priceCurrency":"JPY","description":"日本 · 一次買斷 JPY 150"},{"@type":"Offer","eligibleRegion":"KR","url":"https://apps.apple.com/kr/app/%EA%B7%B8%EB%8B%A4%EC%9D%8C%EC%97%94-%EB%AD%98%EA%B9%8C-%EA%B7%B8%EB%A6%BC-%EC%9D%B4%EC%95%BC%EA%B8%B0/id6841764234","price":1100,"priceCurrency":"KRW","description":"南韓 · 一次買斷 KRW 1,100"},{"@type":"Offer","eligibleRegion":"DE","url":"https://apps.apple.com/de/app/was-passiert-dann/id6841764234","price":0.99,"priceCurrency":"EUR","description":"德國 · 一次買斷 EUR 0.99"},{"@type":"Offer","eligibleRegion":"FR","url":"https://apps.apple.com/fr/app/et-apr%C3%A8s-histoires-en-images/id6841764234","price":0.99,"priceCurrency":"EUR","description":"法國 · 一次買斷 EUR 0.99"},{"@type":"Offer","eligibleRegion":"ES","url":"https://apps.apple.com/es/app/qu%C3%A9-pasa-despu%C3%A9s/id6841764234","price":0.99,"priceCurrency":"EUR","description":"西班牙 · 一次買斷 EUR 0.99"},{"@type":"Offer","eligibleRegion":"GB","url":"https://apps.apple.com/gb/app/what-happens-next-by-lesstk/id6841764234","price":0.99,"priceCurrency":"GBP","description":"英國 · 一次買斷 GBP 0.99"},{"@type":"Offer","eligibleRegion":"CA","url":"https://apps.apple.com/ca/app/what-happens-next-by-lesstk/id6841764234","price":0.99,"priceCurrency":"CAD","description":"加拿大 · 一次買斷 CAD 0.99"},{"@type":"Offer","eligibleRegion":"AU","url":"https://apps.apple.com/au/app/what-happens-next-by-lesstk/id6841764234","price":1.99,"priceCurrency":"AUD","description":"澳洲 · 一次買斷 AUD 1.99"},{"@type":"Offer","eligibleRegion":"MX","url":"https://apps.apple.com/mx/app/qu%C3%A9-pasa-despu%C3%A9s/id6841764234","price":19,"priceCurrency":"MXN","description":"墨西哥 · 一次買斷 MXN 19.00"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/zh-hant/","description":"lesstk 是為 iPhone、iPad 與 Mac 開發原生 App 的獨立工作室。檔案在裝置上處理，無廣告、無追蹤，免註冊 lesstk 帳號。每款 App 都清楚列出計價與購買方式。","email":"hello@lesstk.app","sameAs":["https://x.com/xiaolianme","https://bsky.app/profile/lesstk.bsky.social"]},{"@type":"SoftwareApplication","@id":"https://lesstk.app/apps/storycards/#software","name":"What Happens Next?","url":"https://lesstk.app/zh-hant/apps/storycards/","headline":"iPhone 與 iPad 兒童互動繪本與看圖說故事 App","description":"和孩子一起替圖片排序，或從兩個結局中選一個。再回到第一張圖，讓孩子發揮想像，用自己的話說故事。8 個故事都能離線閱讀，沒有廣告或 App 內購買。","operatingSystem":["iOS 17+","iPadOS 17+"],"applicationCategory":"EducationalApplication","featureList":["圖片排序與雙結局故事 · 美區 App Store 分級 4+","離線使用，無需帳號"],"creativeWorkStatus":"已在 App Store 上架","publisher":{"@id":"https://lesstk.app/#organization"},"downloadUrl":"https://apps.apple.com/us/app/what-happens-next-by-lesstk/id6841764234","offers":[{"@type":"Offer","eligibleRegion":"US","url":"https://apps.apple.com/us/app/what-happens-next-by-lesstk/id6841764234","price":0.99,"priceCurrency":"USD","description":"美國 · 一次買斷 USD 0.99"},{"@type":"Offer","eligibleRegion":"HK","url":"https://apps.apple.com/hk/app/%E4%B8%8B%E4%B8%80%E5%BC%B5%E5%91%A2-%E7%9C%8B%E5%9C%96%E8%AA%AA%E6%95%85%E4%BA%8B/id6841764234","price":8,"priceCurrency":"HKD","description":"中國香港特別行政區 · 一次買斷 HKD 8.00"},{"@type":"Offer","eligibleRegion":"TW","url":"https://apps.apple.com/tw/app/%E4%B8%8B%E4%B8%80%E5%BC%B5%E5%91%A2-%E7%9C%8B%E5%9C%96%E8%AA%AA%E6%95%85%E4%BA%8B/id6841764234","price":30,"priceCurrency":"TWD","description":"台灣 · 一次買斷 TWD 30.00"},{"@type":"Offer","eligibleRegion":"SG","url":"https://apps.apple.com/sg/app/what-happens-next-by-lesstk/id6841764234","price":0.98,"priceCurrency":"SGD","description":"新加坡 · 一次買斷 SGD 0.98"},{"@type":"Offer","eligibleRegion":"JP","url":"https://apps.apple.com/jp/app/%E3%81%A4%E3%81%8E%E3%81%AF%E3%81%A9%E3%81%86%E3%81%AA%E3%82%8B-%E7%B5%B5%E3%82%AB%E3%83%BC%E3%83%89%E3%81%AE%E3%81%8A%E3%81%AF%E3%81%AA%E3%81%97/id6841764234","price":150,"priceCurrency":"JPY","description":"日本 · 一次買斷 JPY 150"},{"@type":"Offer","eligibleRegion":"KR","url":"https://apps.apple.com/kr/app/%EA%B7%B8%EB%8B%A4%EC%9D%8C%EC%97%94-%EB%AD%98%EA%B9%8C-%EA%B7%B8%EB%A6%BC-%EC%9D%B4%EC%95%BC%EA%B8%B0/id6841764234","price":1100,"priceCurrency":"KRW","description":"南韓 · 一次買斷 KRW 1,100"},{"@type":"Offer","eligibleRegion":"DE","url":"https://apps.apple.com/de/app/was-passiert-dann/id6841764234","price":0.99,"priceCurrency":"EUR","description":"德國 · 一次買斷 EUR 0.99"},{"@type":"Offer","eligibleRegion":"FR","url":"https://apps.apple.com/fr/app/et-apr%C3%A8s-histoires-en-images/id6841764234","price":0.99,"priceCurrency":"EUR","description":"法國 · 一次買斷 EUR 0.99"},{"@type":"Offer","eligibleRegion":"ES","url":"https://apps.apple.com/es/app/qu%C3%A9-pasa-despu%C3%A9s/id6841764234","price":0.99,"priceCurrency":"EUR","description":"西班牙 · 一次買斷 EUR 0.99"},{"@type":"Offer","eligibleRegion":"GB","url":"https://apps.apple.com/gb/app/what-happens-next-by-lesstk/id6841764234","price":0.99,"priceCurrency":"GBP","description":"英國 · 一次買斷 GBP 0.99"},{"@type":"Offer","eligibleRegion":"CA","url":"https://apps.apple.com/ca/app/what-happens-next-by-lesstk/id6841764234","price":0.99,"priceCurrency":"CAD","description":"加拿大 · 一次買斷 CAD 0.99"},{"@type":"Offer","eligibleRegion":"AU","url":"https://apps.apple.com/au/app/what-happens-next-by-lesstk/id6841764234","price":1.99,"priceCurrency":"AUD","description":"澳洲 · 一次買斷 AUD 1.99"},{"@type":"Offer","eligibleRegion":"MX","url":"https://apps.apple.com/mx/app/qu%C3%A9-pasa-despu%C3%A9s/id6841764234","price":19,"priceCurrency":"MXN","description":"墨西哥 · 一次買斷 MXN 19.00"}]},{"@type":"FAQPage","@id":"https://lesstk.app/zh-hant/apps/storycards/#faq","url":"https://lesstk.app/zh-hant/apps/storycards/#faq","inLanguage":"zh-Hant","about":{"@id":"https://lesstk.app/apps/storycards/#software"},"mainEntity":[{"@type":"Question","name":"兄弟姊妹可以共用一台 iPad 嗎？","acceptedAnswer":{"@type":"Answer","text":"為每個孩子選擇不同的動物頭像。最多可建立 3 個個人檔案，分別儲存進度。"}},{"@type":"Question","name":"我需要購買更多故事嗎？","acceptedAnswer":{"@type":"Answer","text":"不。所有八個故事都包括在內。"}}]}]}</script>
 </head>
 <body>
 
@@ -117,12 +124,14 @@ function entrySource() {
     <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="語言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant" selected>繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
       <a class="l" href="/zh-hant/#apps" aria-current="page">應用程式</a>
       <a class="l" href="/zh-hant/discover/">探索</a>
+      <a class="l" href="/zh-hant/geo/">GEO 檢測</a>
       <a class="l" href="/zh-hant/ssh/#tools">工具</a>
       <a class="l" href="/zh-hant/ssh/#guides">指南</a>
       <a class="l" href="/zh-hant/#letter">關於</a>
       <a class="btn" href="/zh-hant/discover/submit/">提交專案 <span class="arr">→</span></a>
       <details class="mobile-nav"><summary aria-label="選單"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/zh-hant/#apps" aria-current="page">應用程式</a>
       <a class="l" href="/zh-hant/discover/">探索</a>
+      <a class="l" href="/zh-hant/geo/">GEO 檢測</a>
       <a class="l" href="/zh-hant/ssh/#tools">工具</a>
       <a class="l" href="/zh-hant/ssh/#guides">指南</a>
       <a class="l" href="/zh-hant/#letter">關於</a><a href="/zh-hant/support/">支援</a></div></details>
@@ -200,7 +209,7 @@ function entrySource() {
   </div>
 </section>
 
-<section class="sub-sec" style="border-bottom:0">
+<section id="faq" class="sub-sec" style="border-bottom:0">
       <div class="container">
         <h2>常見問題 <span class="serif">與支援</span></h2>
         <div class="faq-list">
@@ -224,6 +233,7 @@ function entrySource() {
         <ul>
           <li><a href="/zh-hant/#apps">應用程式</a></li>
         <li><a href="/zh-hant/discover/">探索</a></li>
+        <li><a href="/zh-hant/geo/">GEO 檢測</a></li>
         <li><a href="/zh-hant/discover/submit/">提交專案</a></li>
         <li><a href="/zh-hant/#details">設計細節</a></li>
         <li><a href="/zh-hant/#promise">價格</a></li>
@@ -241,6 +251,6 @@ function entrySource() {
 
 <script src="/app.js?v=9d0c1d01bf7c"></script>
 <script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
-<script type="module" src="/metrics.js?v=1364cb647886"></script>
+<script type="module" src="/metrics.js?v=728eb326e78b"></script>
 </body>
 </html>

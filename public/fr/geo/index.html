@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fr" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit GEO — lesstk</title>
+<meta name="description" content="Les moteurs de recherche IA peuvent-ils lire votre page ? Obtenez un rapport gratuit sur l’exploration, le contenu et les données structurées, avec des conseils.">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/fr/geo/">
+<meta property="og:description" content="Les moteurs de recherche IA peuvent-ils lire votre page ? Obtenez un rapport gratuit sur l’exploration, le contenu et les données structurées, avec des conseils.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/fr/geo/">
+<meta name="twitter:description" content="Les moteurs de recherche IA peuvent-ils lire votre page ? Obtenez un rapport gratuit sur l’exploration, le contenu et les données structurées, avec des conseils.">
+<meta property="og:site_name" content="lesstk">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Audit GEO — lesstk">
+<meta property="og:image" content="https://lesstk.app/assets/geo/fr/geo-og.png?v=7492e6f21757">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Audit GEO — lesstk">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@xiaolianme">
+<meta name="twitter:title" content="Audit GEO — lesstk">
+<meta name="twitter:image" content="https://lesstk.app/assets/geo/fr/geo-x.png?v=7e569d642388">
+<meta name="twitter:image:alt" content="Audit GEO — lesstk">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('chatgpt.com', 'chat.openai.com') || tag === 'chatgpt') return 'chatgpt';
+  if (matches('perplexity.ai') || tag === 'perplexity') return 'perplexity';
+  if (matches('claude.ai') || tag === 'claude') return 'claude';
+  if (matches('gemini.google.com') || tag === 'gemini') return 'gemini';
+  if (matches('copilot.microsoft.com') || tag === 'copilot') return 'copilot';
+  if (matches('deepseek.com') || tag === 'deepseek') return 'deepseek';
+  if (matches('doubao.com') || tag === 'doubao') return 'doubao';
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/geo/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/geo/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/geo/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/geo/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/geo/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/geo/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/geo/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/geo/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/geo/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=5729545a091d">
+
+<link rel="stylesheet" href="/geo.css?v=04208cfa3386">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://lesstk.app/fr/geo/#tool","name":"Audit GEO","description":"Les moteurs de recherche IA peuvent-ils lire votre page ? Obtenez un rapport gratuit sur l’exploration, le contenu et les données structurées, avec des conseils.","url":"https://lesstk.app/fr/geo/","inLanguage":"fr","applicationCategory":"DeveloperApplication","operatingSystem":"Any","isAccessibleForFree":true,"publisher":{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/"}}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/fr/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Langue"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr" selected>Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/fr/#apps">Apps</a>
+      <a class="l" href="/fr/discover/">Découvrir</a>
+      <a class="l" href="/fr/geo/" aria-current="page">Audit GEO</a>
+      <a class="l" href="/fr/ssh/#tools">Outils</a>
+      <a class="l" href="/fr/ssh/#guides">Guides</a>
+      <a class="l" href="/fr/#letter">À propos</a>
+      <a class="btn" href="/fr/discover/submit/">Proposer un projet <span class="arr">→</span></a>
+      <details class="mobile-nav"><summary aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/fr/#apps">Apps</a>
+      <a class="l" href="/fr/discover/">Découvrir</a>
+      <a class="l" href="/fr/geo/" aria-current="page">Audit GEO</a>
+      <a class="l" href="/fr/ssh/#tools">Outils</a>
+      <a class="l" href="/fr/ssh/#guides">Guides</a>
+      <a class="l" href="/fr/#letter">À propos</a><a href="/fr/support/">Assistance</a></div></details>
+    </div>
+  </div>
+</nav>
+
+<main class="container geo">
+    <header class="geo-hero">
+      <div class="geo-intro">
+        <h1>Audit GEO<i aria-hidden="true">.</i></h1>
+        <p>Les moteurs de recherche IA peuvent-ils lire votre page ? Obtenez un rapport gratuit sur l’exploration, le contenu et les données structurées, avec des conseils.</p>
+        <form id="geo-form" autocomplete="off">
+          <label for="geo-url">URL publique</label>
+          <div class="geo-field">
+            <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 15l6-6M7.5 11 5 13.5a4 4 0 0 0 5.6 5.6l3-3M10.5 8l3-3a4 4 0 1 1 5.6 5.6l-2.8 2.8"/></svg>
+            <input id="geo-url" aria-describedby="geo-hint" inputmode="url" autocapitalize="off" spellcheck="false" required maxlength="2048" placeholder="https://example.com">
+            <button type="submit" class="btn big" disabled>Lancer l’audit <span class="arr" aria-hidden="true">→</span></button>
+          </div>
+          <div class="geo-help"><button id="geo-demo" type="button" disabled>Essayer lesstk.app</button><span id="geo-hint">HTTPS uniquement, sans paramètres ni fragments.</span></div>
+          <p id="geo-status" role="status" aria-live="polite"></p>
+          <noscript>JavaScript → Lancer l’audit</noscript>
+        </form>
+      </div><svg class="geo-art" viewBox="0 0 400 330" aria-hidden="true" fill="none">
+  <g transform="rotate(-9 200 165)">
+    <rect x="87" y="38" width="215" height="267" rx="16" fill="var(--ink)"/>
+    <rect x="80" y="30" width="215" height="267" rx="16" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/>
+    <path d="M80 76H295" stroke="var(--ink)" stroke-width="3"/>
+    <circle cx="101" cy="52" r="5" fill="var(--signal)"/><circle cx="117" cy="52" r="5" fill="var(--ink)"/><circle cx="133" cy="52" r="5" fill="var(--ink)"/>
+    <path d="M108 105h95" stroke="var(--ink)" stroke-width="12"/>
+    <path d="M108 134h154m-154 19h145m-145 19h129m-129 19h148m-148 19h84m-84 33h68m-68 18h105" stroke="var(--ink)" stroke-opacity=".32" stroke-width="6"/>
+  </g>
+  <path d="m280 215 63 66" stroke="var(--ink)" stroke-width="35" stroke-linecap="round"/>
+  <circle cx="239" cy="168" r="81" fill="var(--ink)"/>
+  <circle cx="236" cy="162" r="80" fill="var(--signal)" stroke="var(--ink)" stroke-width="3"/>
+  <circle cx="236" cy="162" r="62" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/>
+  <path d="m204 163 21 21 42-47" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="13"/>
+  <path d="m302 78 13-20m6 39 24-11m-10 37 23-1" stroke="var(--ink)" stroke-linecap="round" stroke-width="5"/>
+</svg>
+    </header>
+    <section id="geo-result" tabindex="-1" hidden></section>
+    <div class="geo-method">
+      <section><h2>Que mesure cet audit GEO ?</h2><p>Le GEO aide les moteurs génératifs à trouver et comprendre une page. Nous lisons le HTML initial de la page choisie sans JavaScript, le fichier robots.txt et un plan du site.</p><p>Chaque test réussi compte une fois. L’indexation, les citations IA et le classement ne sont pas vérifiés.</p>
+        <p class="geo-links"><a href="https://developers.openai.com/api/docs/bots" rel="noreferrer">OpenAI ↗</a>
+        <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noreferrer">Google Search ↗</a></p>
+      </section>
+      <section><h2>Comment suivre les changements ?</h2><p>Le serveur consulte l’URL publique. Ni l’URL ni le rapport ne figurent dans nos statistiques. Enregistrez une référence dans ce navigateur et testez à nouveau la même page. Évitez les liens privés.</p></section>
+    </div>
+  </main>
+  <script id="geo-strings" type="application/json">{"name":"Audit GEO","lead":"Les moteurs de recherche IA peuvent-ils lire votre page ? Obtenez un rapport gratuit sur l’exploration, le contenu et les données structurées, avec des conseils.","url":"URL publique","submit":"Lancer l’audit","example":"Essayer lesstk.app","hint":"HTTPS uniquement, sans paramètres ni fragments.","question":"Que mesure cet audit GEO ?","scope":"Le GEO aide les moteurs génératifs à trouver et comprendre une page. Nous lisons le HTML initial de la page choisie sans JavaScript, le fichier robots.txt et un plan du site.","limitation":"Chaque test réussi compte une fois. L’indexation, les citations IA et le classement ne sont pas vérifiés.","storage":"Comment suivre les changements ?","privacy":"Le serveur consulte l’URL publique. Ni l’URL ni le rapport ne figurent dans nos statistiques. Enregistrez une référence dans ce navigateur et testez à nouveau la même page. Évitez les liens privés.","loading":"Lecture en cours…","report":"Rapport GEO","pass":"Réussi","warn":"À vérifier","unknown":"Non vérifié","save":"Garder comme référence","remove":"Effacer la référence","since":"Comparaison du","changed":"Modifié","unavailable":"Stockage indisponible","print":"Imprimer / PDF","download":"Télécharger .txt","noBlock":"Aucun blocage détecté","missing":"Introuvable","multiple":"Plusieurs déclarations","broken":"Format incorrect","mapIndex":"Index de plans uniquement","included":"URL présente","absent":"URL absente de ce fichier","index":"Directives d’indexation","snippet":"Directives d’extrait","heading":"Titre H1","sections":"Sections H2","paragraph":"Paragraphe HTML","sitemap":"Plan du site","botFix":"Pour autoriser ce robot, vérifiez la règle dans robots.txt.","directiveFix":"Vérifiez les restrictions de meta robots et X-Robots-Tag.","canonicalFix":"Définissez une seule URL canonique pour cette page.","titleFix":"Indiquez le sujet et le site dans un seul titre.","descriptionFix":"Résumez la page dans une seule meta description.","langFix":"Déclarez la langue sur la balise html.","headingFix":"Utilisez un H1 clair pour indiquer le sujet.","sectionsFix":"Structurez les textes longs avec des H2.","paragraphFix":"Répondez dans le HTML initial. Le test cherche un paragraphe de 40 caractères ou plus.","schemaFix":"Si pertinent, ajoutez un JSON-LD valide avec un @type fidèle au contenu.","sitemapFix":"Vérifiez l’URL canonique dans le plan du site.","invalid":"Saisissez une URL publique sans identifiants ni port.","denied":"robots.txt bloque LesstkGeoBot.","unreadable":"Page ou robots.txt inaccessible. Vérifiez les accès.","large":"Fichier trop volumineux. Essayez une autre page.","notHtml":"Indiquez une page HTML.","redirect":"Indiquez l’URL HTTPS finale.","busy":"Réessayez dans une minute.","localOnly":"En local, testez lesstk.app."}</script>
+  <script type="module" src="/geo.mjs?v=45782db3bc46"></script>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Langue"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr" selected>Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/fr/#apps">Apps</a></li>
+        <li><a href="/fr/discover/">Découvrir</a></li>
+        <li><a href="/fr/geo/">Audit GEO</a></li>
+        <li><a href="/fr/discover/submit/">Proposer un projet</a></li>
+        <li><a href="/fr/#details">Détails</a></li>
+        <li><a href="/fr/#promise">Tarifs</a></li>
+        <li><a href="/fr/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/fr/ssh/">Guides et outils SSH</a></li>
+        <li><a href="/fr/privacy/">Confidentialité</a></li>
+        <li><a href="/fr/support/">Assistance</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Conçu et développé sur Mac</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=9d0c1d01bf7c"></script>
+<script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
+<script type="module" src="/metrics.js?v=728eb326e78b"></script>
+</body>
+</html>

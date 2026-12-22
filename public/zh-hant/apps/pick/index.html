@@ -31,6 +31,13 @@ function entrySource() {
   try { host = new URL(document.referrer).hostname; } catch {}
   const name = tag || host;
   const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('chatgpt.com', 'chat.openai.com') || tag === 'chatgpt') return 'chatgpt';
+  if (matches('perplexity.ai') || tag === 'perplexity') return 'perplexity';
+  if (matches('claude.ai') || tag === 'claude') return 'claude';
+  if (matches('gemini.google.com') || tag === 'gemini') return 'gemini';
+  if (matches('copilot.microsoft.com') || tag === 'copilot') return 'copilot';
+  if (matches('deepseek.com') || tag === 'deepseek') return 'deepseek';
+  if (matches('doubao.com') || tag === 'doubao') return 'doubao';
   if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
   if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
   if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
@@ -107,7 +114,7 @@ function entrySource() {
 <link rel="stylesheet" href="/styles.css?v=5729545a091d">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/zh-hant/","description":"lesstk 是為 iPhone、iPad 與 Mac 開發原生 App 的獨立工作室。檔案在裝置上處理，無廣告、無追蹤，免註冊 lesstk 帳號。每款 App 都清楚列出計價與購買方式。","email":"hello@lesstk.app","sameAs":["https://x.com/xiaolianme","https://bsky.app/profile/lesstk.bsky.social"]},{"@type":"SoftwareApplication","@id":"https://lesstk.app/apps/pick/#software","name":"Pick","url":"https://lesstk.app/zh-hant/apps/pick/","headline":"Mac 與 iPad 的 RAW 快速選片工具","description":"用鍵盤從數千張 RAW 與 JPEG 照片中標記保留或淘汰，並排比較連拍細節。Pick 預計在瀏覽時預先解碼接下來 40 張 RAW 預覽圖。","operatingSystem":["macOS","iPadOS"],"applicationCategory":"MultimediaApplication","featureList":["預計預先解碼 40 張 RAW 預覽圖","照片在裝置上處理"],"creativeWorkStatus":"開發中","publisher":{"@id":"https://lesstk.app/#organization"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/zh-hant/","description":"lesstk 是為 iPhone、iPad 與 Mac 開發原生 App 的獨立工作室。檔案在裝置上處理，無廣告、無追蹤，免註冊 lesstk 帳號。每款 App 都清楚列出計價與購買方式。","email":"hello@lesstk.app","sameAs":["https://x.com/xiaolianme","https://bsky.app/profile/lesstk.bsky.social"]},{"@type":"SoftwareApplication","@id":"https://lesstk.app/apps/pick/#software","name":"Pick","url":"https://lesstk.app/zh-hant/apps/pick/","headline":"Mac 與 iPad 的 RAW 快速選片工具","description":"用鍵盤從數千張 RAW 與 JPEG 照片中標記保留或淘汰，並排比較連拍細節。Pick 預計在瀏覽時預先解碼接下來 40 張 RAW 預覽圖。","operatingSystem":["macOS","iPadOS"],"applicationCategory":"MultimediaApplication","featureList":["預計預先解碼 40 張 RAW 預覽圖","照片在裝置上處理"],"creativeWorkStatus":"開發中","publisher":{"@id":"https://lesstk.app/#organization"}},{"@type":"FAQPage","@id":"https://lesstk.app/zh-hant/apps/pick/#faq","url":"https://lesstk.app/zh-hant/apps/pick/#faq","inLanguage":"zh-Hant","about":{"@id":"https://lesstk.app/apps/pick/#software"},"mainEntity":[{"@type":"Question","name":"Pick 什麼時候進入 TestFlight？","acceptedAnswer":{"@type":"Answer","text":"Pick 目前處於早期設計和開發階段。在主頁的搶先體驗部分留下你的電子郵件以獲得通知。"}}]}]}</script>
 </head>
 <body>
 
@@ -117,12 +124,14 @@ function entrySource() {
     <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="語言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant" selected>繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
       <a class="l" href="/zh-hant/#apps" aria-current="page">應用程式</a>
       <a class="l" href="/zh-hant/discover/">探索</a>
+      <a class="l" href="/zh-hant/geo/">GEO 檢測</a>
       <a class="l" href="/zh-hant/ssh/#tools">工具</a>
       <a class="l" href="/zh-hant/ssh/#guides">指南</a>
       <a class="l" href="/zh-hant/#letter">關於</a>
       <a class="btn" href="/zh-hant/discover/submit/">提交專案 <span class="arr">→</span></a>
       <details class="mobile-nav"><summary aria-label="選單"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/zh-hant/#apps" aria-current="page">應用程式</a>
       <a class="l" href="/zh-hant/discover/">探索</a>
+      <a class="l" href="/zh-hant/geo/">GEO 檢測</a>
       <a class="l" href="/zh-hant/ssh/#tools">工具</a>
       <a class="l" href="/zh-hant/ssh/#guides">指南</a>
       <a class="l" href="/zh-hant/#letter">關於</a><a href="/zh-hant/support/">支援</a></div></details>
@@ -204,7 +213,7 @@ function entrySource() {
   </div>
 </section>
 
-<section class="sub-sec" style="border-bottom:0">
+<section id="faq" class="sub-sec" style="border-bottom:0">
       <div class="container">
         <h2>常見問題 <span class="serif">與支援</span></h2>
         <div class="faq-list">
@@ -227,6 +236,7 @@ function entrySource() {
         <ul>
           <li><a href="/zh-hant/#apps">應用程式</a></li>
         <li><a href="/zh-hant/discover/">探索</a></li>
+        <li><a href="/zh-hant/geo/">GEO 檢測</a></li>
         <li><a href="/zh-hant/discover/submit/">提交專案</a></li>
         <li><a href="/zh-hant/#details">設計細節</a></li>
         <li><a href="/zh-hant/#promise">價格</a></li>
@@ -244,6 +254,6 @@ function entrySource() {
 
 <script src="/app.js?v=9d0c1d01bf7c"></script>
 <script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
-<script type="module" src="/metrics.js?v=1364cb647886"></script>
+<script type="module" src="/metrics.js?v=728eb326e78b"></script>
 </body>
 </html>

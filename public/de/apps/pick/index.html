@@ -31,6 +31,13 @@ function entrySource() {
   try { host = new URL(document.referrer).hostname; } catch {}
   const name = tag || host;
   const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('chatgpt.com', 'chat.openai.com') || tag === 'chatgpt') return 'chatgpt';
+  if (matches('perplexity.ai') || tag === 'perplexity') return 'perplexity';
+  if (matches('claude.ai') || tag === 'claude') return 'claude';
+  if (matches('gemini.google.com') || tag === 'gemini') return 'gemini';
+  if (matches('copilot.microsoft.com') || tag === 'copilot') return 'copilot';
+  if (matches('deepseek.com') || tag === 'deepseek') return 'deepseek';
+  if (matches('doubao.com') || tag === 'doubao') return 'doubao';
   if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
   if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
   if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
@@ -107,7 +114,7 @@ function entrySource() {
 <link rel="stylesheet" href="/styles.css?v=5729545a091d">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/de/","description":"lesstk ist ein unabhängiges Studio für native Apps für iPhone, iPad und Mac. Dateien werden auf deinem Gerät verarbeitet. Ohne Werbung, Tracking oder lesstk-Konto.","email":"hello@lesstk.app","sameAs":["https://x.com/xiaolianme","https://bsky.app/profile/lesstk.bsky.social"]},{"@type":"SoftwareApplication","@id":"https://lesstk.app/apps/pick/#software","name":"Pick","url":"https://lesstk.app/de/apps/pick/","headline":"Schnelle RAW-Fotoauswahl auf Mac und iPad","description":"Sichte Tausende RAW- und JPEG-Fotos per Tastatur. Vergleiche ähnliche Aufnahmen nebeneinander und markiere, welche du behältst oder aussortierst. Pick soll die nächsten 40 RAW-Vorschauen im Voraus dekodieren.","operatingSystem":["macOS","iPadOS"],"applicationCategory":"MultimediaApplication","featureList":["Vorabdekodierung von 40 RAW-Vorschauen geplant","Lokale Fotoverarbeitung"],"creativeWorkStatus":"In Entwicklung","publisher":{"@id":"https://lesstk.app/#organization"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/de/","description":"lesstk ist ein unabhängiges Studio für native Apps für iPhone, iPad und Mac. Dateien werden auf deinem Gerät verarbeitet. Ohne Werbung, Tracking oder lesstk-Konto.","email":"hello@lesstk.app","sameAs":["https://x.com/xiaolianme","https://bsky.app/profile/lesstk.bsky.social"]},{"@type":"SoftwareApplication","@id":"https://lesstk.app/apps/pick/#software","name":"Pick","url":"https://lesstk.app/de/apps/pick/","headline":"Schnelle RAW-Fotoauswahl auf Mac und iPad","description":"Sichte Tausende RAW- und JPEG-Fotos per Tastatur. Vergleiche ähnliche Aufnahmen nebeneinander und markiere, welche du behältst oder aussortierst. Pick soll die nächsten 40 RAW-Vorschauen im Voraus dekodieren.","operatingSystem":["macOS","iPadOS"],"applicationCategory":"MultimediaApplication","featureList":["Vorabdekodierung von 40 RAW-Vorschauen geplant","Lokale Fotoverarbeitung"],"creativeWorkStatus":"In Entwicklung","publisher":{"@id":"https://lesstk.app/#organization"}},{"@type":"FAQPage","@id":"https://lesstk.app/de/apps/pick/#faq","url":"https://lesstk.app/de/apps/pick/#faq","inLanguage":"de","about":{"@id":"https://lesstk.app/apps/pick/#software"},"mainEntity":[{"@type":"Question","name":"Wann kommt Pick in den TestFlight?","acceptedAnswer":{"@type":"Answer","text":"Pick befindet sich derzeit in der frühen Design- und Entwicklungsphase. Hinterlassen Sie Ihre E-Mail-Adresse im Abschnitt „Early Access“ auf der Startseite, um benachrichtigt zu werden."}}]}]}</script>
 </head>
 <body>
 
@@ -117,12 +124,14 @@ function entrySource() {
     <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Sprache"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de" selected>Deutsch</option></select></label>
       <a class="l" href="/de/#apps" aria-current="page">Apps</a>
       <a class="l" href="/de/discover/">Entdecken</a>
+      <a class="l" href="/de/geo/">GEO-Check</a>
       <a class="l" href="/de/ssh/#tools">Tools</a>
       <a class="l" href="/de/ssh/#guides">Anleitungen</a>
       <a class="l" href="/de/#letter">Über uns</a>
       <a class="btn" href="/de/discover/submit/">Projekt einreichen <span class="arr">→</span></a>
       <details class="mobile-nav"><summary aria-label="Menü"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/de/#apps" aria-current="page">Apps</a>
       <a class="l" href="/de/discover/">Entdecken</a>
+      <a class="l" href="/de/geo/">GEO-Check</a>
       <a class="l" href="/de/ssh/#tools">Tools</a>
       <a class="l" href="/de/ssh/#guides">Anleitungen</a>
       <a class="l" href="/de/#letter">Über uns</a><a href="/de/support/">Support</a></div></details>
@@ -204,7 +213,7 @@ function entrySource() {
   </div>
 </section>
 
-<section class="sub-sec" style="border-bottom:0">
+<section id="faq" class="sub-sec" style="border-bottom:0">
       <div class="container">
         <h2>Fragen <span class="serif">und Support</span></h2>
         <div class="faq-list">
@@ -227,6 +236,7 @@ function entrySource() {
         <ul>
           <li><a href="/de/#apps">Apps</a></li>
         <li><a href="/de/discover/">Entdecken</a></li>
+        <li><a href="/de/geo/">GEO-Check</a></li>
         <li><a href="/de/discover/submit/">Projekt einreichen</a></li>
         <li><a href="/de/#details">Details</a></li>
         <li><a href="/de/#promise">Preise</a></li>
@@ -244,6 +254,6 @@ function entrySource() {
 
 <script src="/app.js?v=9d0c1d01bf7c"></script>
 <script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
-<script type="module" src="/metrics.js?v=1364cb647886"></script>
+<script type="module" src="/metrics.js?v=728eb326e78b"></script>
 </body>
 </html>

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ko" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEO 검사 — lesstk</title>
+<meta name="description" content="AI 검색이 페이지를 읽을 수 있을까요? 크롤링 규칙, 본문, 구조화 데이터를 분석한 무료 보고서와 개선안을 받아 보세요.">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/ko/geo/">
+<meta property="og:description" content="AI 검색이 페이지를 읽을 수 있을까요? 크롤링 규칙, 본문, 구조화 데이터를 분석한 무료 보고서와 개선안을 받아 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/ko/geo/">
+<meta name="twitter:description" content="AI 검색이 페이지를 읽을 수 있을까요? 크롤링 규칙, 본문, 구조화 데이터를 분석한 무료 보고서와 개선안을 받아 보세요.">
+<meta property="og:site_name" content="lesstk">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="GEO 검사 — lesstk">
+<meta property="og:image" content="https://lesstk.app/assets/geo/ko/geo-og.png?v=546838293972">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GEO 검사 — lesstk">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@xiaolianme">
+<meta name="twitter:title" content="GEO 검사 — lesstk">
+<meta name="twitter:image" content="https://lesstk.app/assets/geo/ko/geo-x.png?v=a197a3aa32ef">
+<meta name="twitter:image:alt" content="GEO 검사 — lesstk">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('chatgpt.com', 'chat.openai.com') || tag === 'chatgpt') return 'chatgpt';
+  if (matches('perplexity.ai') || tag === 'perplexity') return 'perplexity';
+  if (matches('claude.ai') || tag === 'claude') return 'claude';
+  if (matches('gemini.google.com') || tag === 'gemini') return 'gemini';
+  if (matches('copilot.microsoft.com') || tag === 'copilot') return 'copilot';
+  if (matches('deepseek.com') || tag === 'deepseek') return 'deepseek';
+  if (matches('doubao.com') || tag === 'doubao') return 'doubao';
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/geo/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/geo/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/geo/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/geo/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/geo/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/geo/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/geo/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/geo/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/geo/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=5729545a091d">
+
+<link rel="stylesheet" href="/geo.css?v=04208cfa3386">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://lesstk.app/ko/geo/#tool","name":"GEO 검사","description":"AI 검색이 페이지를 읽을 수 있을까요? 크롤링 규칙, 본문, 구조화 데이터를 분석한 무료 보고서와 개선안을 받아 보세요.","url":"https://lesstk.app/ko/geo/","inLanguage":"ko","applicationCategory":"DeveloperApplication","operatingSystem":"Any","isAccessibleForFree":true,"publisher":{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/"}}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/ko/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="언어"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko" selected>한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/ko/#apps">앱</a>
+      <a class="l" href="/ko/discover/">둘러보기</a>
+      <a class="l" href="/ko/geo/" aria-current="page">GEO 검사</a>
+      <a class="l" href="/ko/ssh/#tools">도구</a>
+      <a class="l" href="/ko/ssh/#guides">가이드</a>
+      <a class="l" href="/ko/#letter">소개</a>
+      <a class="btn" href="/ko/discover/submit/">프로젝트 등록 <span class="arr">→</span></a>
+      <details class="mobile-nav"><summary aria-label="메뉴"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/ko/#apps">앱</a>
+      <a class="l" href="/ko/discover/">둘러보기</a>
+      <a class="l" href="/ko/geo/" aria-current="page">GEO 검사</a>
+      <a class="l" href="/ko/ssh/#tools">도구</a>
+      <a class="l" href="/ko/ssh/#guides">가이드</a>
+      <a class="l" href="/ko/#letter">소개</a><a href="/ko/support/">지원</a></div></details>
+    </div>
+  </div>
+</nav>
+
+<main class="container geo">
+    <header class="geo-hero">
+      <div class="geo-intro">
+        <h1>GEO 검사<i aria-hidden="true">.</i></h1>
+        <p>AI 검색이 페이지를 읽을 수 있을까요? 크롤링 규칙, 본문, 구조화 데이터를 분석한 무료 보고서와 개선안을 받아 보세요.</p>
+        <form id="geo-form" autocomplete="off">
+          <label for="geo-url">공개 페이지 URL</label>
+          <div class="geo-field">
+            <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 15l6-6M7.5 11 5 13.5a4 4 0 0 0 5.6 5.6l3-3M10.5 8l3-3a4 4 0 1 1 5.6 5.6l-2.8 2.8"/></svg>
+            <input id="geo-url" aria-describedby="geo-hint" inputmode="url" autocapitalize="off" spellcheck="false" required maxlength="2048" placeholder="https://example.com">
+            <button type="submit" class="btn big" disabled>보고서 만들기 <span class="arr" aria-hidden="true">→</span></button>
+          </div>
+          <div class="geo-help"><button id="geo-demo" type="button" disabled>lesstk.app으로 테스트</button><span id="geo-hint">HTTPS만 지원하며 쿼리와 해시는 제외합니다.</span></div>
+          <p id="geo-status" role="status" aria-live="polite"></p>
+          <noscript>JavaScript → 보고서 만들기</noscript>
+        </form>
+      </div><svg class="geo-art" viewBox="0 0 400 330" aria-hidden="true" fill="none">
+  <g transform="rotate(-9 200 165)">
+    <rect x="87" y="38" width="215" height="267" rx="16" fill="var(--ink)"/>
+    <rect x="80" y="30" width="215" height="267" rx="16" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/>
+    <path d="M80 76H295" stroke="var(--ink)" stroke-width="3"/>
+    <circle cx="101" cy="52" r="5" fill="var(--signal)"/><circle cx="117" cy="52" r="5" fill="var(--ink)"/><circle cx="133" cy="52" r="5" fill="var(--ink)"/>
+    <path d="M108 105h95" stroke="var(--ink)" stroke-width="12"/>
+    <path d="M108 134h154m-154 19h145m-145 19h129m-129 19h148m-148 19h84m-84 33h68m-68 18h105" stroke="var(--ink)" stroke-opacity=".32" stroke-width="6"/>
+  </g>
+  <path d="m280 215 63 66" stroke="var(--ink)" stroke-width="35" stroke-linecap="round"/>
+  <circle cx="239" cy="168" r="81" fill="var(--ink)"/>
+  <circle cx="236" cy="162" r="80" fill="var(--signal)" stroke="var(--ink)" stroke-width="3"/>
+  <circle cx="236" cy="162" r="62" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/>
+  <path d="m204 163 21 21 42-47" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="13"/>
+  <path d="m302 78 13-20m6 39 24-11m-10 37 23-1" stroke="var(--ink)" stroke-linecap="round" stroke-width="5"/>
+</svg>
+    </header>
+    <section id="geo-result" tabindex="-1" hidden></section>
+    <div class="geo-method">
+      <section><h2>무엇을 검사하나요?</h2><p>생성형 엔진 최적화(GEO)는 AI 검색이 페이지를 찾고 이해하도록 돕습니다. 자바스크립트를 실행하지 않고 지정한 페이지의 초기 HTML, robots.txt와 사이트맵 하나를 확인합니다.</p><p>통과 항목 수를 표시합니다. 색인 여부, AI 인용, 순위는 확인할 수 없습니다.</p>
+        <p class="geo-links"><a href="https://developers.openai.com/api/docs/bots" rel="noreferrer">OpenAI ↗</a>
+        <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noreferrer">Google Search ↗</a></p>
+      </section>
+      <section><h2>변화를 추적하려면?</h2><p>서버가 공개 URL을 요청합니다. 통계에 URL이나 보고서를 저장하지 않습니다. 이 브라우저에 기준을 저장하고 같은 페이지를 다시 확인해 보세요. 비공개 링크는 입력하지 마세요.</p></section>
+    </div>
+  </main>
+  <script id="geo-strings" type="application/json">{"name":"GEO 검사","lead":"AI 검색이 페이지를 읽을 수 있을까요? 크롤링 규칙, 본문, 구조화 데이터를 분석한 무료 보고서와 개선안을 받아 보세요.","url":"공개 페이지 URL","submit":"보고서 만들기","example":"lesstk.app으로 테스트","hint":"HTTPS만 지원하며 쿼리와 해시는 제외합니다.","question":"무엇을 검사하나요?","scope":"생성형 엔진 최적화(GEO)는 AI 검색이 페이지를 찾고 이해하도록 돕습니다. 자바스크립트를 실행하지 않고 지정한 페이지의 초기 HTML, robots.txt와 사이트맵 하나를 확인합니다.","limitation":"통과 항목 수를 표시합니다. 색인 여부, AI 인용, 순위는 확인할 수 없습니다.","storage":"변화를 추적하려면?","privacy":"서버가 공개 URL을 요청합니다. 통계에 URL이나 보고서를 저장하지 않습니다. 이 브라우저에 기준을 저장하고 같은 페이지를 다시 확인해 보세요. 비공개 링크는 입력하지 마세요.","loading":"확인 중…","report":"GEO 보고서","pass":"통과","warn":"검토","unknown":"미확인","save":"비교용으로 저장","remove":"기준 삭제","since":"비교 기준","changed":"변경됨","unavailable":"저장할 수 없습니다","print":"인쇄 / PDF","download":"텍스트 다운로드","noBlock":"제한 없음","missing":"찾을 수 없음","multiple":"여러 항목","broken":"잘못된 형식","mapIndex":"사이트맵 색인만 확인","included":"URL 포함됨","absent":"이 파일에 URL 없음","index":"색인 지시문","snippet":"스니펫 지시문","heading":"주제목 H1","sections":"소제목 H2","paragraph":"본문 문단","sitemap":"사이트맵","botFix":"이 봇을 허용하려면 robots.txt 규칙을 확인하세요.","directiveFix":"robots 메타 태그와 X-Robots-Tag 제한을 확인하세요.","canonicalFix":"대표 URL을 정하고 canonical 링크를 하나만 지정하세요.","titleFix":"주제와 사이트명을 담은 제목을 하나 작성하세요.","descriptionFix":"메타 설명 하나로 내용을 요약하세요.","langFix":"html 태그에 언어를 지정하세요.","headingFix":"하나의 H1으로 주제를 밝히세요.","sectionsFix":"긴 글은 H2로 나누세요.","paragraphFix":"초기 HTML 문단에 핵심 답변을 넣으세요. 기준은 40자입니다.","schemaFix":"필요하면 본문과 맞는 @type의 JSON-LD를 추가하세요.","sitemapFix":"사이트맵에 대표 URL이 있는지 확인하세요.","invalid":"로그인 정보와 포트 없는 공개 URL을 입력하세요.","denied":"robots.txt가 LesstkGeoBot을 차단합니다.","unreadable":"페이지 또는 robots.txt를 읽지 못했습니다. 공개 설정을 확인하세요.","large":"더 작은 페이지를 입력하세요.","notHtml":"HTML 페이지를 입력하세요.","redirect":"최종 HTTPS URL을 입력하세요.","busy":"1분 후 다시 시도하세요.","localOnly":"로컬에서는 lesstk.app을 사용하세요."}</script>
+  <script type="module" src="/geo.mjs?v=45782db3bc46"></script>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="언어"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko" selected>한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/ko/#apps">앱</a></li>
+        <li><a href="/ko/discover/">둘러보기</a></li>
+        <li><a href="/ko/geo/">GEO 검사</a></li>
+        <li><a href="/ko/discover/submit/">프로젝트 등록</a></li>
+        <li><a href="/ko/#details">세부 정보</a></li>
+        <li><a href="/ko/#promise">가격</a></li>
+        <li><a href="/ko/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/ko/ssh/">SSH 가이드 및 도구</a></li>
+        <li><a href="/ko/privacy/">개인정보 보호</a></li>
+        <li><a href="/ko/support/">지원</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Mac에서 디자인하고 개발했습니다</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=9d0c1d01bf7c"></script>
+<script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
+<script type="module" src="/metrics.js?v=728eb326e78b"></script>
+</body>
+</html>

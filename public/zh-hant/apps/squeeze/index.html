@@ -31,6 +31,13 @@ function entrySource() {
   try { host = new URL(document.referrer).hostname; } catch {}
   const name = tag || host;
   const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('chatgpt.com', 'chat.openai.com') || tag === 'chatgpt') return 'chatgpt';
+  if (matches('perplexity.ai') || tag === 'perplexity') return 'perplexity';
+  if (matches('claude.ai') || tag === 'claude') return 'claude';
+  if (matches('gemini.google.com') || tag === 'gemini') return 'gemini';
+  if (matches('copilot.microsoft.com') || tag === 'copilot') return 'copilot';
+  if (matches('deepseek.com') || tag === 'deepseek') return 'deepseek';
+  if (matches('doubao.com') || tag === 'doubao') return 'doubao';
   if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
   if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
   if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
@@ -107,7 +114,7 @@ function entrySource() {
 <link rel="stylesheet" href="/styles.css?v=5729545a091d">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/zh-hant/","description":"lesstk 是為 iPhone、iPad 與 Mac 開發原生 App 的獨立工作室。檔案在裝置上處理，無廣告、無追蹤，免註冊 lesstk 帳號。每款 App 都清楚列出計價與購買方式。","email":"hello@lesstk.app","sameAs":["https://x.com/xiaolianme","https://bsky.app/profile/lesstk.bsky.social"]},{"@type":"SoftwareApplication","@id":"https://lesstk.app/apps/squeeze/#software","name":"Lesstk 影片壓縮","alternateName":"Lesstk Video Compressor","url":"https://lesstk.app/zh-hant/apps/squeeze/","headline":"將影片壓縮至指定的檔案大小","description":"設定檔案大小上限，選取 5 秒片段比較壓縮前後的字幕和畫面細節。直接在裝置上輸出無浮水印的 H.264 編碼 MP4 檔，不必上傳影片，也不會覆寫原檔。","operatingSystem":["iOS 17+","iPadOS 17+"],"applicationCategory":"MultimediaApplication","featureList":["5 秒對照預覽，輸出 H.264 MP4","在裝置上壓縮影片"],"creativeWorkStatus":"iOS 1.1.0 已推出","publisher":{"@id":"https://lesstk.app/#organization"},"softwareVersion":"1.1.0","downloadUrl":"https://apps.apple.com/us/app/lesstk-video-compressor/id6847154504","offers":[{"@type":"Offer","eligibleRegion":"US","url":"https://apps.apple.com/us/app/lesstk-video-compressor/id6847154504","price":0,"priceCurrency":"USD","description":"美國 · 免費下載 · Pro 買斷 USD 2.99"},{"@type":"Offer","eligibleRegion":"HK","url":"https://apps.apple.com/hk/app/lesstk-%E8%A7%86%E9%A2%91%E5%8E%8B%E7%BC%A9/id6847154504","price":0,"priceCurrency":"HKD","description":"中國香港特別行政區 · 免費下載 · Pro 買斷 HKD 22.00"},{"@type":"Offer","eligibleRegion":"TW","url":"https://apps.apple.com/tw/app/lesstk-%E8%A7%86%E9%A2%91%E5%8E%8B%E7%BC%A9/id6847154504","price":0,"priceCurrency":"TWD","description":"台灣 · 免費下載 · Pro 買斷 TWD 90.00"},{"@type":"Offer","eligibleRegion":"SG","url":"https://apps.apple.com/sg/app/lesstk-video-compressor/id6847154504","price":0,"priceCurrency":"SGD","description":"新加坡 · 免費下載 · Pro 買斷 SGD 3.98"},{"@type":"Offer","eligibleRegion":"JP","url":"https://apps.apple.com/jp/app/lesstk-%E8%A7%86%E9%A2%91%E5%8E%8B%E7%BC%A9/id6847154504","price":0,"priceCurrency":"JPY","description":"日本 · 免費下載 · Pro 買斷 JPY 500"},{"@type":"Offer","eligibleRegion":"KR","url":"https://apps.apple.com/kr/app/lesstk-%E8%A7%86%E9%A2%91%E5%8E%8B%E7%BC%A9/id6847154504","price":0,"priceCurrency":"KRW","description":"南韓 · 免費下載 · Pro 買斷 KRW 4,400"},{"@type":"Offer","eligibleRegion":"DE","url":"https://apps.apple.com/de/app/lesstk-%E8%A7%86%E9%A2%91%E5%8E%8B%E7%BC%A9/id6847154504","price":0,"priceCurrency":"EUR","description":"德國 · 免費下載 · Pro 買斷 EUR 2.99"},{"@type":"Offer","eligibleRegion":"FR","url":"https://apps.apple.com/fr/app/lesstk-%E8%A7%86%E9%A2%91%E5%8E%8B%E7%BC%A9/id6847154504","price":0,"priceCurrency":"EUR","description":"法國 · 免費下載 · Pro 買斷 EUR 2.99"},{"@type":"Offer","eligibleRegion":"ES","url":"https://apps.apple.com/es/app/lesstk-%E8%A7%86%E9%A2%91%E5%8E%8B%E7%BC%A9/id6847154504","price":0,"priceCurrency":"EUR","description":"西班牙 · 免費下載 · Pro 買斷 EUR 2.99"},{"@type":"Offer","eligibleRegion":"GB","url":"https://apps.apple.com/gb/app/lesstk-video-compressor/id6847154504","price":0,"priceCurrency":"GBP","description":"英國 · 免費下載 · Pro 買斷 GBP 2.99"},{"@type":"Offer","eligibleRegion":"CA","url":"https://apps.apple.com/ca/app/lesstk-video-compressor/id6847154504","price":0,"priceCurrency":"CAD","description":"加拿大 · 免費下載 · Pro 買斷 CAD 3.99"},{"@type":"Offer","eligibleRegion":"AU","url":"https://apps.apple.com/au/app/lesstk-video-compressor/id6847154504","price":0,"priceCurrency":"AUD","description":"澳洲 · 免費下載 · Pro 買斷 AUD 4.99"},{"@type":"Offer","eligibleRegion":"MX","url":"https://apps.apple.com/mx/app/lesstk-%E8%A7%86%E9%A2%91%E5%8E%8B%E7%BC%A9/id6847154504","price":0,"priceCurrency":"MXN","description":"墨西哥 · 免費下載 · Pro 買斷 MXN 69.00"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/zh-hant/","description":"lesstk 是為 iPhone、iPad 與 Mac 開發原生 App 的獨立工作室。檔案在裝置上處理，無廣告、無追蹤，免註冊 lesstk 帳號。每款 App 都清楚列出計價與購買方式。","email":"hello@lesstk.app","sameAs":["https://x.com/xiaolianme","https://bsky.app/profile/lesstk.bsky.social"]},{"@type":"SoftwareApplication","@id":"https://lesstk.app/apps/squeeze/#software","name":"Lesstk 影片壓縮","alternateName":"Lesstk Video Compressor","url":"https://lesstk.app/zh-hant/apps/squeeze/","headline":"將影片壓縮至指定的檔案大小","description":"設定檔案大小上限，選取 5 秒片段比較壓縮前後的字幕和畫面細節。直接在裝置上輸出無浮水印的 H.264 編碼 MP4 檔，不必上傳影片，也不會覆寫原檔。","operatingSystem":["iOS 17+","iPadOS 17+"],"applicationCategory":"MultimediaApplication","featureList":["5 秒對照預覽，輸出 H.264 MP4","在裝置上壓縮影片"],"creativeWorkStatus":"iOS 1.1.0 已推出","publisher":{"@id":"https://lesstk.app/#organization"},"softwareVersion":"1.1.0","downloadUrl":"https://apps.apple.com/us/app/lesstk-video-compressor/id6847154504","offers":[{"@type":"Offer","eligibleRegion":"US","url":"https://apps.apple.com/us/app/lesstk-video-compressor/id6847154504","price":0,"priceCurrency":"USD","description":"美國 · 免費下載 · Pro 買斷 USD 2.99"},{"@type":"Offer","eligibleRegion":"HK","url":"https://apps.apple.com/hk/app/lesstk-%E8%A7%86%E9%A2%91%E5%8E%8B%E7%BC%A9/id6847154504","price":0,"priceCurrency":"HKD","description":"中國香港特別行政區 · 免費下載 · Pro 買斷 HKD 22.00"},{"@type":"Offer","eligibleRegion":"TW","url":"https://apps.apple.com/tw/app/lesstk-%E8%A7%86%E9%A2%91%E5%8E%8B%E7%BC%A9/id6847154504","price":0,"priceCurrency":"TWD","description":"台灣 · 免費下載 · Pro 買斷 TWD 90.00"},{"@type":"Offer","eligibleRegion":"SG","url":"https://apps.apple.com/sg/app/lesstk-video-compressor/id6847154504","price":0,"priceCurrency":"SGD","description":"新加坡 · 免費下載 · Pro 買斷 SGD 3.98"},{"@type":"Offer","eligibleRegion":"JP","url":"https://apps.apple.com/jp/app/lesstk-%E8%A7%86%E9%A2%91%E5%8E%8B%E7%BC%A9/id6847154504","price":0,"priceCurrency":"JPY","description":"日本 · 免費下載 · Pro 買斷 JPY 500"},{"@type":"Offer","eligibleRegion":"KR","url":"https://apps.apple.com/kr/app/lesstk-%E8%A7%86%E9%A2%91%E5%8E%8B%E7%BC%A9/id6847154504","price":0,"priceCurrency":"KRW","description":"南韓 · 免費下載 · Pro 買斷 KRW 4,400"},{"@type":"Offer","eligibleRegion":"DE","url":"https://apps.apple.com/de/app/lesstk-%E8%A7%86%E9%A2%91%E5%8E%8B%E7%BC%A9/id6847154504","price":0,"priceCurrency":"EUR","description":"德國 · 免費下載 · Pro 買斷 EUR 2.99"},{"@type":"Offer","eligibleRegion":"FR","url":"https://apps.apple.com/fr/app/lesstk-%E8%A7%86%E9%A2%91%E5%8E%8B%E7%BC%A9/id6847154504","price":0,"priceCurrency":"EUR","description":"法國 · 免費下載 · Pro 買斷 EUR 2.99"},{"@type":"Offer","eligibleRegion":"ES","url":"https://apps.apple.com/es/app/lesstk-%E8%A7%86%E9%A2%91%E5%8E%8B%E7%BC%A9/id6847154504","price":0,"priceCurrency":"EUR","description":"西班牙 · 免費下載 · Pro 買斷 EUR 2.99"},{"@type":"Offer","eligibleRegion":"GB","url":"https://apps.apple.com/gb/app/lesstk-video-compressor/id6847154504","price":0,"priceCurrency":"GBP","description":"英國 · 免費下載 · Pro 買斷 GBP 2.99"},{"@type":"Offer","eligibleRegion":"CA","url":"https://apps.apple.com/ca/app/lesstk-video-compressor/id6847154504","price":0,"priceCurrency":"CAD","description":"加拿大 · 免費下載 · Pro 買斷 CAD 3.99"},{"@type":"Offer","eligibleRegion":"AU","url":"https://apps.apple.com/au/app/lesstk-video-compressor/id6847154504","price":0,"priceCurrency":"AUD","description":"澳洲 · 免費下載 · Pro 買斷 AUD 4.99"},{"@type":"Offer","eligibleRegion":"MX","url":"https://apps.apple.com/mx/app/lesstk-%E8%A7%86%E9%A2%91%E5%8E%8B%E7%BC%A9/id6847154504","price":0,"priceCurrency":"MXN","description":"墨西哥 · 免費下載 · Pro 買斷 MXN 69.00"}]},{"@type":"FAQPage","@id":"https://lesstk.app/zh-hant/apps/squeeze/#faq","url":"https://lesstk.app/zh-hant/apps/squeeze/#faq","inLanguage":"zh-Hant","about":{"@id":"https://lesstk.app/apps/squeeze/#software"},"mainEntity":[{"@type":"Question","name":"免費版可以壓縮影片嗎？","acceptedAnswer":{"@type":"Answer","text":"單支影片免費壓縮，無浮水印。一次買斷 Pro，即可批次壓縮、設定多支影片的總大小上限並儲存預設。"}},{"@type":"Question","name":"會覆蓋原片嗎？","acceptedAnswer":{"@type":"Answer","text":"影片在裝置上壓縮，原片保持不變。"}},{"@type":"Question","name":"在 iPhone 上買過 Pro，Mac 還要再買嗎？","acceptedAnswer":{"@type":"Answer","text":"不用。在 1.1.0 版中，以購買時的 Apple 帳號登入 Mac 的 App Store，依序選擇「更多」「解鎖 Pro」「回復購買項目」。"}}]}]}</script>
 </head>
 <body>
 
@@ -117,12 +124,14 @@ function entrySource() {
     <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="語言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant" selected>繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
       <a class="l" href="/zh-hant/#apps" aria-current="page">應用程式</a>
       <a class="l" href="/zh-hant/discover/">探索</a>
+      <a class="l" href="/zh-hant/geo/">GEO 檢測</a>
       <a class="l" href="/zh-hant/ssh/#tools">工具</a>
       <a class="l" href="/zh-hant/ssh/#guides">指南</a>
       <a class="l" href="/zh-hant/#letter">關於</a>
       <a class="btn" href="/zh-hant/discover/submit/">提交專案 <span class="arr">→</span></a>
       <details class="mobile-nav"><summary aria-label="選單"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/zh-hant/#apps" aria-current="page">應用程式</a>
       <a class="l" href="/zh-hant/discover/">探索</a>
+      <a class="l" href="/zh-hant/geo/">GEO 檢測</a>
       <a class="l" href="/zh-hant/ssh/#tools">工具</a>
       <a class="l" href="/zh-hant/ssh/#guides">指南</a>
       <a class="l" href="/zh-hant/#letter">關於</a><a href="/zh-hant/support/">支援</a></div></details>
@@ -201,7 +210,7 @@ function entrySource() {
   </div>
 </section>
 
-<section class="sub-sec" style="border-bottom:0">
+<section id="faq" class="sub-sec" style="border-bottom:0">
       <div class="container">
         <h2>常見問題 <span class="serif">與支援</span></h2>
         <div class="faq-list">
@@ -226,6 +235,7 @@ function entrySource() {
         <ul>
           <li><a href="/zh-hant/#apps">應用程式</a></li>
         <li><a href="/zh-hant/discover/">探索</a></li>
+        <li><a href="/zh-hant/geo/">GEO 檢測</a></li>
         <li><a href="/zh-hant/discover/submit/">提交專案</a></li>
         <li><a href="/zh-hant/#details">設計細節</a></li>
         <li><a href="/zh-hant/#promise">價格</a></li>
@@ -243,6 +253,6 @@ function entrySource() {
 
 <script src="/app.js?v=9d0c1d01bf7c"></script>
 <script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
-<script type="module" src="/metrics.js?v=1364cb647886"></script>
+<script type="module" src="/metrics.js?v=728eb326e78b"></script>
 </body>
 </html>

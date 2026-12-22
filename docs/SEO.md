@@ -6,6 +6,30 @@
 
 首页标题、描述、工作室简介和 FAQ 的英文原文在 `content/seo.json`，其余语言在 `content/locales/`。FAQ 页面文字和 JSON-LD 共用同一组问答。更新商店名称、平台或付费权益时，同时核对这组文案。已上架应用的链接来自各自的 `appStoreUrl`，语言与商店地区分别选择。
 
+## GEO 检测与复测
+
+`/geo/` 与七个翻译路径共用同一个 `POST /api/geo`。在项目根目录执行 `npm run check` 后，运行 `npm run dev:geo`。首次运行用 npx 取得指定版本的 workerd。打开 [简体中文预览](http://127.0.0.1:8793/zh-hans/geo/)。普通 `npm run dev` 仅提供静态文件，不能生成报告。专用预览只监听本机，使用只读静态目录和仅允许公网的网络绑定。单独使用 Wrangler Pages 本地开发时，工具只接受 lesstk.app 和 example.com。
+
+- 检查指定的一个公开 HTML 页面。输入域名自动使用 HTTPS。浏览器在提交前去掉查询参数和片段。接口只接收同源 JSON 请求，不转发身份信息。遇到明确禁止 LesstkGeoBot 的规则会停止，抓取不执行网页脚本。
+- 16 项检查分别是 5 个搜索爬虫的路径规则、索引和摘要限制、规范网址、标题、描述、语言、H1、H2、正文段落、JSON-LD 和站点地图。每项通过计一次。40 字符段落是本工具的启发式检查。JSON-LD 只检查解析和类型，业务事实需要人工核实。缺少可选标记不代表搜索引擎会降权。
+- 报告展示 HTML 和响应头中的限制声明。爬虫规则根据 [RFC 9309](https://www.rfc-editor.org/rfc/rfc9309) 的分组、通配符和路径规则判断，不冒充搜索爬虫，无法确认防火墙是否放行其真实访问。[OpenAI 的搜索爬虫和训练爬虫](https://developers.openai.com/api/docs/bots) 用途不同。无需为了通过检测开放训练爬虫。
+- 只读取首个声明的同源站点地图，未声明时检查 `/sitemap.xml`。索引文件、跨域文件或无法读取的文件标为未确认，不跟踪子地图。最多接受三次同主机或 www 变体的 HTTPS 页面跳转。页面上限 1.5 MiB，robots.txt 500 KiB，地图 1 MiB。超过限制请直接提交轻量的最终页面。
+- 访客可以导出文本、打印为 PDF，或主动保存基准。浏览器按最终网址保存时间和各项状态，再次提交同一网址可查看状态变化。删除对照会清除该页的基准。服务器不建立报告库，不把提交的网址、网页内容或检测结果发给分析服务或模型。
+- 线上请求依赖 [Cloudflare Workers 对出站请求的地址限制](https://developers.cloudflare.com/workers/runtime-apis/fetch/)。接口每个运行实例按来源 IP 做一分钟 10 次的短时限制，计数只在内存中。需要跨实例限流时，可对 `POST /api/geo` 配置独立的 Cloudflare Rate Limiting 规则。勿将没有公网出站隔离的开发服务器暴露给外部。
+- 在本地预览运行时，另开终端执行 `npm run geo:check -- --local`，用本机检测接口读取 lesstk.app 的 8 个线上首页。发布之后可执行 `npm run geo:check` 使用线上接口。脚本逐项核对语言和检查结果，失败会以非零状态退出。
+
+### 看实际引荐和转化
+
+在现有私有 D1 数据库中运行下面的只读查询，无需新增表。只统计可以从来源域名或活动标签识别的访问。没有来源信息的 AI 访问无法还原。访问次数、商店点击、回答里的引用次数和安装量各有不同含义。要核查实际引用，需要另行记录问题、平台、日期和答案中的来源链接。
+
+```sql
+SELECT day, source, engaged_visits, deep_visits, download_clicks, converted_visits, conversion_pct
+FROM daily_sources
+WHERE source IN ('chatgpt','claude','perplexity','gemini','copilot','deepseek','doubao')
+  AND day >= date('now','+8 hours','-29 days')
+ORDER BY day DESC, engaged_visits DESC;
+```
+
 ## App Store 每日同步
 
 [同步任务](https://github.com/xlryan/lesstk-app/actions/workflows/store-sync.yml) 在北京时间每天 08:37 计划运行。也可在 Actions 里对 main 选择 Run workflow。读取 Apple 的公开数据，不需要 App Store Connect 密钥，也不会修改 App Store 上的定价。

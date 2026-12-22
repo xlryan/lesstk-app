@@ -31,6 +31,7 @@ Stand 22.12.2026. Es gilt der aktuelle Preis im App Store.
 ## Anleitungen und Werkzeuge
 
 - [Entdecken](https://lesstk.app/de/discover/)
+- [GEO-Check](https://lesstk.app/de/geo/)
 - [Projekt einreichen](https://lesstk.app/de/discover/submit/)
 - [SSH-Ratgeber und Tools](https://lesstk.app/de/ssh/)
   - [Docker-Log-Formatierer](https://lesstk.app/de/tools/docker/)
@@ -41,3 +42,21 @@ Stand 22.12.2026. Es gilt der aktuelle Preis im App Store.
   - [JSON- und YAML-Formatierer](https://lesstk.app/de/tools/json/)
 - [Datenschutz](https://lesstk.app/de/privacy/)
 - [Support](https://lesstk.app/de/support/)
+
+## Häufige Fragen
+
+### Laden die Apps von lesstk meine Dateien, Fotos oder Serverdaten hoch?
+
+Pick, Lesstk Video Compressor, Paper und TidySense sind für die lokale Dateiverarbeitung ausgelegt. Bei Lesstk Mood und Quaver ist die iCloud-Synchronisierung optional. Lesstk SSH verbindet sich direkt mit Ihrem Server. Die Diagnosefreigabe ist standardmäßig deaktiviert. Wenn Sie sie aktivieren und KI nutzen, kann der gewählte Anbieter Hostdaten, Messwerte, Befehlsausgaben sowie Log- oder Dateiauszüge erhalten.
+
+### Welche Apps gibt es zum Einmalkauf? Brauche ich ein Abo?
+
+Keine der veröffentlichten Apps erfordert ein Abo. Lesstk SSH speichert 2 Hosts kostenlos. Pro gibt es im Monats- oder Jahresabo oder als Einmalkauf. Lesstk Video Compressor, Lesstk Mood und Quaver bieten kostenlose Grundfunktionen und einmalige Upgrades. Quaver Web Pro ist separat erhältlich. Bei What Happens Next? umfasst ein Kauf alle 8 Geschichten. Für Pick, Paper und TidySense ist ein Einmalkauf geplant.
+
+### Warum heißt Lesstk SSH im App Store AI Server?
+
+Lesstk SSH ist der neue Name von AI Server. Version 1.0 heißt im App Store weiterhin AI Server. Beide Namen bezeichnen dieselbe App mit der ID 6841816432.
+
+### Welche Apple-Geräte und Betriebssystemversionen werden unterstützt?
+
+Alle veröffentlichten Apps laufen auf dem iPhone ab iOS 17 und auf dem iPad ab iPadOS 17. Lesstk SSH und Quaver unterstützen auch macOS ab Version 14. Lesstk Video Compressor für Mac erfordert macOS 14 oder neuer. Die Verfügbarkeit steht auf der Produktseite. Quaver lässt sich mit der Apple Watch ab watchOS 10 fernsteuern. TidySense ist für Macs mit Apple Chip ab macOS 15 vorgesehen. Für Pick und Paper stehen die Mindestversionen noch nicht fest.

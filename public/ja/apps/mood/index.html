@@ -31,6 +31,13 @@ function entrySource() {
   try { host = new URL(document.referrer).hostname; } catch {}
   const name = tag || host;
   const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('chatgpt.com', 'chat.openai.com') || tag === 'chatgpt') return 'chatgpt';
+  if (matches('perplexity.ai') || tag === 'perplexity') return 'perplexity';
+  if (matches('claude.ai') || tag === 'claude') return 'claude';
+  if (matches('gemini.google.com') || tag === 'gemini') return 'gemini';
+  if (matches('copilot.microsoft.com') || tag === 'copilot') return 'copilot';
+  if (matches('deepseek.com') || tag === 'deepseek') return 'deepseek';
+  if (matches('doubao.com') || tag === 'doubao') return 'doubao';
   if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
   if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
   if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
@@ -107,7 +114,7 @@ function entrySource() {
 <link rel="stylesheet" href="/styles.css?v=5729545a091d">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/ja/","description":"lesstk は iPhone、iPad、Mac 向けのネイティブアプリを手がける独立系スタジオです。ファイルは端末内で処理。広告やトラッキングはなく、lesstk アカウントも不要です。","email":"hello@lesstk.app","sameAs":["https://x.com/xiaolianme","https://bsky.app/profile/lesstk.bsky.social"]},{"@type":"SoftwareApplication","@id":"https://lesstk.app/apps/mood/#software","name":"Lesstk Mood","url":"https://lesstk.app/ja/apps/mood/","headline":"iPhone と iPad で気分の変化を追えるプライベート日記","description":"スライダーや短いメモ、音声で今の気分を記録。週末に「運動」のタグを付けた日とほかの日の気分を比べられます。日記は端末に保存され、必要に応じて iCloud 同期を有効にできます。","operatingSystem":["iOS 17+","iPadOS 17+"],"applicationCategory":"LifestyleApplication","featureList":["タグ別の気分の比較","端末に保存、iCloud 同期は任意"],"creativeWorkStatus":"App Store で配信中","publisher":{"@id":"https://lesstk.app/#organization"},"downloadUrl":"https://apps.apple.com/us/app/lesstk-mood/id6754647237","offers":[{"@type":"Offer","eligibleRegion":"US","url":"https://apps.apple.com/us/app/lesstk-mood/id6754647237","price":0,"priceCurrency":"USD","description":"アメリカ合衆国 · 無料ダウンロード · Lifetime 買い切り USD 3.99"},{"@type":"Offer","eligibleRegion":"HK","url":"https://apps.apple.com/hk/app/lesstk-%E5%BF%83%E5%A2%83/id6754647237","price":0,"priceCurrency":"HKD","description":"中華人民共和国香港特別行政区 · 無料ダウンロード · Lifetime 買い切り HKD 32.00"},{"@type":"Offer","eligibleRegion":"TW","url":"https://apps.apple.com/tw/app/lesstk-%E5%BF%83%E5%A2%83/id6754647237","price":0,"priceCurrency":"TWD","description":"台湾 · 無料ダウンロード · Lifetime 買い切り TWD 120.00"},{"@type":"Offer","eligibleRegion":"SG","url":"https://apps.apple.com/sg/app/lesstk-mood/id6754647237","price":0,"priceCurrency":"SGD","description":"シンガポール · 無料ダウンロード · Lifetime 買い切り SGD 5.98"},{"@type":"Offer","eligibleRegion":"JP","url":"https://apps.apple.com/jp/app/lesstk-%E5%BF%83%E5%A2%83/id6754647237","price":0,"priceCurrency":"JPY","description":"日本 · 無料ダウンロード · Lifetime 買い切り JPY 600"},{"@type":"Offer","eligibleRegion":"KR","url":"https://apps.apple.com/kr/app/lesstk-%E5%BF%83%E5%A2%83/id6754647237","price":0,"priceCurrency":"KRW","description":"韓国 · 無料ダウンロード · Lifetime 買い切り KRW 6,600"},{"@type":"Offer","eligibleRegion":"DE","url":"https://apps.apple.com/de/app/lesstk-%E5%BF%83%E5%A2%83/id6754647237","price":0,"priceCurrency":"EUR","description":"ドイツ · 無料ダウンロード · Lifetime 買い切り EUR 3.99"},{"@type":"Offer","eligibleRegion":"FR","url":"https://apps.apple.com/fr/app/lesstk-%E5%BF%83%E5%A2%83/id6754647237","price":0,"priceCurrency":"EUR","description":"フランス · 無料ダウンロード · Lifetime 買い切り EUR 3.99"},{"@type":"Offer","eligibleRegion":"ES","url":"https://apps.apple.com/es/app/lesstk-%E5%BF%83%E5%A2%83/id6754647237","price":0,"priceCurrency":"EUR","description":"スペイン · 無料ダウンロード · Lifetime 買い切り EUR 3.99"},{"@type":"Offer","eligibleRegion":"GB","url":"https://apps.apple.com/gb/app/lesstk-mood/id6754647237","price":0,"priceCurrency":"GBP","description":"イギリス · 無料ダウンロード · Lifetime 買い切り GBP 3.99"},{"@type":"Offer","eligibleRegion":"CA","url":"https://apps.apple.com/ca/app/lesstk-mood/id6754647237","price":0,"priceCurrency":"CAD","description":"カナダ · 無料ダウンロード · Lifetime 買い切り CAD 4.99"},{"@type":"Offer","eligibleRegion":"AU","url":"https://apps.apple.com/au/app/lesstk-mood/id6754647237","price":0,"priceCurrency":"AUD","description":"オーストラリア · 無料ダウンロード · Lifetime 買い切り AUD 5.99"},{"@type":"Offer","eligibleRegion":"MX","url":"https://apps.apple.com/mx/app/lesstk-%E5%BF%83%E5%A2%83/id6754647237","price":0,"priceCurrency":"MXN","description":"メキシコ · 無料ダウンロード · Lifetime 買い切り MXN 89.00"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/ja/","description":"lesstk は iPhone、iPad、Mac 向けのネイティブアプリを手がける独立系スタジオです。ファイルは端末内で処理。広告やトラッキングはなく、lesstk アカウントも不要です。","email":"hello@lesstk.app","sameAs":["https://x.com/xiaolianme","https://bsky.app/profile/lesstk.bsky.social"]},{"@type":"SoftwareApplication","@id":"https://lesstk.app/apps/mood/#software","name":"Lesstk Mood","url":"https://lesstk.app/ja/apps/mood/","headline":"iPhone と iPad で気分の変化を追えるプライベート日記","description":"スライダーや短いメモ、音声で今の気分を記録。週末に「運動」のタグを付けた日とほかの日の気分を比べられます。日記は端末に保存され、必要に応じて iCloud 同期を有効にできます。","operatingSystem":["iOS 17+","iPadOS 17+"],"applicationCategory":"LifestyleApplication","featureList":["タグ別の気分の比較","端末に保存、iCloud 同期は任意"],"creativeWorkStatus":"App Store で配信中","publisher":{"@id":"https://lesstk.app/#organization"},"downloadUrl":"https://apps.apple.com/us/app/lesstk-mood/id6754647237","offers":[{"@type":"Offer","eligibleRegion":"US","url":"https://apps.apple.com/us/app/lesstk-mood/id6754647237","price":0,"priceCurrency":"USD","description":"アメリカ合衆国 · 無料ダウンロード · Lifetime 買い切り USD 3.99"},{"@type":"Offer","eligibleRegion":"HK","url":"https://apps.apple.com/hk/app/lesstk-%E5%BF%83%E5%A2%83/id6754647237","price":0,"priceCurrency":"HKD","description":"中華人民共和国香港特別行政区 · 無料ダウンロード · Lifetime 買い切り HKD 32.00"},{"@type":"Offer","eligibleRegion":"TW","url":"https://apps.apple.com/tw/app/lesstk-%E5%BF%83%E5%A2%83/id6754647237","price":0,"priceCurrency":"TWD","description":"台湾 · 無料ダウンロード · Lifetime 買い切り TWD 120.00"},{"@type":"Offer","eligibleRegion":"SG","url":"https://apps.apple.com/sg/app/lesstk-mood/id6754647237","price":0,"priceCurrency":"SGD","description":"シンガポール · 無料ダウンロード · Lifetime 買い切り SGD 5.98"},{"@type":"Offer","eligibleRegion":"JP","url":"https://apps.apple.com/jp/app/lesstk-%E5%BF%83%E5%A2%83/id6754647237","price":0,"priceCurrency":"JPY","description":"日本 · 無料ダウンロード · Lifetime 買い切り JPY 600"},{"@type":"Offer","eligibleRegion":"KR","url":"https://apps.apple.com/kr/app/lesstk-%E5%BF%83%E5%A2%83/id6754647237","price":0,"priceCurrency":"KRW","description":"韓国 · 無料ダウンロード · Lifetime 買い切り KRW 6,600"},{"@type":"Offer","eligibleRegion":"DE","url":"https://apps.apple.com/de/app/lesstk-%E5%BF%83%E5%A2%83/id6754647237","price":0,"priceCurrency":"EUR","description":"ドイツ · 無料ダウンロード · Lifetime 買い切り EUR 3.99"},{"@type":"Offer","eligibleRegion":"FR","url":"https://apps.apple.com/fr/app/lesstk-%E5%BF%83%E5%A2%83/id6754647237","price":0,"priceCurrency":"EUR","description":"フランス · 無料ダウンロード · Lifetime 買い切り EUR 3.99"},{"@type":"Offer","eligibleRegion":"ES","url":"https://apps.apple.com/es/app/lesstk-%E5%BF%83%E5%A2%83/id6754647237","price":0,"priceCurrency":"EUR","description":"スペイン · 無料ダウンロード · Lifetime 買い切り EUR 3.99"},{"@type":"Offer","eligibleRegion":"GB","url":"https://apps.apple.com/gb/app/lesstk-mood/id6754647237","price":0,"priceCurrency":"GBP","description":"イギリス · 無料ダウンロード · Lifetime 買い切り GBP 3.99"},{"@type":"Offer","eligibleRegion":"CA","url":"https://apps.apple.com/ca/app/lesstk-mood/id6754647237","price":0,"priceCurrency":"CAD","description":"カナダ · 無料ダウンロード · Lifetime 買い切り CAD 4.99"},{"@type":"Offer","eligibleRegion":"AU","url":"https://apps.apple.com/au/app/lesstk-mood/id6754647237","price":0,"priceCurrency":"AUD","description":"オーストラリア · 無料ダウンロード · Lifetime 買い切り AUD 5.99"},{"@type":"Offer","eligibleRegion":"MX","url":"https://apps.apple.com/mx/app/lesstk-%E5%BF%83%E5%A2%83/id6754647237","price":0,"priceCurrency":"MXN","description":"メキシコ · 無料ダウンロード · Lifetime 買い切り MXN 89.00"}]},{"@type":"FAQPage","@id":"https://lesstk.app/ja/apps/mood/#faq","url":"https://lesstk.app/ja/apps/mood/#faq","inLanguage":"ja","about":{"@id":"https://lesstk.app/apps/mood/#software"},"mainEntity":[{"@type":"Question","name":"比較にタグが表示されないのはなぜですか?","acceptedAnswer":{"@type":"Answer","text":"統計のフィルターをすべてクリアします。選択した期間内に、タグを使用して少なくとも 3 日、タグなしで 3 日を記録する必要があります。気分には、平均的な気分に最も大きな違いがある最大 3 つの生活要因が示されます。"}},{"@type":"Question","name":"睡眠を追跡するにはApple Healthが必要ですか?","acceptedAnswer":{"@type":"Answer","text":"いいえ。毎日のレビューに無料で睡眠時間を入力してください。 Apple HealthをLifetimeに接続すると、起床日は手動入力が優先されます。"}},{"@type":"Question","name":"日記を無料で書き出せますか？","acceptedAnswer":{"@type":"Answer","text":"はい。 [統計] でフィルターをクリアし、共有ボタンをタップします。 CSV または PDF を選択し、古いエントリを含めるには [常時] を選択します。 1 ページの概要は無料でプレビューできます。その概要を保存または共有するにはライフタイムが必要です。"}},{"@type":"Question","name":"安全カードと薬歴を新しいデバイスに移動するにはどうすればよいですか?","acceptedAnswer":{"@type":"Answer","text":"古いデバイスで、「設定」→「データのバックアップ」を選択し、暗号化されたファイルを保存します。パスフレーズは安全に保管してください。新しいデバイスで、「設定」→「データの復元」を選択し、ファイルを開いてパスフレーズを入力します。マージする前に変更を確認してください。 [設定] でチェックリストを個別にオンにします。"}},{"@type":"Question","name":"90日間と年間の傾向はどこで確認できますか？","acceptedAnswer":{"@type":"Answer","text":"バージョン 2.0 以降、両方のトレンド ビューにライフタイムが必要です。すでに購入している場合は、同じ Apple アカウントを使用して、[設定] → [Lesstk Mood Lifetime] → [購入内容を復元] を開きます。"}}]}]}</script>
 </head>
 <body>
 
@@ -117,12 +124,14 @@ function entrySource() {
     <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="言語"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja" selected>日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
       <a class="l" href="/ja/#apps" aria-current="page">アプリ</a>
       <a class="l" href="/ja/discover/">見つける</a>
+      <a class="l" href="/ja/geo/">GEO チェック</a>
       <a class="l" href="/ja/ssh/#tools">ツール</a>
       <a class="l" href="/ja/ssh/#guides">ガイド</a>
       <a class="l" href="/ja/#letter">私たちについて</a>
       <a class="btn" href="/ja/discover/submit/">プロジェクトを投稿 <span class="arr">→</span></a>
       <details class="mobile-nav"><summary aria-label="メニュー"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/ja/#apps" aria-current="page">アプリ</a>
       <a class="l" href="/ja/discover/">見つける</a>
+      <a class="l" href="/ja/geo/">GEO チェック</a>
       <a class="l" href="/ja/ssh/#tools">ツール</a>
       <a class="l" href="/ja/ssh/#guides">ガイド</a>
       <a class="l" href="/ja/#letter">私たちについて</a><a href="/ja/support/">サポート</a></div></details>
@@ -200,7 +209,7 @@ function entrySource() {
   </div>
 </section>
 
-<section class="sub-sec" style="border-bottom:0">
+<section id="faq" class="sub-sec" style="border-bottom:0">
       <div class="container">
         <h2>よくある質問 <span class="serif">とサポート</span></h2>
         <div class="faq-list">
@@ -227,6 +236,7 @@ function entrySource() {
         <ul>
           <li><a href="/ja/#apps">アプリ</a></li>
         <li><a href="/ja/discover/">見つける</a></li>
+        <li><a href="/ja/geo/">GEO チェック</a></li>
         <li><a href="/ja/discover/submit/">プロジェクトを投稿</a></li>
         <li><a href="/ja/#details">こだわり</a></li>
         <li><a href="/ja/#promise">料金</a></li>
@@ -244,6 +254,6 @@ function entrySource() {
 
 <script src="/app.js?v=9d0c1d01bf7c"></script>
 <script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
-<script type="module" src="/metrics.js?v=1364cb647886"></script>
+<script type="module" src="/metrics.js?v=728eb326e78b"></script>
 </body>
 </html>

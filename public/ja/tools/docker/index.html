@@ -31,6 +31,13 @@ function entrySource() {
   try { host = new URL(document.referrer).hostname; } catch {}
   const name = tag || host;
   const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('chatgpt.com', 'chat.openai.com') || tag === 'chatgpt') return 'chatgpt';
+  if (matches('perplexity.ai') || tag === 'perplexity') return 'perplexity';
+  if (matches('claude.ai') || tag === 'claude') return 'claude';
+  if (matches('gemini.google.com') || tag === 'gemini') return 'gemini';
+  if (matches('copilot.microsoft.com') || tag === 'copilot') return 'copilot';
+  if (matches('deepseek.com') || tag === 'deepseek') return 'deepseek';
+  if (matches('doubao.com') || tag === 'doubao') return 'doubao';
   if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
   if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
   if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
@@ -117,12 +124,14 @@ function entrySource() {
     <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="言語"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja" selected>日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
       <a class="l" href="/ja/#apps">アプリ</a>
       <a class="l" href="/ja/discover/">見つける</a>
+      <a class="l" href="/ja/geo/">GEO チェック</a>
       <a class="l" href="/ja/ssh/#tools">ツール</a>
       <a class="l" href="/ja/ssh/#guides">ガイド</a>
       <a class="l" href="/ja/#letter">私たちについて</a>
       <a class="btn" href="/ja/discover/submit/">プロジェクトを投稿 <span class="arr">→</span></a>
       <details class="mobile-nav"><summary aria-label="メニュー"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/ja/#apps">アプリ</a>
       <a class="l" href="/ja/discover/">見つける</a>
+      <a class="l" href="/ja/geo/">GEO チェック</a>
       <a class="l" href="/ja/ssh/#tools">ツール</a>
       <a class="l" href="/ja/ssh/#guides">ガイド</a>
       <a class="l" href="/ja/#letter">私たちについて</a><a href="/ja/support/">サポート</a></div></details>
@@ -156,6 +165,7 @@ function entrySource() {
         <ul>
           <li><a href="/ja/#apps">アプリ</a></li>
         <li><a href="/ja/discover/">見つける</a></li>
+        <li><a href="/ja/geo/">GEO チェック</a></li>
         <li><a href="/ja/discover/submit/">プロジェクトを投稿</a></li>
         <li><a href="/ja/#details">こだわり</a></li>
         <li><a href="/ja/#promise">料金</a></li>
@@ -173,6 +183,6 @@ function entrySource() {
 
 <script id="messages" type="application/json">{"Ready":"準備完了","Check input":"入力チェック","Edited":"編集済み","Copied":"コピーしました","Copy selection":"選択範囲をコピーしてください","Opening your mail app — thanks for your interest.":"メール アプリを開きます — ご興味をお持ちいただきありがとうございます。","Email":"電子メール","Interested in":"興味がある","any":"どれでも","Use a valid cron field and check the range and step.":"有効な cron フィールドを使用して、範囲とステップを確認してください。","Check the timestamp, format and stream on this line.":"この行のタイムスタンプ、形式、ストリームを確認してください。","Invalid YAML":"無効なYAML","Line":"行","Column":"列","Paste a PostgreSQL EXPLAIN (FORMAT JSON) result.":"PostgreSQL EXPLAIN (FORMAT JSON) の結果を貼り付けます。","Paste a PostgreSQL statement.":"PostgreSQL ステートメントを貼り付けます。","Next 5 runs in UTC":"次の5回の実行日時（UTC）","Either day field can match. The month still has to match.":"日付と曜日はどちらか一方の一致で十分ですが、月は一致する必要があります。","Minutes":"分","Hours":"時","Days of the month":"日（月内）","Months":"月","Weekdays":"曜日","Every day":"毎日","entry":"件","entries":"件","input order":"入力順","without stream labels":"件はストリーム名なし","Owner":"所有者","Group":"グループ","Other":"その他のユーザー","read":"読み取り","write":"書き込み","execute":"実行","none":"なし","Special bits":"特殊ビット","On directories, execute means search or traverse.":"ディレクトリでは、「実行」は検索または走査を意味します。","Plan":"実行計画","Planning":"企画","Execution":"実行","Inclusive time × loops (ms)":"子ノードを含む所要時間 × ループ数（ミリ秒）","Estimated total cost (planner units)":"推定総コスト (プランナー単位)","Bars scale to the largest node. Parent and child values overlap.":"バーは最大のノードに合わせてスケールされます。親と子の値は重複します。","est. rows":"推定行数","never executed":"決して実行されなかった","rows/loop":"行/ループ","loops":"ループ","Enter a five-field cron expression up to 512 characters long. Use minute, hour, day of month, month and weekday.":"5 フィールドの cron 式を最大 512 文字で入力します。分、時、日、月、曜日を使用します。","No matching calendar date. Check the day of month, month and weekday.":"一致するカレンダー日付がありません。月、月、曜日を確認してください。","Use octal digits such as 0750, permissions such as rwxr-x--- or a full assignment such as u=rwx,g=rx,o=.":"0750 などの 8 進数、rwxr-x--- などの権限、または u=rwx,g=rx,o= などの完全な割り当てを使用します。","Use s for the owner or group and t for others.":"所有者またはグループには s を使用し、その他には t を使用します。","Assign each class once. Use u=, g= and o= or combine classes with identical permissions.":"各クラスを 1 回ずつ割り当てます。 u=、g=、および o= を使用するか、同一の権限を持つクラスを組み合わせます。","Include all three classes. Use an empty assignment such as o= for no permissions.":"3 つのクラスすべてを含めます。権限がない場合は、o= などの空の割り当てを使用します。","Paste up to 100,000 characters at a time.":"一度に最大 100,000 文字を貼り付けます。","Paste up to 5,000 log entries at a time.":"一度に最大 5,000 のログ エントリを貼り付けます。","Paste Docker json-file entries or lines from docker logs --timestamps.":"Docker json ファイルのエントリまたは docker ログ --timestamps の行を貼り付けます。","Use a sample of at most 100,000 characters.":"最大 100,000 文字のサンプルを使用します。","The formatted result is too large. Try a smaller sample.":"フォーマットされた結果が大きすぎます。より小さいサンプルを試してください。","Use JSON output from EXPLAIN (FORMAT JSON), without psql headers or borders.":"psql ヘッダーやボーダーなしで、EXPLAIN (FORMAT JSON) からの JSON 出力を使用します。","The result contains no plans.":"結果には計画が含まれていません。","Use a plan with up to 500 nodes and 48 levels.":"最大 500 ノードおよび 48 レベルのプランを使用します。","Each plan node needs a PostgreSQL \"Node Type\".":"PostgreSQL の各実行計画ノードには「Node Type」が必要です。","Expected a \"Plans\" array of child nodes.":"子ノードを含む「Plans」配列が必要です。","Close the block comment with */.":"ブロックコメントは */ で閉じます。","Close the quoted string or identifier.":"引用符で囲まれた文字列または識別子を閉じます。","Close the dollar-quoted body with the same tag.":"ドルで囲まれた本文を同じタグで閉じます。","Use a SQL statement without psql backslash commands.":"psql バックスラッシュ コマンドを使用せずに SQL ステートメントを使用します。","COPY data streams are not supported. Paste a standalone query.":"COPY データ ストリームはサポートされていません。スタンドアロン クエリを貼り付けます。","Remove the unmatched closing parenthesis.":"一致しない右括弧を削除します。","Use SQL with at most 64 nested parentheses.":"最大 64 個のネストされた括弧を含む SQL を使用します。","Close the open parenthesis.":"開き括弧を閉じます。","Expand YAML anchors and aliases before converting.":"変換する前に、YAML アンカーとエイリアスを展開します。","Use simple string keys for YAML mappings.":"YAML マッピングには単純な文字列キーを使用します。","Quote large integers and non-finite numbers so their values stay intact.":"大きな整数と非有限の数値を引用符で囲んで、値がそのまま残るようにします。","Line ":"ライン","Paste one JSON or YAML object or array.":"1 つの JSON または YAML オブジェクトまたは配列を貼り付けます。","This document resolves differently in JSON and YAML. Quote ambiguous values.":"このドキュメントは、JSON と YAML では解決方法が異なります。あいまいな値を引用します。","Choose JSON or YAML.":"JSONまたはYAMLをお選びください。"}</script><script src="/app.js?v=9d0c1d01bf7c"></script>
 <script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
-<script type="module" src="/metrics.js?v=1364cb647886"></script>
+<script type="module" src="/metrics.js?v=728eb326e78b"></script>
 </body>
 </html>

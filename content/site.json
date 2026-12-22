@@ -14,6 +14,7 @@
   "navigation": [
     { "label": "Apps", "href": "/#apps" },
     { "label": "Discover", "href": "/discover/" },
+    { "label": "GEO checker", "href": "/geo/" },
     { "label": "Tools", "href": "/ssh/#tools" },
     { "label": "Guides", "href": "/ssh/#guides" },
     { "label": "About", "href": "/#letter" }
@@ -109,6 +110,7 @@
   "footerLinks": [
     { "label": "Apps", "href": "/#apps" },
     { "label": "Discover", "href": "/discover/" },
+    { "label": "GEO checker", "href": "/geo/" },
     { "label": "Submit a project", "href": "/discover/submit/" },
     { "label": "Details", "href": "/#details" },
     { "label": "Pricing", "href": "/#promise" },

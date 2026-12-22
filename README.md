@@ -42,9 +42,13 @@ npm run check
 npm run dev
 ```
 
+## GEO checker
+
+Use `npm run dev:geo` after building to preview the [GEO checker](http://127.0.0.1:8793/geo/) with its Pages Function. The static server alone cannot run an audit. The tool checks one public HTTPS page, crawler rules and a sitemap. Visitors can download a report, print a PDF and save a comparison in their browser. See [methodology, local checks and referral queries](docs/SEO.md#geo-检测与复测).
+
 ## Link previews
 
-Discover generates PNG cards during the build in each language, using the project name or its ASCII slug, a topic mark and a locale identifier. No uploaded images are required.
+The GEO checker generates its own PNG cards. Discover generates PNG cards during the build in each language, using the project name or its ASCII slug, a topic mark and a locale identifier. No uploaded images are required.
 
 Every other indexable route has a localized 1200 × 630 Open Graph illustration and
 a separate 1200 × 600 X card. On X, the homepage and app pages use the brand
@@ -104,7 +108,7 @@ continue to count visits and App Store clicks.
 Share links such as `https://lesstk.app/apps/quaver/?utm_source=x` or
 `https://lesstk.app/apps/quaver/?utm_source=bluesky`. Place the tag before
 any fragment. The first page in a tab sets the source from the tag or the
-referrer. Other supported categories are reddit, github, search, direct
+referrer. Other supported categories are reddit, github, search, chatgpt, perplexity, claude, gemini, copilot, deepseek, doubao, direct
 (including missing referrers) and other. Only the category is submitted.
 Visits reset after 30 minutes of inactivity or at Beijing midnight. If tab
 storage is unavailable, deduplication is limited to a single page load.

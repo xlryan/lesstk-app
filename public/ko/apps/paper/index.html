@@ -31,6 +31,13 @@ function entrySource() {
   try { host = new URL(document.referrer).hostname; } catch {}
   const name = tag || host;
   const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('chatgpt.com', 'chat.openai.com') || tag === 'chatgpt') return 'chatgpt';
+  if (matches('perplexity.ai') || tag === 'perplexity') return 'perplexity';
+  if (matches('claude.ai') || tag === 'claude') return 'claude';
+  if (matches('gemini.google.com') || tag === 'gemini') return 'gemini';
+  if (matches('copilot.microsoft.com') || tag === 'copilot') return 'copilot';
+  if (matches('deepseek.com') || tag === 'deepseek') return 'deepseek';
+  if (matches('doubao.com') || tag === 'doubao') return 'doubao';
   if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
   if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
   if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
@@ -107,7 +114,7 @@ function entrySource() {
 <link rel="stylesheet" href="/styles.css?v=5729545a091d">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/ko/","description":"lesstk는 iPhone, iPad, Mac용 네이티브 앱을 만드는 독립 스튜디오입니다. 파일은 기기에서 처리합니다. 광고와 추적기가 없으며 lesstk 계정이 필요하지 않습니다.","email":"hello@lesstk.app","sameAs":["https://x.com/xiaolianme","https://bsky.app/profile/lesstk.bsky.social"]},{"@type":"SoftwareApplication","@id":"https://lesstk.app/apps/paper/#software","name":"Paper","url":"https://lesstk.app/ko/apps/paper/","headline":"Mac, iPhone, iPad용 오프라인 PDF 민감 정보 삭제·병합·서명 도구","description":"계약서나 신분증 사본을 기기에서 편집하세요. Paper는 내보낸 PDF에서 가린 영역의 민감한 텍스트를 영구 삭제하도록 설계했습니다. PDF 병합과 분할, 서명 추가, 스캔 문서 OCR도 지원할 예정입니다.","operatingSystem":["iOS","iPadOS","macOS"],"applicationCategory":"BusinessApplication","featureList":["민감한 텍스트 영구 삭제 및 OCR","기기 내 PDF 처리와 OCR"],"creativeWorkStatus":"개발 중","publisher":{"@id":"https://lesstk.app/#organization"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/ko/","description":"lesstk는 iPhone, iPad, Mac용 네이티브 앱을 만드는 독립 스튜디오입니다. 파일은 기기에서 처리합니다. 광고와 추적기가 없으며 lesstk 계정이 필요하지 않습니다.","email":"hello@lesstk.app","sameAs":["https://x.com/xiaolianme","https://bsky.app/profile/lesstk.bsky.social"]},{"@type":"SoftwareApplication","@id":"https://lesstk.app/apps/paper/#software","name":"Paper","url":"https://lesstk.app/ko/apps/paper/","headline":"Mac, iPhone, iPad용 오프라인 PDF 민감 정보 삭제·병합·서명 도구","description":"계약서나 신분증 사본을 기기에서 편집하세요. Paper는 내보낸 PDF에서 가린 영역의 민감한 텍스트를 영구 삭제하도록 설계했습니다. PDF 병합과 분할, 서명 추가, 스캔 문서 OCR도 지원할 예정입니다.","operatingSystem":["iOS","iPadOS","macOS"],"applicationCategory":"BusinessApplication","featureList":["민감한 텍스트 영구 삭제 및 OCR","기기 내 PDF 처리와 OCR"],"creativeWorkStatus":"개발 중","publisher":{"@id":"https://lesstk.app/#organization"}},{"@type":"FAQPage","@id":"https://lesstk.app/ko/apps/paper/#faq","url":"https://lesstk.app/ko/apps/paper/#faq","inLanguage":"ko","about":{"@id":"https://lesstk.app/apps/paper/#software"},"mainEntity":[{"@type":"Question","name":"가림 처리한 텍스트는 영구적으로 삭제되나요?","acceptedAnswer":{"@type":"Answer","text":"네. Paper는 검은 상자로 가리기만 하는 대신 내보낸 PDF에서 해당 텍스트 자체를 삭제하도록 설계되었습니다."}}]}]}</script>
 </head>
 <body>
 
@@ -117,12 +124,14 @@ function entrySource() {
     <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="언어"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko" selected>한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
       <a class="l" href="/ko/#apps" aria-current="page">앱</a>
       <a class="l" href="/ko/discover/">둘러보기</a>
+      <a class="l" href="/ko/geo/">GEO 검사</a>
       <a class="l" href="/ko/ssh/#tools">도구</a>
       <a class="l" href="/ko/ssh/#guides">가이드</a>
       <a class="l" href="/ko/#letter">소개</a>
       <a class="btn" href="/ko/discover/submit/">프로젝트 등록 <span class="arr">→</span></a>
       <details class="mobile-nav"><summary aria-label="메뉴"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/ko/#apps" aria-current="page">앱</a>
       <a class="l" href="/ko/discover/">둘러보기</a>
+      <a class="l" href="/ko/geo/">GEO 검사</a>
       <a class="l" href="/ko/ssh/#tools">도구</a>
       <a class="l" href="/ko/ssh/#guides">가이드</a>
       <a class="l" href="/ko/#letter">소개</a><a href="/ko/support/">지원</a></div></details>
@@ -212,7 +221,7 @@ function entrySource() {
   </div>
 </section>
 
-<section class="sub-sec" style="border-bottom:0">
+<section id="faq" class="sub-sec" style="border-bottom:0">
       <div class="container">
         <h2>자주 묻는 질문 <span class="serif">및 지원</span></h2>
         <div class="faq-list">
@@ -235,6 +244,7 @@ function entrySource() {
         <ul>
           <li><a href="/ko/#apps">앱</a></li>
         <li><a href="/ko/discover/">둘러보기</a></li>
+        <li><a href="/ko/geo/">GEO 검사</a></li>
         <li><a href="/ko/discover/submit/">프로젝트 등록</a></li>
         <li><a href="/ko/#details">세부 정보</a></li>
         <li><a href="/ko/#promise">가격</a></li>
@@ -252,6 +262,6 @@ function entrySource() {
 
 <script src="/app.js?v=9d0c1d01bf7c"></script>
 <script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
-<script type="module" src="/metrics.js?v=1364cb647886"></script>
+<script type="module" src="/metrics.js?v=728eb326e78b"></script>
 </body>
 </html>

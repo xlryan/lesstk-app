@@ -31,6 +31,7 @@ Prices checked Dec 22, 2026. The App Store shows the current price.
 ## Guides & tools
 
 - [Discover](https://lesstk.app/discover/)
+- [GEO checker](https://lesstk.app/geo/)
 - [Submit a project](https://lesstk.app/discover/submit/)
 - [SSH guides & tools](https://lesstk.app/ssh/)
   - [Docker log formatter](https://lesstk.app/tools/docker/)
@@ -41,6 +42,24 @@ Prices checked Dec 22, 2026. The App Store shows the current price.
   - [JSON & YAML formatter](https://lesstk.app/tools/json/)
 - [Privacy](https://lesstk.app/privacy/)
 - [Support](https://lesstk.app/support/)
+
+## Frequently asked questions
+
+### Do lesstk apps upload my files, photos or server data?
+
+Pick, Lesstk Video Compressor, Paper and TidySense are designed to process files on your device. Lesstk Mood and Quaver offer optional iCloud sync. Lesstk SSH connects directly to your server. Diagnostic sharing is off by default. If you enable it and use AI, the selected provider may receive host details, metrics, command output and excerpts from logs or files.
+
+### Which apps are one-time purchases? Do I need a subscription?
+
+None of our released apps requires a subscription. Lesstk SSH saves 2 hosts for free. Pro is available monthly, yearly or as a lifetime purchase. Lesstk Video Compressor, Lesstk Mood and Quaver have free features and optional one-time upgrades. Quaver Web Pro is separate. One purchase of What Happens Next? includes all 8 stories. One-time pricing is planned for Pick, Paper and TidySense.
+
+### Why is Lesstk SSH called AI Server on the App Store?
+
+Lesstk SSH is the new name for AI Server. Version 1.0 is still listed as AI Server on the App Store. Both names refer to the same app, ID 6841816432.
+
+### Which Apple devices and OS versions are supported?
+
+All released apps support iPhone with iOS 17 or later and iPad with iPadOS 17 or later. Lesstk SSH and Quaver also run on macOS 14 or later. Lesstk Video Compressor for Mac requires macOS 14 or later. Check its product page for availability. Quaver supports remote control from Apple Watch with watchOS 10 or later. TidySense targets Macs with Apple silicon and macOS 15 or later. Minimum versions for Pick and Paper are not yet confirmed.
 
 ## Languages
 

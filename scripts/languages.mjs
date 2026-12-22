@@ -13,7 +13,7 @@ function picker(lang) {
   return `<label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="${labels[langs.indexOf(lang)]}">${options}</select></label>`;
 }
 
-export function buildLanguages(root, site, apps, urls, socialCard, discovery) {
+export function buildLanguages(root, site, apps, urls, socialCard, discovery, geo) {
   const {domain} = site.brand;
   const read = file => fs.readFileSync(path.join(root,file),'utf8');
   const src = file => fs.readFileSync(new URL('../src/'+file,import.meta.url),'utf8');
@@ -54,7 +54,8 @@ export function buildLanguages(root, site, apps, urls, socialCard, discovery) {
           if (src) html = html.replaceAll(`src="${image.src}"`, `src="${src}"`);
         }
       }
-      const entry = discovery.page(route, id, base);
+      const entry = route==='/geo/' ? geo.page(id,base) : discovery.page(route, id, base);
+      if (route==='/privacy/') html = html.replace('<!-- geo-privacy -->',()=>escape(geo.privacy(id)));
       if (!entry) html = html.replace('<!-- share-card -->', () => socialCard(url, id, translate))
         .replace('<!-- entities -->', () => (route==='/' ? discovery.css : '') + entityGraph(site, apps, route, base, id, translate));
       html = html.replace(/<!-- store-notice:([a-z0-9-]+) -->/g, (_,slug) => {
@@ -96,7 +97,7 @@ export function buildLanguages(root, site, apps, urls, socialCard, discovery) {
 export function fillDiscover(html,entry) {
   const parts = {
     '%%1%%': escape(entry.title), '%%2%%': escape(entry.description),
-    '<!-- discover-body -->':entry.body, '<!-- share-card -->':entry.meta, '<!-- entities -->':entry.schema,
+    '<!-- geo-body -->':entry.body, '<!-- discover-body -->':entry.body, '<!-- share-card -->':entry.meta, '<!-- entities -->':entry.schema,
   };
-  return html.replace(/%%[12]%%|<!-- (?:discover-body|share-card|entities) -->/g,tag=>parts[tag]);
+  return html.replace(/%%[12]%%|<!-- (?:geo-body|discover-body|share-card|entities) -->/g,tag=>parts[tag]);
 }

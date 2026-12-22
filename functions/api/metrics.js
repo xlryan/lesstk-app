@@ -43,13 +43,14 @@ export async function onRequest({ request, env }) {
       Object.keys(data).some(k => !['event','app','channel','source','first'].includes(k))) return reply(400);
   const { event, app, channel = '', source, first = false } = data;
   if (typeof first !== 'boolean' || (first && event !== 'click') ||
-      (source !== undefined && !['direct','x','bluesky','reddit','github','search','other'].includes(source))) return reply(400);
+      (source !== undefined && !['direct','x','bluesky','reddit','github','search','other',
+        'chatgpt','perplexity','claude','gemini','copilot','deepseek','doubao'].includes(source))) return reply(400);
   const product = apps.get(app);
   if (event === 'click') {
     if (!available(product, channel)) return reply(400);
   } else {
     const project = typeof app === 'string' && app.startsWith('discover:') && projects.has(app.slice(9));
-    if (!product && !project && !['home','support','privacy','discover','discover:submit'].includes(app)) return reply(400);
+    if (!product && !project && !['home','geo','support','privacy','discover','discover:submit'].includes(app)) return reply(400);
     if (event === 'outbound') {
       const discovery = project && discoveryTarget(app.slice(9), channel);
       if (!source || (!discovery && !['x','bluesky'].includes(channel))) return reply(400);

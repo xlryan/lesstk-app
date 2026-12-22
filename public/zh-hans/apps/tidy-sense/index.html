@@ -31,6 +31,13 @@ function entrySource() {
   try { host = new URL(document.referrer).hostname; } catch {}
   const name = tag || host;
   const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('chatgpt.com', 'chat.openai.com') || tag === 'chatgpt') return 'chatgpt';
+  if (matches('perplexity.ai') || tag === 'perplexity') return 'perplexity';
+  if (matches('claude.ai') || tag === 'claude') return 'claude';
+  if (matches('gemini.google.com') || tag === 'gemini') return 'gemini';
+  if (matches('copilot.microsoft.com') || tag === 'copilot') return 'copilot';
+  if (matches('deepseek.com') || tag === 'deepseek') return 'deepseek';
+  if (matches('doubao.com') || tag === 'doubao') return 'doubao';
   if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
   if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
   if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
@@ -107,7 +114,7 @@ function entrySource() {
 <link rel="stylesheet" href="/styles.css?v=5729545a091d">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/zh-hans/","description":"lesstk 是为 iPhone、iPad 与 Mac 开发原生应用的独立工作室。文件在设备本地处理，无广告、无追踪器，无需注册 lesstk 账号。各款应用均公开说明定价与购买方式。","email":"hello@lesstk.app","sameAs":["https://x.com/xiaolianme","https://bsky.app/profile/lesstk.bsky.social"]},{"@type":"SoftwareApplication","@id":"https://lesstk.app/apps/tidy-sense/#software","name":"TidySense","url":"https://lesstk.app/zh-hans/apps/tidy-sense/","headline":"Mac 文件批量重命名与发票整理工具","description":"拖入“下载”文件夹，对照发票上的商家、日期和金额，检查建议的文件名和归档位置。确认后再批量重命名或移动文件，还能在本地历史记录里查看和撤销操作。","operatingSystem":["macOS 15+ · Apple silicon"],"applicationCategory":"UtilitiesApplication","featureList":["本地 OCR、批量重命名与撤销","在 Mac 本地分析文件"],"creativeWorkStatus":"开发中","publisher":{"@id":"https://lesstk.app/#organization"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/zh-hans/","description":"lesstk 是为 iPhone、iPad 与 Mac 开发原生应用的独立工作室。文件在设备本地处理，无广告、无追踪器，无需注册 lesstk 账号。各款应用均公开说明定价与购买方式。","email":"hello@lesstk.app","sameAs":["https://x.com/xiaolianme","https://bsky.app/profile/lesstk.bsky.social"]},{"@type":"SoftwareApplication","@id":"https://lesstk.app/apps/tidy-sense/#software","name":"TidySense","url":"https://lesstk.app/zh-hans/apps/tidy-sense/","headline":"Mac 文件批量重命名与发票整理工具","description":"拖入“下载”文件夹，对照发票上的商家、日期和金额，检查建议的文件名和归档位置。确认后再批量重命名或移动文件，还能在本地历史记录里查看和撤销操作。","operatingSystem":["macOS 15+ · Apple silicon"],"applicationCategory":"UtilitiesApplication","featureList":["本地 OCR、批量重命名与撤销","在 Mac 本地分析文件"],"creativeWorkStatus":"开发中","publisher":{"@id":"https://lesstk.app/#organization"}},{"@type":"FAQPage","@id":"https://lesstk.app/zh-hans/apps/tidy-sense/#faq","url":"https://lesstk.app/zh-hans/apps/tidy-sense/#faq","inLanguage":"zh-Hans","about":{"@id":"https://lesstk.app/apps/tidy-sense/#software"},"mainEntity":[{"@type":"Question","name":"我现在可以下载 TidySense 吗？","acceptedAnswer":{"@type":"Answer","text":"TidySense 正在开发中。公开下载和销售尚未开放。当前的 Mac 版本具有简体中文界面。"}},{"@type":"Question","name":"打开文件夹会移动任何东西吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。你可以在批准批次之前检查原始文件、编辑建议并选择单独的更改。"}},{"@type":"Question","name":"我可以撤消清理吗？","acceptedAnswer":{"@type":"Answer","text":"将文件保留在“废纸篓”中，直到检查结果为止。撤消操作可能需要再次访问文件夹，并且无法恢复已消失的文件。保留单独的备份。"}}]}]}</script>
 </head>
 <body>
 
@@ -117,12 +124,14 @@ function entrySource() {
     <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="语言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans" selected>简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
       <a class="l" href="/zh-hans/#apps" aria-current="page">应用</a>
       <a class="l" href="/zh-hans/discover/">发现</a>
+      <a class="l" href="/zh-hans/geo/">GEO 检测</a>
       <a class="l" href="/zh-hans/ssh/#tools">工具</a>
       <a class="l" href="/zh-hans/ssh/#guides">指南</a>
       <a class="l" href="/zh-hans/#letter">关于</a>
       <a class="btn" href="/zh-hans/discover/submit/">提交项目 <span class="arr">→</span></a>
       <details class="mobile-nav"><summary aria-label="菜单"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/zh-hans/#apps" aria-current="page">应用</a>
       <a class="l" href="/zh-hans/discover/">发现</a>
+      <a class="l" href="/zh-hans/geo/">GEO 检测</a>
       <a class="l" href="/zh-hans/ssh/#tools">工具</a>
       <a class="l" href="/zh-hans/ssh/#guides">指南</a>
       <a class="l" href="/zh-hans/#letter">关于</a><a href="/zh-hans/support/">支持</a></div></details>
@@ -200,7 +209,7 @@ function entrySource() {
   </div>
 </section>
 
-<section class="sub-sec" style="border-bottom:0">
+<section id="faq" class="sub-sec" style="border-bottom:0">
       <div class="container">
         <h2>常见问题 <span class="serif">与支持</span></h2>
         <div class="faq-list">
@@ -225,6 +234,7 @@ function entrySource() {
         <ul>
           <li><a href="/zh-hans/#apps">应用</a></li>
         <li><a href="/zh-hans/discover/">发现</a></li>
+        <li><a href="/zh-hans/geo/">GEO 检测</a></li>
         <li><a href="/zh-hans/discover/submit/">提交项目</a></li>
         <li><a href="/zh-hans/#details">设计细节</a></li>
         <li><a href="/zh-hans/#promise">价格</a></li>
@@ -242,6 +252,6 @@ function entrySource() {
 
 <script src="/app.js?v=9d0c1d01bf7c"></script>
 <script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
-<script type="module" src="/metrics.js?v=1364cb647886"></script>
+<script type="module" src="/metrics.js?v=728eb326e78b"></script>
 </body>
 </html>

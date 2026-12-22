@@ -31,6 +31,13 @@ function entrySource() {
   try { host = new URL(document.referrer).hostname; } catch {}
   const name = tag || host;
   const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('chatgpt.com', 'chat.openai.com') || tag === 'chatgpt') return 'chatgpt';
+  if (matches('perplexity.ai') || tag === 'perplexity') return 'perplexity';
+  if (matches('claude.ai') || tag === 'claude') return 'claude';
+  if (matches('gemini.google.com') || tag === 'gemini') return 'gemini';
+  if (matches('copilot.microsoft.com') || tag === 'copilot') return 'copilot';
+  if (matches('deepseek.com') || tag === 'deepseek') return 'deepseek';
+  if (matches('doubao.com') || tag === 'doubao') return 'doubao';
   if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
   if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
   if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
@@ -117,12 +124,14 @@ function entrySource() {
     <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Language"><option lang="en" value="en" selected>English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
       <a class="l" href="/#apps">Apps</a>
       <a class="l" href="/discover/">Discover</a>
+      <a class="l" href="/geo/">GEO checker</a>
       <a class="l" href="/ssh/#tools">Tools</a>
       <a class="l" href="/ssh/#guides">Guides</a>
       <a class="l" href="/#letter">About</a>
       <a class="btn" href="/discover/submit/">Submit a project <span class="arr">→</span></a>
       <details class="mobile-nav"><summary aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/#apps">Apps</a>
       <a class="l" href="/discover/">Discover</a>
+      <a class="l" href="/geo/">GEO checker</a>
       <a class="l" href="/ssh/#tools">Tools</a>
       <a class="l" href="/ssh/#guides">Guides</a>
       <a class="l" href="/#letter">About</a><a href="/support/">Support</a></div></details>
@@ -145,6 +154,7 @@ function entrySource() {
         <h2>Website (lesstk.app)</h2>
         <p>We use Cloudflare Web Analytics and count engaged visits, deeper browsing, App Store clicks and clicks to our social profiles. We group visits by the first referral source or campaign source tag. We never send full referral URLs or raw campaign tags to our event database. To avoid counting a visit twice, we keep the source category, activity times, product and click information in your tab’s session storage. A visit expires after 30 minutes of inactivity. Our event database stores daily totals by source, page or product and destination, without visitor IDs or IP addresses. We use no tracking cookies or advertising trackers. If you join the early access list via email, your address is used solely for TestFlight and launch notifications.</p>
         <ul>
+          <li><a href="/geo/">GEO checker</a> — Our server fetches the public URL. We do not save URLs or reports in analytics. Save a comparison in this browser to see changes when you check the same page again. Avoid private links.</li>
           <li>Hosted on Cloudflare Pages with TLS encryption.</li>
           <li>Contact anytime at hello@lesstk.app to delete an email inquiry.</li>
         </ul>
@@ -202,6 +212,7 @@ function entrySource() {
         <ul>
           <li><a href="/#apps">Apps</a></li>
         <li><a href="/discover/">Discover</a></li>
+        <li><a href="/geo/">GEO checker</a></li>
         <li><a href="/discover/submit/">Submit a project</a></li>
         <li><a href="/#details">Details</a></li>
         <li><a href="/#promise">Pricing</a></li>
@@ -219,6 +230,6 @@ function entrySource() {
 
 <script src="/app.js?v=9d0c1d01bf7c"></script>
 <script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
-<script type="module" src="/metrics.js?v=1364cb647886"></script>
+<script type="module" src="/metrics.js?v=728eb326e78b"></script>
 </body>
 </html>

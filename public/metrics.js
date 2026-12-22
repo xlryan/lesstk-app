@@ -9,6 +9,13 @@ function entrySource() {
   try { host = new URL(document.referrer).hostname; } catch {}
   const name = tag || host;
   const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('chatgpt.com', 'chat.openai.com') || tag === 'chatgpt') return 'chatgpt';
+  if (matches('perplexity.ai') || tag === 'perplexity') return 'perplexity';
+  if (matches('claude.ai') || tag === 'claude') return 'claude';
+  if (matches('gemini.google.com') || tag === 'gemini') return 'gemini';
+  if (matches('copilot.microsoft.com') || tag === 'copilot') return 'copilot';
+  if (matches('deepseek.com') || tag === 'deepseek') return 'deepseek';
+  if (matches('doubao.com') || tag === 'doubao') return 'doubao';
   if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
   if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
   if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
@@ -31,7 +38,7 @@ function startMetrics() {
     ? route.match(/^\/discover\/([a-z0-9-]{1,60})\/$/)?.[1] : null;
   const page = product || (project && 'discover:' + project) ||
     (document.querySelector?.('meta[name="ssh-resource"]') ? 'ai-server' : null) ||
-    ({ '/': 'home', '/privacy/': 'privacy', '/support/': 'support',
+    ({ '/': 'home', '/geo/':'geo', '/privacy/': 'privacy', '/support/': 'support',
        '/discover/': 'discover', '/discover/submit/': 'discover:submit' })[route];
   if (!page) return;
   let source = entrySource();

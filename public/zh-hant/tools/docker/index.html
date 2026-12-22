@@ -31,6 +31,13 @@ function entrySource() {
   try { host = new URL(document.referrer).hostname; } catch {}
   const name = tag || host;
   const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('chatgpt.com', 'chat.openai.com') || tag === 'chatgpt') return 'chatgpt';
+  if (matches('perplexity.ai') || tag === 'perplexity') return 'perplexity';
+  if (matches('claude.ai') || tag === 'claude') return 'claude';
+  if (matches('gemini.google.com') || tag === 'gemini') return 'gemini';
+  if (matches('copilot.microsoft.com') || tag === 'copilot') return 'copilot';
+  if (matches('deepseek.com') || tag === 'deepseek') return 'deepseek';
+  if (matches('doubao.com') || tag === 'doubao') return 'doubao';
   if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
   if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
   if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
@@ -117,12 +124,14 @@ function entrySource() {
     <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="語言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant" selected>繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
       <a class="l" href="/zh-hant/#apps">應用程式</a>
       <a class="l" href="/zh-hant/discover/">探索</a>
+      <a class="l" href="/zh-hant/geo/">GEO 檢測</a>
       <a class="l" href="/zh-hant/ssh/#tools">工具</a>
       <a class="l" href="/zh-hant/ssh/#guides">指南</a>
       <a class="l" href="/zh-hant/#letter">關於</a>
       <a class="btn" href="/zh-hant/discover/submit/">提交專案 <span class="arr">→</span></a>
       <details class="mobile-nav"><summary aria-label="選單"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/zh-hant/#apps">應用程式</a>
       <a class="l" href="/zh-hant/discover/">探索</a>
+      <a class="l" href="/zh-hant/geo/">GEO 檢測</a>
       <a class="l" href="/zh-hant/ssh/#tools">工具</a>
       <a class="l" href="/zh-hant/ssh/#guides">指南</a>
       <a class="l" href="/zh-hant/#letter">關於</a><a href="/zh-hant/support/">支援</a></div></details>
@@ -156,6 +165,7 @@ function entrySource() {
         <ul>
           <li><a href="/zh-hant/#apps">應用程式</a></li>
         <li><a href="/zh-hant/discover/">探索</a></li>
+        <li><a href="/zh-hant/geo/">GEO 檢測</a></li>
         <li><a href="/zh-hant/discover/submit/">提交專案</a></li>
         <li><a href="/zh-hant/#details">設計細節</a></li>
         <li><a href="/zh-hant/#promise">價格</a></li>
@@ -173,6 +183,6 @@ function entrySource() {
 
 <script id="messages" type="application/json">{"Ready":"就緒","Check input":"檢查輸入","Edited":"已編輯","Copied":"已複製","Copy selection":"請複製所選內容","Opening your mail app — thanks for your interest.":"打開你的郵件應用程式 - 感謝你的關注。","Email":"電子郵件","Interested in":"有興趣","any":"任何","Use a valid cron field and check the range and step.":"使用有效的 cron 欄位並檢查範圍和步驟。","Check the timestamp, format and stream on this line.":"檢查該行的時間戳記、格式和流。","Invalid YAML":"YAML 無效","Line":"行","Column":"欄","Paste a PostgreSQL EXPLAIN (FORMAT JSON) result.":"貼上 PostgreSQL EXPLAIN (FORMAT JSON) 結果。","Paste a PostgreSQL statement.":"貼上 PostgreSQL 語句。","Next 5 runs in UTC":"接下來 5 次執行時間（UTC）","Either day field can match. The month still has to match.":"日期或星期符合其一即可，月份必須符合。","Minutes":"分鐘","Hours":"小時","Days of the month":"日（每月）","Months":"月份","Weekdays":"星期","Every day":"每天","entry":"筆記錄","entries":"筆記錄","input order":"輸入順序","without stream labels":"筆未標示輸出串流","Owner":"擁有者","Group":"群組","Other":"其他使用者","read":"讀取","write":"寫入","execute":"執行","none":"無","Special bits":"特殊位","On directories, execute means search or traverse.":"在目錄上，執行意味著搜尋或遍歷。","Plan":"執行計畫","Planning":"規劃","Execution":"執行","Inclusive time × loops (ms)":"單次耗時（含子節點）× 迴圈次數（毫秒）","Estimated total cost (planner units)":"預計總成本（計劃單位）","Bars scale to the largest node. Parent and child values overlap.":"最長的長條代表數值最大的節點。父節點的值包含子節點，請勿重複加總。","est. rows":"預計行數","never executed":"從未被執行過","rows/loop":"行/循環","loops":"循環","Enter a five-field cron expression up to 512 characters long. Use minute, hour, day of month, month and weekday.":"輸入最多 512 個字元的五個欄位 cron 表達式。使用分鐘、小時、月份中的某一天、月份和工作日。","No matching calendar date. Check the day of month, month and weekday.":"沒有符合的日曆日期。檢查月份、月份和工作日。","Use octal digits such as 0750, permissions such as rwxr-x--- or a full assignment such as u=rwx,g=rx,o=.":"使用八進位數字（例如 0750）、權限（例如 rwxr-x---）或完整賦值（例如 u=rwx,g=rx,o=）。","Use s for the owner or group and t for others.":"使用 s 表示所有者或群組，使用 t 表示其他人。","Assign each class once. Use u=, g= and o= or combine classes with identical permissions.":"每班分配一次。使用 u=、g= 和 o= 或組合具有相同權限的類別。","Include all three classes. Use an empty assignment such as o= for no permissions.":"包括所有三個類別。使用空賦值（例如 o=）表示沒有權限。","Paste up to 100,000 characters at a time.":"一次最多貼上 100,000 個字元。","Paste up to 5,000 log entries at a time.":"一次最多貼上 5,000 個日誌條目。","Paste Docker json-file entries or lines from docker logs --timestamps.":"貼上 docker log --timestamps 中的 Docker json 檔案條目或行。","Use a sample of at most 100,000 characters.":"使用最多 100,000 個字元的樣本。","The formatted result is too large. Try a smaller sample.":"格式化的結果太大。嘗試較小的樣本。","Use JSON output from EXPLAIN (FORMAT JSON), without psql headers or borders.":"使用 EXPLAIN (FORMAT JSON) 的 JSON 輸出，不含 psql 標頭或邊框。","The result contains no plans.":"結果不包含任何計劃。","Use a plan with up to 500 nodes and 48 levels.":"使用最多 500 個節點和 48 個層級的計劃。","Each plan node needs a PostgreSQL \"Node Type\".":"每個 PostgreSQL 執行計畫節點都必須包含「Node Type」欄位。","Expected a \"Plans\" array of child nodes.":"子節點應放在「Plans」陣列中。","Close the block comment with */.":"用 */ 關閉區塊註解。","Close the quoted string or identifier.":"關閉帶有引號的字串或識別碼。","Close the dollar-quoted body with the same tag.":"使用相同的標籤關閉美元引用的正文。","Use a SQL statement without psql backslash commands.":"使用不含 psql 反斜線指令的 SQL 語句。","COPY data streams are not supported. Paste a standalone query.":"不支援 COPY 資料流。貼上獨立查詢。","Remove the unmatched closing parenthesis.":"刪除不符的右括號。","Use SQL with at most 64 nested parentheses.":"使用最多 64 個嵌套括號的 SQL。","Close the open parenthesis.":"關閉左括號。","Expand YAML anchors and aliases before converting.":"在轉換之前展開 YAML 錨點和別名。","Use simple string keys for YAML mappings.":"使用簡單的字串鍵進行 YAML 映射。","Quote large integers and non-finite numbers so their values stay intact.":"引用大整數和非有限數字，以便它們的值保持不變。","Line ":"線","Paste one JSON or YAML object or array.":"貼上一個 JSON 或 YAML 物件或陣列。","This document resolves differently in JSON and YAML. Quote ambiguous values.":"本文檔在 JSON 和 YAML 中的解析方式不同。引用不明確的值。","Choose JSON or YAML.":"選擇 JSON 或 YAML。"}</script><script src="/app.js?v=9d0c1d01bf7c"></script>
 <script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
-<script type="module" src="/metrics.js?v=1364cb647886"></script>
+<script type="module" src="/metrics.js?v=728eb326e78b"></script>
 </body>
 </html>

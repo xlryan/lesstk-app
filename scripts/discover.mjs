@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { categories, pricingOptions } from '../src/discover-validate.mjs';
 import { escape as e } from './messages.mjs';
-import { languageTags } from './social-copy.mjs';
+import { pngMeta } from './share-cards.mjs';
 import { language } from './discover-copy.mjs';
 import { submitBody } from './discover-submit.mjs';
 import { cardImage } from './discover-card.mjs';
@@ -163,19 +163,7 @@ export function prepareDiscover({site,apps,projects,renderLayout,writeOut}) {
     const source = p || (route===hub ? {slug:'index',name:'Discover',category:'discover'} : {slug:'submit',name:'Submit a project',category:'submit'});
     const image = (type,height) => domain+emit(`assets/discover/${lang.toLowerCase()}/${source.slug}-${type}.png`,
       cardImage({...source,lang,height}));
-    const meta = `<meta property="og:site_name" content="lesstk">
-<meta property="og:locale" content="${languageTags[lang]}">
-<meta property="og:title" content="${e(title)}">
-<meta property="og:image" content="${image('og',630)}">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${e(title)}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@${e(handle)}">
-<meta name="twitter:title" content="${e(title)}">
-<meta name="twitter:image" content="${image('x',600)}">
-<meta name="twitter:image:alt" content="${e(title)}">`;
+    const meta = pngMeta({lang,title,handle,image});
     const body = route===submit ? submitBody(lang,repo).replace('src="/discover-submit.mjs"',`src="${assets['discover-submit.mjs']}"`) :
       (p ? detail(p,projects,lang,base,t,domain,matches.get(p.slug)) : directory(projects,lang,base,t))+
       `<script type="module" src="${assets['discover.mjs']}"></script>`;

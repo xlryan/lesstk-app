@@ -11,7 +11,7 @@ function startMetrics() {
     ? route.match(/^\/discover\/([a-z0-9-]{1,60})\/$/)?.[1] : null;
   const page = product || (project && 'discover:' + project) ||
     (document.querySelector?.('meta[name="ssh-resource"]') ? 'ai-server' : null) ||
-    ({ '/': 'home', '/privacy/': 'privacy', '/support/': 'support',
+    ({ '/': 'home', '/geo/':'geo', '/privacy/': 'privacy', '/support/': 'support',
        '/discover/': 'discover', '/discover/submit/': 'discover:submit' })[route];
   if (!page) return;
   let source = entrySource();

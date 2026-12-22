@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-Hant" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEO 檢測 — lesstk</title>
+<meta name="description" content="AI 搜尋能讀懂你的網頁嗎？輸入網址，免費取得抓取規則、頁面內容與結構化資料的檢查結果和改善建議。">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/zh-hant/geo/">
+<meta property="og:description" content="AI 搜尋能讀懂你的網頁嗎？輸入網址，免費取得抓取規則、頁面內容與結構化資料的檢查結果和改善建議。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/zh-hant/geo/">
+<meta name="twitter:description" content="AI 搜尋能讀懂你的網頁嗎？輸入網址，免費取得抓取規則、頁面內容與結構化資料的檢查結果和改善建議。">
+<meta property="og:site_name" content="lesstk">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="GEO 檢測 — lesstk">
+<meta property="og:image" content="https://lesstk.app/assets/geo/zh-hant/geo-og.png?v=20e363045576">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GEO 檢測 — lesstk">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@xiaolianme">
+<meta name="twitter:title" content="GEO 檢測 — lesstk">
+<meta name="twitter:image" content="https://lesstk.app/assets/geo/zh-hant/geo-x.png?v=9b776dc7abe4">
+<meta name="twitter:image:alt" content="GEO 檢測 — lesstk">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('chatgpt.com', 'chat.openai.com') || tag === 'chatgpt') return 'chatgpt';
+  if (matches('perplexity.ai') || tag === 'perplexity') return 'perplexity';
+  if (matches('claude.ai') || tag === 'claude') return 'claude';
+  if (matches('gemini.google.com') || tag === 'gemini') return 'gemini';
+  if (matches('copilot.microsoft.com') || tag === 'copilot') return 'copilot';
+  if (matches('deepseek.com') || tag === 'deepseek') return 'deepseek';
+  if (matches('doubao.com') || tag === 'doubao') return 'doubao';
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/geo/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/geo/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/geo/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/geo/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/geo/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/geo/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/geo/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/geo/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/geo/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=5729545a091d">
+
+<link rel="stylesheet" href="/geo.css?v=04208cfa3386">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://lesstk.app/zh-hant/geo/#tool","name":"GEO 檢測","description":"AI 搜尋能讀懂你的網頁嗎？輸入網址，免費取得抓取規則、頁面內容與結構化資料的檢查結果和改善建議。","url":"https://lesstk.app/zh-hant/geo/","inLanguage":"zh-Hant","applicationCategory":"DeveloperApplication","operatingSystem":"Any","isAccessibleForFree":true,"publisher":{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/"}}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/zh-hant/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="語言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant" selected>繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/zh-hant/#apps">應用程式</a>
+      <a class="l" href="/zh-hant/discover/">探索</a>
+      <a class="l" href="/zh-hant/geo/" aria-current="page">GEO 檢測</a>
+      <a class="l" href="/zh-hant/ssh/#tools">工具</a>
+      <a class="l" href="/zh-hant/ssh/#guides">指南</a>
+      <a class="l" href="/zh-hant/#letter">關於</a>
+      <a class="btn" href="/zh-hant/discover/submit/">提交專案 <span class="arr">→</span></a>
+      <details class="mobile-nav"><summary aria-label="選單"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/zh-hant/#apps">應用程式</a>
+      <a class="l" href="/zh-hant/discover/">探索</a>
+      <a class="l" href="/zh-hant/geo/" aria-current="page">GEO 檢測</a>
+      <a class="l" href="/zh-hant/ssh/#tools">工具</a>
+      <a class="l" href="/zh-hant/ssh/#guides">指南</a>
+      <a class="l" href="/zh-hant/#letter">關於</a><a href="/zh-hant/support/">支援</a></div></details>
+    </div>
+  </div>
+</nav>
+
+<main class="container geo">
+    <header class="geo-hero">
+      <div class="geo-intro">
+        <h1>GEO 檢測<i aria-hidden="true">.</i></h1>
+        <p>AI 搜尋能讀懂你的網頁嗎？輸入網址，免費取得抓取規則、頁面內容與結構化資料的檢查結果和改善建議。</p>
+        <form id="geo-form" autocomplete="off">
+          <label for="geo-url">公開網頁網址</label>
+          <div class="geo-field">
+            <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 15l6-6M7.5 11 5 13.5a4 4 0 0 0 5.6 5.6l3-3M10.5 8l3-3a4 4 0 1 1 5.6 5.6l-2.8 2.8"/></svg>
+            <input id="geo-url" aria-describedby="geo-hint" inputmode="url" autocapitalize="off" spellcheck="false" required maxlength="2048" placeholder="https://example.com">
+            <button type="submit" class="btn big" disabled>產生報告 <span class="arr" aria-hidden="true">→</span></button>
+          </div>
+          <div class="geo-help"><button id="geo-demo" type="button" disabled>試試 lesstk.app</button><span id="geo-hint">只檢查公開的 HTTPS 頁面，自動移除參數與片段。</span></div>
+          <p id="geo-status" role="status" aria-live="polite"></p>
+          <noscript>JavaScript → 產生報告</noscript>
+        </form>
+      </div><svg class="geo-art" viewBox="0 0 400 330" aria-hidden="true" fill="none">
+  <g transform="rotate(-9 200 165)">
+    <rect x="87" y="38" width="215" height="267" rx="16" fill="var(--ink)"/>
+    <rect x="80" y="30" width="215" height="267" rx="16" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/>
+    <path d="M80 76H295" stroke="var(--ink)" stroke-width="3"/>
+    <circle cx="101" cy="52" r="5" fill="var(--signal)"/><circle cx="117" cy="52" r="5" fill="var(--ink)"/><circle cx="133" cy="52" r="5" fill="var(--ink)"/>
+    <path d="M108 105h95" stroke="var(--ink)" stroke-width="12"/>
+    <path d="M108 134h154m-154 19h145m-145 19h129m-129 19h148m-148 19h84m-84 33h68m-68 18h105" stroke="var(--ink)" stroke-opacity=".32" stroke-width="6"/>
+  </g>
+  <path d="m280 215 63 66" stroke="var(--ink)" stroke-width="35" stroke-linecap="round"/>
+  <circle cx="239" cy="168" r="81" fill="var(--ink)"/>
+  <circle cx="236" cy="162" r="80" fill="var(--signal)" stroke="var(--ink)" stroke-width="3"/>
+  <circle cx="236" cy="162" r="62" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/>
+  <path d="m204 163 21 21 42-47" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="13"/>
+  <path d="m302 78 13-20m6 39 24-11m-10 37 23-1" stroke="var(--ink)" stroke-linecap="round" stroke-width="5"/>
+</svg>
+    </header>
+    <section id="geo-result" tabindex="-1" hidden></section>
+    <div class="geo-method">
+      <section><h2>這份 GEO 報告能告訴我什麼？</h2><p>GEO（生成式引擎最佳化）協助 AI 搜尋發現並理解網頁。工具檢查指定頁面的原始 HTML、robots.txt 和一份網站地圖，不執行指令碼或遍歷全站。</p><p>每項通過計一次。檢查無法確認是否已被收錄、被 AI 引用或取得排名。</p>
+        <p class="geo-links"><a href="https://developers.openai.com/api/docs/bots" rel="noreferrer">OpenAI ↗</a>
+        <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noreferrer">Google Search ↗</a></p>
+      </section>
+      <section><h2>如何追蹤變化？</h2><p>伺服器會存取提交的公開網址。網址與報告不寫入統計資料庫。可在此瀏覽器儲存對照紀錄，再次檢查同一頁面時查看變化。請勿提交私人連結。</p></section>
+    </div>
+  </main>
+  <script id="geo-strings" type="application/json">{"name":"GEO 檢測","lead":"AI 搜尋能讀懂你的網頁嗎？輸入網址，免費取得抓取規則、頁面內容與結構化資料的檢查結果和改善建議。","url":"公開網頁網址","submit":"產生報告","example":"試試 lesstk.app","hint":"只檢查公開的 HTTPS 頁面，自動移除參數與片段。","question":"這份 GEO 報告能告訴我什麼？","scope":"GEO（生成式引擎最佳化）協助 AI 搜尋發現並理解網頁。工具檢查指定頁面的原始 HTML、robots.txt 和一份網站地圖，不執行指令碼或遍歷全站。","limitation":"每項通過計一次。檢查無法確認是否已被收錄、被 AI 引用或取得排名。","storage":"如何追蹤變化？","privacy":"伺服器會存取提交的公開網址。網址與報告不寫入統計資料庫。可在此瀏覽器儲存對照紀錄，再次檢查同一頁面時查看變化。請勿提交私人連結。","loading":"正在讀取網頁…","report":"GEO 報告","pass":"通過","warn":"建議檢查","unknown":"未確認","save":"儲存為對照","remove":"刪除對照","since":"對照紀錄","changed":"有變化","unavailable":"瀏覽器儲存空間不可用","print":"列印 / 儲存 PDF","download":"下載文字報告","noBlock":"未發現限制規則","missing":"找不到","multiple":"有多項宣告","broken":"格式異常","mapIndex":"只查到網站地圖索引","included":"已列出該網址","absent":"此檔案未列出該網址","index":"索引指令","snippet":"摘要顯示指令","heading":"主標題 H1","sections":"分節標題 H2","paragraph":"正文段落","sitemap":"網站地圖","botFix":"若希望該爬蟲讀取此頁，請調整 robots.txt 中的對應規則。","directiveFix":"檢查 robots 中繼標籤與 X-Robots-Tag 回應標頭，確認是否有意限制。","canonicalFix":"確認主要網址，只保留一條對應的 canonical 連結。","titleFix":"用一個頁面標題說明主題與網站名稱。","descriptionFix":"用一條 meta description 概括本頁內容。","langFix":"在 html 標籤上宣告頁面語言。","headingFix":"用一個明確的 H1 點出本頁主題。","sectionsFix":"長文可用 H2 依問題或主題分節。","paragraphFix":"在初始 HTML 段落中直接回答核心問題。此項以 40 個字元為參考。","schemaFix":"如適用，加入與頁面可見內容一致的 JSON-LD，檢查語法和 @type。","sitemapFix":"核對公開網站地圖是否包含該頁的標準網址。","invalid":"請輸入公開網域或 HTTPS 網址，不含登入資訊與連接埠。","denied":"robots.txt 禁止 LesstkGeoBot 讀取此頁。","unreadable":"無法讀取頁面或 robots.txt，請檢查公開存取權限後重試。","large":"檔案過大，請改用較小的頁面。","notHtml":"請輸入 HTML 網頁網址。","redirect":"請輸入重新導向後的最終 HTTPS 網址。","busy":"請一分鐘後再試。","localOnly":"本機預覽只檢查已設定的可信網域，可試用 lesstk.app。"}</script>
+  <script type="module" src="/geo.mjs?v=45782db3bc46"></script>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="語言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant" selected>繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/zh-hant/#apps">應用程式</a></li>
+        <li><a href="/zh-hant/discover/">探索</a></li>
+        <li><a href="/zh-hant/geo/">GEO 檢測</a></li>
+        <li><a href="/zh-hant/discover/submit/">提交專案</a></li>
+        <li><a href="/zh-hant/#details">設計細節</a></li>
+        <li><a href="/zh-hant/#promise">價格</a></li>
+        <li><a href="/zh-hant/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/zh-hant/ssh/">SSH 指南與工具</a></li>
+        <li><a href="/zh-hant/privacy/">隱私權</a></li>
+        <li><a href="/zh-hant/support/">支援</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上設計與開發</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=9d0c1d01bf7c"></script>
+<script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
+<script type="module" src="/metrics.js?v=728eb326e78b"></script>
+</body>
+</html>
