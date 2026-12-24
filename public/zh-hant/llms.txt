@@ -31,6 +31,8 @@
   專為 iPhone 設計的高齡寵物慢病照護與用藥日誌 · 防重複用藥鎖、靜默呼吸計時與保母網頁通行證
 - [EasyRead](https://lesstk.app/zh-hant/apps/easyread/): GitHub 預覽版 · macOS 13+ · Apple silicon · 免費開源（GPL-3.0）；自備服務商 API 金鑰 · AI 預設關閉；API 金鑰儲存在 macOS Keychain
   專為 Mac 設計的行內 AI 英文翻譯與長難句文法拆解工具 · Option+D 劃詞翻譯與子句結構解析
+- [DevSweep](https://lesstk.app/zh-hant/apps/dev-sweep/): 官網已開賣 · macOS 14+ · 19 美元買斷，最多 2 台 Mac · 在 Mac 本機分析檔案
+  清理 Mac 開發專案的建置快取 · 依專案檢查 Xcode 和 SwiftPM 快取
 
 ## 指南和工具
 
@@ -51,11 +53,11 @@
 
 ### lesstk 的 App 會上傳我的檔案、照片或伺服器資料嗎？
 
-Pick、Lesstk 影片壓縮、Paper 和 TidySense 的設計是在裝置上處理檔案與照片。Lesstk Mood 和 Quaver 可選擇透過 iCloud 同步。Lesstk SSH 直接連線至你的伺服器，預設關閉診斷資料分享。若開啟分享並使用 AI 診斷，你選擇的模型服務商可能收到主機資訊、監控指標、指令輸出，以及日誌或檔案片段。
+Pick、Lesstk 影片壓縮、Paper、TidySense 和 DevSweep 的設計是在裝置上處理檔案與照片。Lesstk Mood 和 Quaver 可選擇透過 iCloud 同步。Lesstk SSH 直接連線至你的伺服器，預設關閉診斷資料分享。若開啟分享並使用 AI 診斷，你選擇的模型服務商可能收到主機資訊、監控指標、指令輸出，以及日誌或檔案片段。
 
 ### 哪些 App 可以買斷？哪些需要訂閱？
 
-已上架的 App 都不強制訂閱。Lesstk SSH 免費版可儲存 2 台主機，Pro 可月訂、年訂或買斷。Lesstk 影片壓縮、Lesstk Mood 和 Quaver 的基本功能免費，進階功能可一次買斷，Quaver 網頁版 Pro 另購。What Happens Next? 一次購買包含全部 8 個故事。TidySense Pro 可在官網買斷。Pick 和 Paper 預計採買斷制。
+已上架的 App 都不強制訂閱。Lesstk SSH 免費版可儲存 2 台主機，Pro 可月訂、年訂或買斷。Lesstk 影片壓縮、Lesstk Mood 和 Quaver 的基本功能免費，進階功能可一次買斷，Quaver 網頁版 Pro 另購。What Happens Next? 一次購買包含全部 8 個故事。TidySense Pro 和 DevSweep Pro 皆可在各自的官網買斷。Pick 和 Paper 預計採買斷制。
 
 ### 為什麼 Lesstk SSH 在 App Store 上叫 AI Server？
 
@@ -63,4 +65,4 @@ Lesstk SSH 是 AI Server 的新名稱。App Store 上的 1.0 版仍以 AI Server
 
 ### 這些 App 支援哪些 Apple 裝置與系統版本？
 
-已在 App Store 上架的 App 都支援 iOS 17 以上的 iPhone 和 iPadOS 17 以上的 iPad。Lesstk SSH 和 Quaver 也支援 macOS 14 以上版本。Mac 版 Lesstk 影片壓縮需要 macOS 14 或更新版本，可在產品頁查看上架狀態。Quaver 可用搭載 watchOS 10 以上版本的 Apple Watch 遙控。TidySense 需要搭載 Apple 晶片並執行 macOS 15 以上版本的 Mac。Pick 和 Paper 的最低系統版本尚待確認。
+已在 App Store 上架的 App 都支援 iOS 17 以上的 iPhone 和 iPadOS 17 以上的 iPad。Lesstk SSH 和 Quaver 也支援 macOS 14 以上版本。Mac 版 Lesstk 影片壓縮需要 macOS 14 或更新版本，可在產品頁查看上架狀態。Quaver 可用搭載 watchOS 10 以上版本的 Apple Watch 遙控。DevSweep 需要 macOS 14 或更新版本。TidySense 需要搭載 Apple 晶片並執行 macOS 15 以上版本的 Mac。Pick 和 Paper 的最低系統版本尚待確認。

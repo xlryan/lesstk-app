@@ -31,6 +31,8 @@ Stand 22.12.2026. Es gilt der aktuelle Preis im App Store.
   Pflege- und Medikationstagebuch für ältere Haustiere auf dem iPhone · Doppeldosis-Schutz, stiller Atem-Timer und Betreuer-Links
 - [EasyRead](https://lesstk.app/de/apps/easyread/): Vorschau auf GitHub · macOS 13+ · Apple silicon · Kostenlos und Open Source (GPL-3.0); eigener API-Schlüssel erforderlich · KI standardmäßig aus; API-Schlüssel im macOS Keychain
   Inline-KI-Übersetzung und Grammatikanalyse für Englisch auf dem Mac · Option+D-Auswahlübersetzung und Satzanalyse
+- [DevSweep](https://lesstk.app/de/apps/dev-sweep/): Auf unserer Website erhältlich · macOS 14+ · Einmalig 19 US-Dollar für bis zu 2 Macs · Dateianalyse auf dem Mac
+  Build-Caches für die Entwicklung auf dem Mac bereinigen · Caches von Xcode und SwiftPM je Projekt prüfen
 
 ## Anleitungen und Werkzeuge
 
@@ -51,11 +53,11 @@ Stand 22.12.2026. Es gilt der aktuelle Preis im App Store.
 
 ### Laden die Apps von lesstk meine Dateien, Fotos oder Serverdaten hoch?
 
-Pick, Lesstk Video Compressor, Paper und TidySense sind für die lokale Dateiverarbeitung ausgelegt. Bei Lesstk Mood und Quaver ist die iCloud-Synchronisierung optional. Lesstk SSH verbindet sich direkt mit Ihrem Server. Die Diagnosefreigabe ist standardmäßig deaktiviert. Wenn Sie sie aktivieren und KI nutzen, kann der gewählte Anbieter Hostdaten, Messwerte, Befehlsausgaben sowie Log- oder Dateiauszüge erhalten.
+Pick, Lesstk Video Compressor, Paper, TidySense und DevSweep sind für die lokale Dateiverarbeitung ausgelegt. Bei Lesstk Mood und Quaver ist die iCloud-Synchronisierung optional. Lesstk SSH verbindet sich direkt mit Ihrem Server. Die Diagnosefreigabe ist standardmäßig deaktiviert. Wenn Sie sie aktivieren und KI nutzen, kann der gewählte Anbieter Hostdaten, Messwerte, Befehlsausgaben sowie Log- oder Dateiauszüge erhalten.
 
 ### Welche Apps gibt es zum Einmalkauf? Brauche ich ein Abo?
 
-Keine der veröffentlichten Apps erfordert ein Abo. Lesstk SSH speichert 2 Hosts kostenlos. Pro gibt es im Monats- oder Jahresabo oder als Einmalkauf. Lesstk Video Compressor, Lesstk Mood und Quaver bieten kostenlose Grundfunktionen und einmalige Upgrades. Quaver Web Pro ist separat erhältlich. Bei What Happens Next? umfasst ein Kauf alle 8 Geschichten. TidySense Pro ist als Einmalkauf auf der Produktwebsite erhältlich. Für Pick und Paper ist ein Einmalkauf geplant.
+Keine der veröffentlichten Apps erfordert ein Abo. Lesstk SSH speichert 2 Hosts kostenlos. Pro gibt es im Monats- oder Jahresabo oder als Einmalkauf. Lesstk Video Compressor, Lesstk Mood und Quaver bieten kostenlose Grundfunktionen und einmalige Upgrades. Quaver Web Pro ist separat erhältlich. Bei What Happens Next? umfasst ein Kauf alle 8 Geschichten. TidySense Pro und DevSweep Pro sind als Einmalkauf auf der jeweiligen Produktwebsite erhältlich. Für Pick und Paper ist ein Einmalkauf geplant.
 
 ### Warum heißt Lesstk SSH im App Store AI Server?
 
@@ -63,4 +65,4 @@ Lesstk SSH ist der neue Name von AI Server. Version 1.0 heißt im App Store weit
 
 ### Welche Apple-Geräte und Betriebssystemversionen werden unterstützt?
 
-Unsere Apps im App Store laufen auf dem iPhone ab iOS 17 und auf dem iPad ab iPadOS 17. Lesstk SSH und Quaver unterstützen auch macOS ab Version 14. Lesstk Video Compressor für Mac erfordert macOS 14 oder neuer. Die Verfügbarkeit steht auf der Produktseite. Quaver lässt sich mit der Apple Watch ab watchOS 10 fernsteuern. TidySense erfordert einen Mac mit Apple Chip und macOS 15 oder neuer. Für Pick und Paper stehen die Mindestversionen noch nicht fest.
+Unsere Apps im App Store laufen auf dem iPhone ab iOS 17 und auf dem iPad ab iPadOS 17. Lesstk SSH und Quaver unterstützen auch macOS ab Version 14. Lesstk Video Compressor für Mac erfordert macOS 14 oder neuer. Die Verfügbarkeit steht auf der Produktseite. Quaver lässt sich mit der Apple Watch ab watchOS 10 fernsteuern. DevSweep erfordert macOS 14 oder neuer. TidySense erfordert einen Mac mit Apple Chip und macOS 15 oder neuer. Für Pick und Paper stehen die Mindestversionen noch nicht fest.

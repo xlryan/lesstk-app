@@ -114,6 +114,11 @@ for(const id of langs.slice(1)) {
   }
   const product = slug => read(base(id)+'/apps/'+slug+'/index.html');
   assert.ok(!product('quaver').includes('watchOS 10+ remote'));
+  const devSweepUrl = 'https://devsweep.lesstk.app/' + (id.startsWith('zh-') ? 'zh/' : '');
+  for (const page of [read(base(id)+'/index.html'),product('dev-sweep')]) {
+    assert.deepEqual([...page.matchAll(/href="(https:\/\/devsweep\.lesstk\.app\/[^"]*)"/g)].map(m=>m[1]),
+      [devSweepUrl], id+' DevSweep website language');
+  }
   const video = product('squeeze');
   assert.ok(videoApp.appStoreUrl.endsWith('/id6847154504'));
   assert.ok(video.includes('href="'+videoApp.appStoreUrl+'"'));

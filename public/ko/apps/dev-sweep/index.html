@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ko" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevSweep — Mac용 개발자 도구 | lesstk</title>
+<meta name="description" content="프로젝트별 저장 공간 사용량을 확인하세요. 다시 생성할 수 있는 캐시는 미리 보고 이전 배포본은 따로 검토할 수 있습니다.">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/ko/apps/dev-sweep/">
+<meta property="og:description" content="프로젝트별 저장 공간 사용량을 확인하세요. 다시 생성할 수 있는 캐시는 미리 보고 이전 배포본은 따로 검토할 수 있습니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/ko/apps/dev-sweep/">
+<meta name="twitter:description" content="프로젝트별 저장 공간 사용량을 확인하세요. 다시 생성할 수 있는 캐시는 미리 보고 이전 배포본은 따로 검토할 수 있습니다.">
+<meta property="og:site_name" content="lesstk">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="DevSweep — 빌드 캐시를 정리하고 배포본은 보관하세요">
+<meta property="og:image" content="https://lesstk.app/assets/posters/ko/dev-sweep-og.jpg?v=f28366b3fc95">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="lesstk — iPhone, iPad, Mac을 위한 독립 개발 앱">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@xiaolianme">
+<meta name="twitter:title" content="DevSweep — 빌드 캐시를 정리하고 배포본은 보관하세요">
+<meta name="twitter:image" content="https://lesstk.app/assets/share/ko/dev-sweep.jpg?v=b68896f8283f">
+<meta name="twitter:image:alt" content="lesstk — 말은 줄이고. 도구에 집중합니다.">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('chatgpt.com', 'chat.openai.com') || tag === 'chatgpt') return 'chatgpt';
+  if (matches('perplexity.ai') || tag === 'perplexity') return 'perplexity';
+  if (matches('claude.ai') || tag === 'claude') return 'claude';
+  if (matches('gemini.google.com') || tag === 'gemini') return 'gemini';
+  if (matches('copilot.microsoft.com') || tag === 'copilot') return 'copilot';
+  if (matches('deepseek.com') || tag === 'deepseek') return 'deepseek';
+  if (matches('doubao.com') || tag === 'doubao') return 'doubao';
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/apps/dev-sweep/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/apps/dev-sweep/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/apps/dev-sweep/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/apps/dev-sweep/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/apps/dev-sweep/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/apps/dev-sweep/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/apps/dev-sweep/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/apps/dev-sweep/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/apps/dev-sweep/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=35990b004a62">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/ko/","description":"lesstk는 iPhone, iPad 및 Mac용 네이티브 앱을 만드는 독립 스튜디오입니다. 각 앱에서 어떤 데이터가 기기에 남는지, 어떤 기능에 온라인 서비스가 필요한지 안내합니다.","email":"hello@lesstk.app","sameAs":["https://x.com/xiaolianme","https://bsky.app/profile/lesstk.bsky.social"]},{"@type":"SoftwareApplication","@id":"https://lesstk.app/apps/dev-sweep/#software","name":"DevSweep","url":"https://lesstk.app/ko/apps/dev-sweep/","headline":"Mac 개발자를 위한 빌드 캐시 정리","description":"DevSweep은 ModelVault의 새 이름입니다. 먼저 읽기 전용으로 스캔합니다. 로컬 Git 프로젝트를 선택하고 경로와 크기, 다음 빌드에서 다시 생성할 항목을 확인하세요.","operatingSystem":["macOS 14+"],"applicationCategory":"DeveloperApplication","featureList":["프로젝트별로 Xcode 및 SwiftPM 캐시 검토","Mac에서 파일 분석"],"creativeWorkStatus":"공식 웹사이트에서 판매 중","publisher":{"@id":"https://lesstk.app/#organization"}},{"@type":"FAQPage","@id":"https://lesstk.app/ko/apps/dev-sweep/#faq","url":"https://lesstk.app/ko/apps/dev-sweep/#faq","inLanguage":"ko","about":{"@id":"https://lesstk.app/apps/dev-sweep/#software"},"mainEntity":[{"@type":"Question","name":"ModelVault를 구매했는데 DevSweep도 사야 하나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 기존 라이선스가 계속 유효합니다. 두 앱이 기록을 공유하므로 DevSweep을 열기 전에 ModelVault를 종료하세요."}},{"@type":"Question","name":"삭제한 항목은 모두 복원할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"휴지통에 남아 있는 복원 가능 파일은 되돌릴 수 있습니다. Apple 시뮬레이터나 런타임을 제거하면 되돌릴 수 없습니다."}}]}]}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/ko/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="언어"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko" selected>한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/ko/#apps" aria-current="page">앱</a>
+      <a class="l" href="/ko/discover/">둘러보기</a>
+      <a class="l" href="/ko/geo/">GEO 검사</a>
+      <a class="l" href="/ko/ssh/#tools">도구</a>
+      <a class="l" href="/ko/ssh/#guides">가이드</a>
+      <a class="l" href="/ko/#letter">소개</a>
+      <a class="btn" href="/ko/discover/submit/">프로젝트 등록 <span class="arr">→</span></a>
+      <details class="mobile-nav"><summary aria-label="메뉴"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/ko/#apps" aria-current="page">앱</a>
+      <a class="l" href="/ko/discover/">둘러보기</a>
+      <a class="l" href="/ko/geo/">GEO 검사</a>
+      <a class="l" href="/ko/ssh/#tools">도구</a>
+      <a class="l" href="/ko/ssh/#guides">가이드</a>
+      <a class="l" href="/ko/#letter">소개</a><a href="/ko/support/">지원</a></div></details>
+    </div>
+  </div>
+</nav>
+
+<header class="sub-hero">
+  <div class="container">
+    <div class="breadcrumb mono">
+      <a href="/ko/">lesstk</a><span>/</span><a href="/ko/#apps">앱</a><span>/</span><span>DevSweep</span>
+    </div>
+    <div class="sub-head">
+      <div>
+        <span class="status-pill released mono">공식 웹사이트에서 판매 중</span>
+        <div class="sub-title-row">
+          <div class="icon img-icon"><img src="/assets/dev-sweep/icon.png" alt="DevSweep 아이콘"></div>
+          <h1>DevSweep</h1>
+        </div>
+        <p class="sub-lede">빌드 캐시를 정리하고 배포본은 보관하세요.</p>
+        <p class="sub-summary">DevSweep은 ModelVault의 새 이름입니다. 먼저 읽기 전용으로 스캔합니다. 로컬 Git 프로젝트를 선택하고 경로와 크기, 다음 빌드에서 다시 생성할 항목을 확인하세요.</p>
+        <div class="app-actions" style="margin-top:28px">
+          <a class="btn big" href="https://devsweep.lesstk.app/">DevSweep 웹사이트를 방문하세요 <span class="arr">→</span></a>
+          <a class="link" href="/ko/privacy/#dev-sweep">개인정보 보호 및 데이터 처리</a>
+        </div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-row"><span>카테고리</span><b>Mac용 개발자 도구</b></div>
+        <div class="meta-row"><span>플랫폼</span><b>macOS 14+</b></div>
+        <div class="meta-row"><span>언어</span><b>영어, 중국어(간체)</b></div>
+        <div class="meta-row"><span>가격</span><b>한 번에 한 프로젝트를 무료로 정리할 수 있습니다. DevSweep Pro는 US$19에 한 번 구매하면 직접 관리하는 Mac 최대 두 대에서 사용할 수 있습니다.</b></div>
+        <div class="meta-row"><span>하이라이트</span><b>한 번의 결제 · 구매한 버전 유지</b></div>
+      </div>
+    </div>
+
+    <div class="stage" style="margin-top:56px;padding:0">
+      <div class="generic-card">
+    <span class="kicker mono">Mac용 개발자 도구 · macOS 14+</span>
+    <blockquote>프로젝트별 저장 공간 사용량을 확인하세요. 다시 생성할 수 있는 캐시는 미리 보고 이전 배포본은 따로 검토할 수 있습니다.</blockquote>
+    <ul><li>프로젝트, 도구 또는 경로로 검색하세요. </li><li>사용 중인 파일을 건너뛴 이유를 확인하세요. </li><li>선택한 캐시를 휴지통으로 옮기기 전에 미리 보세요. </li></ul>
+  </div>
+      <div class="caption mono">
+        <span>DevSweep 기능 미리보기</span>
+        <span>공식 웹사이트에서 판매 중</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="sub-sec">
+      <div class="container">
+        <h2>기능 <span class="serif">및 구조</span></h2>
+        <div class="cap-grid">
+          <div class="cap-card">
+                <h3>이전 빌드는 따로 검토</h3>
+                <ul><li>캐시를 모두 선택해도 배포 패키지는 제외됩니다. 다른 디스크에 빌드를 보관하고 사본을 검증한 뒤 원본을 휴지통으로 옮길 수 있습니다.</li></ul>
+              </div>
+          <div class="cap-card">
+                <h3>여러 프로젝트를 한꺼번에 정리</h3>
+                <ul><li>Pro에서는 프로젝트 일괄 정리, 장기 저장 공간 사용 추이 확인 및 로컬 모델 관리가 가능합니다.</li></ul>
+              </div>
+        </div>
+      </div>
+    </section>
+
+<section class="sub-sec">
+  <div class="container">
+    <div class="info-grid">
+      <div class="info-box">
+        <h2>개인 정보 보호 및 로컬 보안</h2>
+        <p>DevSweep은 Mac에서 스캔합니다. 소스 코드, 프로젝트 경로, 모델 가중치, 스캔 결과를 lesstk로 보내지 않습니다.</p>
+        <ul><li>로컬 복구 기록에는 경로와 파일 식별자가 포함됩니다. 보관 위치로 네트워크 공유 폴더를 선택하면 해당 폴더에 사본이 저장됩니다.</li><li>Dodo Payments가 브라우저에서 결제를 처리합니다. 활성화 페이지는 제품 이름, 라이선스 키와 무작위로 생성한 설치 ID를 받습니다. Mac 앱은 서명된 라이선스를 기기에서 확인합니다.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="sub-sec" style="border-bottom:0">
+      <div class="container">
+        <h2>자주 묻는 질문 <span class="serif">및 지원</span></h2>
+        <div class="faq-list">
+    <div class="faq-item"><h3>ModelVault를 구매했는데 DevSweep도 사야 하나요?</h3><p>아니요. 기존 라이선스가 계속 유효합니다. 두 앱이 기록을 공유하므로 DevSweep을 열기 전에 ModelVault를 종료하세요.</p></div>
+    <div class="faq-item"><h3>삭제한 항목은 모두 복원할 수 있나요?</h3><p>휴지통에 남아 있는 복원 가능 파일은 되돌릴 수 있습니다. Apple 시뮬레이터나 런타임을 제거하면 되돌릴 수 없습니다.</p></div>
+  </div>
+        <div style="margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+          <a class="btn" href="mailto:hello@lesstk.app?subject=DevSweep%20support">이메일 지원 <span class="arr">→</span></a>
+          <a class="link" href="/ko/privacy/#dev-sweep">개인 정보 보호 정책</a>
+          <a class="link" href="/ko/#apps">모든 앱으로 돌아가기</a>
+        </div>
+      </div>
+    </section>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="언어"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko" selected>한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/ko/#apps">앱</a></li>
+        <li><a href="/ko/discover/">둘러보기</a></li>
+        <li><a href="/ko/geo/">GEO 검사</a></li>
+        <li><a href="/ko/discover/submit/">프로젝트 등록</a></li>
+        <li><a href="/ko/#details">세부 정보</a></li>
+        <li><a href="/ko/#promise">가격</a></li>
+        <li><a href="/ko/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/ko/ssh/">SSH 가이드 및 도구</a></li>
+        <li><a href="/ko/privacy/">개인정보 보호</a></li>
+        <li><a href="/ko/support/">지원</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Mac에서 디자인하고 개발했습니다</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=9d0c1d01bf7c"></script>
+<script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
+<script type="module" src="/metrics.js?v=728eb326e78b"></script>
+</body>
+</html>

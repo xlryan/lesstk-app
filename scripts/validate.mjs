@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import { regions } from '../src/storefront.mjs';
+import { locales } from './messages.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -122,6 +123,13 @@ export function validateAll() {
       };
       assert(isNonEmptyString(app.productUrl) && (productSite.test(app.productUrl) || externalSites[app.slug] === app.productUrl),
         `${rel}: productUrl must be a verified HTTPS product homepage`, errors);
+    }
+    if (app.productLocales !== undefined) {
+      const map = app.productLocales;
+      assert(typeof app.productUrl === 'string' && app.productUrl.endsWith('/') && map && typeof map === 'object' && !Array.isArray(map)
+        && Object.entries(map).every(([lang, segment]) => Object.hasOwn(locales, lang) && lang !== 'en'
+          && typeof segment === 'string' && /^[a-z]{2,3}(?:-[a-z0-9]+)*$/.test(segment)),
+        `${rel}: productLocales requires a product homepage and a single directory per locale`, errors);
     }
     if (app.practiceUrl !== undefined) {
       assert(app.slug === 'quaver' && app.practiceUrl === 'https://lesstk.com/en',

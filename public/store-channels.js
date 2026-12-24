@@ -78,5 +78,13 @@ export default new Map([
       "appStoreUrl": false,
       "appStoreUrlCN": false
     }
+  ],
+  [
+    "dev-sweep",
+    {
+      "status": "in_development",
+      "appStoreUrl": false,
+      "appStoreUrlCN": false
+    }
   ]
 ]);

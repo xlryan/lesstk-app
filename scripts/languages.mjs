@@ -48,7 +48,9 @@ export function buildLanguages(root, site, apps, urls, socialCard, discovery, ge
         // Only rewrite the exact page URL, never an asset or a longer URL on the same host.
         .replaceAll(JSON.stringify(domain+route), JSON.stringify(localized))
         .replace(/<a ([^>]*?)href="\/(?!\/|assets\/)/g,(_,attrs)=>`<a ${attrs}href="${base}/`);
-      for (const {preview} of apps) {
+      for (const {preview, productUrl, productLocales} of apps) {
+        const segment = productLocales?.[id];
+        if (segment) html = html.replaceAll(`href="${productUrl}"`, `href="${productUrl}${segment}/"`);
         for (const image of [preview, preview.companion]) {
           const src = image?.localizedSrc?.[id];
           if (src) html = html.replaceAll(`src="${image.src}"`, `src="${src}"`);

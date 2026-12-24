@@ -31,6 +31,8 @@ Precios consultados el 22 dic 2026. Consulta el precio actual en el App Store.
   Diario de medicación y cuidados para mascotas mayores en iPhone · Control de dosis, temporizador silencioso y pases web
 - [EasyRead](https://lesstk.app/es/apps/easyread/): Vista previa en GitHub · macOS 13+ · Apple silicon · Gratis y de código abierto (GPL-3.0); usa tu propia clave API · IA desactivada por defecto; claves API en macOS Keychain
   Traducción de inglés con IA y análisis gramatical en línea para Mac · Traducción y análisis de cláusulas con Option+D
+- [DevSweep](https://lesstk.app/es/apps/dev-sweep/): Disponible en nuestra web · macOS 14+ · Pago único de 19 USD para hasta 2 Mac · Análisis local en el Mac
+  Limpieza de cachés de compilación para desarrolladores de Mac · Revisa las cachés de Xcode y SwiftPM por proyecto
 
 ## Guías y herramientas
 
@@ -51,11 +53,11 @@ Precios consultados el 22 dic 2026. Consulta el precio actual en el App Store.
 
 ### ¿Las apps de lesstk suben mis archivos, fotos o datos del servidor?
 
-Pick, Lesstk Video Compressor, Paper y TidySense están diseñadas para procesar archivos en tu dispositivo. Lesstk Mood y Quaver ofrecen sincronización opcional con iCloud. Lesstk SSH se conecta directamente a tu servidor. El envío de diagnósticos está desactivado de forma predeterminada. Si lo activas y usas la IA, el proveedor que elijas puede recibir datos del servidor, métricas, resultados de comandos y fragmentos de registros o archivos.
+Pick, Lesstk Video Compressor, Paper, TidySense y DevSweep están diseñadas para procesar archivos en tu dispositivo. Lesstk Mood y Quaver ofrecen sincronización opcional con iCloud. Lesstk SSH se conecta directamente a tu servidor. El envío de diagnósticos está desactivado de forma predeterminada. Si lo activas y usas la IA, el proveedor que elijas puede recibir datos del servidor, métricas, resultados de comandos y fragmentos de registros o archivos.
 
 ### ¿Qué apps son de pago único? ¿Necesito una suscripción?
 
-Ninguna de las apps publicadas exige suscripción. Lesstk SSH permite guardar 2 servidores gratis. Pro ofrece pago mensual, anual o único. Lesstk Video Compressor, Lesstk Mood y Quaver tienen funciones gratuitas y mejoras de pago único. Quaver Web Pro se vende aparte. Una compra de What Happens Next? incluye los 8 cuentos. TidySense Pro se compra en su web con un pago único. Para Pick y Paper se prevé un pago único.
+Ninguna de las apps publicadas exige suscripción. Lesstk SSH permite guardar 2 servidores gratis. Pro ofrece pago mensual, anual o único. Lesstk Video Compressor, Lesstk Mood y Quaver tienen funciones gratuitas y mejoras de pago único. Quaver Web Pro se vende aparte. Una compra de What Happens Next? incluye los 8 cuentos. TidySense Pro y DevSweep Pro se compran con un pago único en sus respectivas webs. Para Pick y Paper se prevé un pago único.
 
 ### ¿Por qué Lesstk SSH aparece como AI Server en el App Store?
 
@@ -63,4 +65,4 @@ Lesstk SSH es el nuevo nombre de AI Server. La versión 1.0 sigue figurando como
 
 ### ¿Qué dispositivos Apple y versiones del sistema son compatibles?
 
-Nuestras apps del App Store funcionan en iPhone con iOS 17 o posterior y en iPad con iPadOS 17 o posterior. Lesstk SSH y Quaver también admiten macOS 14 o posterior. Lesstk Video Compressor para Mac requiere macOS 14 o posterior. Consulta su disponibilidad en la página del producto. Puedes controlar Quaver desde un Apple Watch con watchOS 10 o posterior. TidySense requiere un Mac con chip de Apple y macOS 15 o posterior. Las versiones mínimas de Pick y Paper están por confirmar.
+Nuestras apps del App Store funcionan en iPhone con iOS 17 o posterior y en iPad con iPadOS 17 o posterior. Lesstk SSH y Quaver también admiten macOS 14 o posterior. Lesstk Video Compressor para Mac requiere macOS 14 o posterior. Consulta su disponibilidad en la página del producto. Puedes controlar Quaver desde un Apple Watch con watchOS 10 o posterior. DevSweep requiere macOS 14 o posterior. TidySense requiere un Mac con chip de Apple y macOS 15 o posterior. Las versiones mínimas de Pick y Paper están por confirmar.

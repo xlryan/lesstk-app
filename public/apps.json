@@ -216,6 +216,20 @@
       "url": "https://lesstk.app/apps/easyread/",
       "appStoreUrl": null,
       "productUrl": "https://github.com/RickyW0529/EasyRead"
+    },
+    {
+      "slug": "dev-sweep",
+      "name": "DevSweep",
+      "category": "Developer tools for Mac",
+      "status": "in_development",
+      "statusLabel": "Available on our website",
+      "platforms": [
+        "macOS 14+"
+      ],
+      "url": "https://lesstk.app/apps/dev-sweep/",
+      "appStoreUrl": null,
+      "productUrl": "https://devsweep.lesstk.app/",
+      "websiteAvailable": true
     }
   ]
 }

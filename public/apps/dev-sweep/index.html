@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevSweep: Developer tools for Mac — lesstk</title>
+<meta name="description" content="Check how much space each project uses. Preview caches you can rebuild and review old releases separately.">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/apps/dev-sweep/">
+<meta property="og:description" content="Check how much space each project uses. Preview caches you can rebuild and review old releases separately.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/apps/dev-sweep/">
+<meta name="twitter:description" content="Check how much space each project uses. Preview caches you can rebuild and review old releases separately.">
+<meta property="og:site_name" content="lesstk">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="DevSweep — Clear build caches and keep your releases">
+<meta property="og:image" content="https://lesstk.app/assets/posters/en/dev-sweep-og.jpg?v=cb34fba46518">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="lesstk — Independent apps for iPhone, iPad and Mac">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@xiaolianme">
+<meta name="twitter:title" content="DevSweep — Clear build caches and keep your releases">
+<meta name="twitter:image" content="https://lesstk.app/assets/share/en/dev-sweep.jpg?v=9c21862ba830">
+<meta name="twitter:image:alt" content="lesstk — Less talk. Just tools.">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('chatgpt.com', 'chat.openai.com') || tag === 'chatgpt') return 'chatgpt';
+  if (matches('perplexity.ai') || tag === 'perplexity') return 'perplexity';
+  if (matches('claude.ai') || tag === 'claude') return 'claude';
+  if (matches('gemini.google.com') || tag === 'gemini') return 'gemini';
+  if (matches('copilot.microsoft.com') || tag === 'copilot') return 'copilot';
+  if (matches('deepseek.com') || tag === 'deepseek') return 'deepseek';
+  if (matches('doubao.com') || tag === 'doubao') return 'doubao';
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/apps/dev-sweep/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/apps/dev-sweep/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/apps/dev-sweep/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/apps/dev-sweep/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/apps/dev-sweep/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/apps/dev-sweep/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/apps/dev-sweep/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/apps/dev-sweep/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/apps/dev-sweep/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=35990b004a62">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/","description":"lesstk is an independent studio making native apps for iPhone, iPad and Mac. Each app explains what stays on your device and which features use online services.","email":"hello@lesstk.app","sameAs":["https://x.com/xiaolianme","https://bsky.app/profile/lesstk.bsky.social"]},{"@type":"SoftwareApplication","@id":"https://lesstk.app/apps/dev-sweep/#software","name":"DevSweep","url":"https://lesstk.app/apps/dev-sweep/","headline":"Build cache cleanup for Mac developers","description":"DevSweep, formerly ModelVault, starts with a read-only scan. Choose a local Git project and check paths, sizes and what the next build will need to recreate.","operatingSystem":["macOS 14+"],"applicationCategory":"DeveloperApplication","featureList":["Review Xcode and SwiftPM caches by project","Files analyzed on your Mac"],"creativeWorkStatus":"Available on our website","publisher":{"@id":"https://lesstk.app/#organization"}},{"@type":"FAQPage","@id":"https://lesstk.app/apps/dev-sweep/#faq","url":"https://lesstk.app/apps/dev-sweep/#faq","inLanguage":"en","about":{"@id":"https://lesstk.app/apps/dev-sweep/#software"},"mainEntity":[{"@type":"Question","name":"Do I need to buy DevSweep if I own ModelVault?","acceptedAnswer":{"@type":"Answer","text":"No. Your ModelVault license still works. Quit ModelVault before opening DevSweep so only one app uses the shared history."}},{"@type":"Question","name":"Can I restore everything I remove?","acceptedAnswer":{"@type":"Answer","text":"You can restore eligible files while they remain in the Trash. Removing Apple simulators or runtimes is permanent."}}]}]}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Language"><option lang="en" value="en" selected>English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/#apps" aria-current="page">Apps</a>
+      <a class="l" href="/discover/">Discover</a>
+      <a class="l" href="/geo/">GEO checker</a>
+      <a class="l" href="/ssh/#tools">Tools</a>
+      <a class="l" href="/ssh/#guides">Guides</a>
+      <a class="l" href="/#letter">About</a>
+      <a class="btn" href="/discover/submit/">Submit a project <span class="arr">→</span></a>
+      <details class="mobile-nav"><summary aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/#apps" aria-current="page">Apps</a>
+      <a class="l" href="/discover/">Discover</a>
+      <a class="l" href="/geo/">GEO checker</a>
+      <a class="l" href="/ssh/#tools">Tools</a>
+      <a class="l" href="/ssh/#guides">Guides</a>
+      <a class="l" href="/#letter">About</a><a href="/support/">Support</a></div></details>
+    </div>
+  </div>
+</nav>
+
+<header class="sub-hero">
+  <div class="container">
+    <div class="breadcrumb mono">
+      <a href="/">lesstk</a><span>/</span><a href="/#apps">Apps</a><span>/</span><span>DevSweep</span>
+    </div>
+    <div class="sub-head">
+      <div>
+        <span class="status-pill released mono">Available on our website</span>
+        <div class="sub-title-row">
+          <div class="icon img-icon"><img src="/assets/dev-sweep/icon.png" alt="DevSweep icon"></div>
+          <h1>DevSweep</h1>
+        </div>
+        <p class="sub-lede">Clear the build cache. Keep the release.</p>
+        <p class="sub-summary">DevSweep, formerly ModelVault, starts with a read-only scan. Choose a local Git project and check paths, sizes and what the next build will need to recreate.</p>
+        <div class="app-actions" style="margin-top:28px">
+          <a class="btn big" href="https://devsweep.lesstk.app/">Visit the DevSweep website <span class="arr">→</span></a>
+          <a class="link" href="/privacy/#dev-sweep">Privacy &amp; data handling</a>
+        </div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-row"><span>Category</span><b>Developer tools for Mac</b></div>
+        <div class="meta-row"><span>Platforms</span><b>macOS 14+</b></div>
+        <div class="meta-row"><span>Languages</span><b>English, 简体中文</b></div>
+        <div class="meta-row"><span>Pricing</span><b>Clean one project at a time for free. Pay US$19 once for DevSweep Pro on up to two Macs you control.</b></div>
+        <div class="meta-row"><span>Highlights</span><b>One payment · Keep the version you buy</b></div>
+      </div>
+    </div>
+
+    <div class="stage" style="margin-top:56px;padding:0">
+      <div class="generic-card">
+    <span class="kicker mono">Developer tools for Mac · macOS 14+</span>
+    <blockquote>Check how much space each project uses. Preview caches you can rebuild and review old releases separately.</blockquote>
+    <ul><li>Search by project, tool or path. </li><li>See why a file in use was skipped. </li><li>Preview selected caches before moving them to the Trash. </li></ul>
+  </div>
+      <div class="caption mono">
+        <span>DevSweep features</span>
+        <span>Available on our website</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="sub-sec">
+      <div class="container">
+        <h2>Capabilities <span class="serif">&amp; architecture.</span></h2>
+        <div class="cap-grid">
+          <div class="cap-card">
+                <h3>Review old builds separately</h3>
+                <ul><li>Selecting all caches leaves release packages out. You can archive a build to another disk and verify the copy before moving the original to the Trash.</li></ul>
+              </div>
+          <div class="cap-card">
+                <h3>When you have several projects</h3>
+                <ul><li>Pro adds batch cleanup across projects, long-term storage trends and local model management.</li></ul>
+              </div>
+        </div>
+      </div>
+    </section>
+
+<section class="sub-sec">
+  <div class="container">
+    <div class="info-grid">
+      <div class="info-box">
+        <h2>Privacy &amp; local security</h2>
+        <p>DevSweep scans locally. It does not send source code, project paths, model weights or scan results to lesstk.</p>
+        <ul><li>Local recovery records include paths and file identifiers. If you choose a network share for an archive, the copy goes to that share.</li><li>Dodo Payments handles checkout in your browser. The activation page receives the product name, license key and a random installation ID. The Mac app checks the signed license locally.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="sub-sec" style="border-bottom:0">
+      <div class="container">
+        <h2>Questions <span class="serif">&amp; support.</span></h2>
+        <div class="faq-list">
+    <div class="faq-item"><h3>Do I need to buy DevSweep if I own ModelVault?</h3><p>No. Your ModelVault license still works. Quit ModelVault before opening DevSweep so only one app uses the shared history.</p></div>
+    <div class="faq-item"><h3>Can I restore everything I remove?</h3><p>You can restore eligible files while they remain in the Trash. Removing Apple simulators or runtimes is permanent.</p></div>
+  </div>
+        <div style="margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+          <a class="btn" href="mailto:hello@lesstk.app?subject=DevSweep%20support">Email support <span class="arr">→</span></a>
+          <a class="link" href="/privacy/#dev-sweep">Privacy policy</a>
+          <a class="link" href="/#apps">Back to all apps</a>
+        </div>
+      </div>
+    </section>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Language"><option lang="en" value="en" selected>English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/#apps">Apps</a></li>
+        <li><a href="/discover/">Discover</a></li>
+        <li><a href="/geo/">GEO checker</a></li>
+        <li><a href="/discover/submit/">Submit a project</a></li>
+        <li><a href="/#details">Details</a></li>
+        <li><a href="/#promise">Pricing</a></li>
+        <li><a href="/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/ssh/">SSH guides &amp; tools</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/support/">Support</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Designed and built on a Mac</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=9d0c1d01bf7c"></script>
+<script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
+<script type="module" src="/metrics.js?v=728eb326e78b"></script>
+</body>
+</html>

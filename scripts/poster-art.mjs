@@ -61,7 +61,7 @@ function subject(key,a) {
     case 'privacy':return path('M240 47L402 112V220Q396 353 240 435Q84 353 78 220V112Z',a)+line('M157 232L217 292 330 171',paper,29);
     case 'support':return dot(240,221,171,a)+path('M110 279L78 432 226 371Z',a)+repeat(3,i=>dot(161+i*79,220,21,paper));
     default: {
-      const sample={cron:'*/15',json:'{ }',docker:'stdout',sql:'SELECT',explain:'EXPLAIN',chmod:'0755','docker-logs-mac':'logs','homelab-monitoring':'~/', 'linux-server-monitor':'/proc','postgres-lock-wait':'LOCK','redis-client-mac':'Redis','ssh-client-mac':'ssh','ssh-without-subscription':'$0','termius-alternative':'SSH',ssh:'>_'}[key];
+      const sample={'dev-sweep':'build/',cron:'*/15',json:'{ }',docker:'stdout',sql:'SELECT',explain:'EXPLAIN',chmod:'0755','docker-logs-mac':'logs','homelab-monitoring':'~/', 'linux-server-monitor':'/proc','postgres-lock-wait':'LOCK','redis-client-mac':'Redis','ssh-client-mac':'ssh','ssh-without-subscription':'$0','termius-alternative':'SSH',ssh:'>_'}[key];
       return tilt(-6,rect(52,88,377,305,27,ink)+repeat(3,i=>dot(88+i*26,122,8,[orange,gold,'#8fe6c4'][i]))+mark(sample,83,257,Math.min(115,493/sample.length),'#a2ead7')+repeat(3,i=>rect(89,294+i*20,[210,278,136][i],7,2,'#52737a')));
     }
   }

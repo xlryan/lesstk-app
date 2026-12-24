@@ -31,6 +31,8 @@ Prix relevés le 22 déc. 2026. Consultez l’App Store pour connaître le tarif
   Journal de soins chroniques et médicaments pour animaux seniors sur iPhone · Garde-fou de dose, minuteur silencieux et pass web
 - [EasyRead](https://lesstk.app/fr/apps/easyread/): Aperçu sur GitHub · macOS 13+ · Apple silicon · Gratuit et open source (GPL-3.0) ; apportez votre propre clé API · IA désactivée par défaut ; clés API stockées dans macOS Keychain
   Traduction anglaise IA en ligne et analyse grammaticale pour Mac · Traduction et analyse de clauses via Option+D
+- [DevSweep](https://lesstk.app/fr/apps/dev-sweep/): Disponible sur notre site · macOS 14+ · Paiement unique de 19 $ US pour 2 Mac maximum · Analyse locale sur Mac
+  Nettoyage du cache de compilation pour les développeurs sur Mac · Vérifiez les caches Xcode et SwiftPM par projet
 
 ## Guides et outils
 
@@ -51,11 +53,11 @@ Prix relevés le 22 déc. 2026. Consultez l’App Store pour connaître le tarif
 
 ### Les apps lesstk envoient-elles mes fichiers, mes photos ou les données de mon serveur en ligne ?
 
-Pick, Lesstk Video Compressor, Paper et TidySense sont conçues pour traiter les fichiers sur votre appareil. Lesstk Mood et Quaver proposent la synchronisation iCloud en option. Lesstk SSH se connecte directement au serveur. Le partage des diagnostics est désactivé par défaut. Si vous l’activez et utilisez l’IA, le prestataire choisi peut recevoir des informations sur l’hôte, des mesures, des résultats de commandes et des extraits de journaux ou de fichiers.
+Pick, Lesstk Video Compressor, Paper, TidySense et DevSweep sont conçues pour traiter les fichiers sur votre appareil. Lesstk Mood et Quaver proposent la synchronisation iCloud en option. Lesstk SSH se connecte directement au serveur. Le partage des diagnostics est désactivé par défaut. Si vous l’activez et utilisez l’IA, le prestataire choisi peut recevoir des informations sur l’hôte, des mesures, des résultats de commandes et des extraits de journaux ou de fichiers.
 
 ### Quelles apps peut-on acheter en une fois ? Un abonnement est-il nécessaire ?
 
-Aucune des apps disponibles n’impose d’abonnement. Lesstk SSH permet d’enregistrer 2 hôtes gratuitement. Pro est disponible au mois, à l’année ou à vie. Lesstk Video Compressor, Lesstk Mood et Quaver ont des fonctions gratuites et des options payantes à acheter une fois. Quaver Web Pro est vendu séparément. Un achat de What Happens Next? inclut les 8 histoires. TidySense Pro est proposé en achat unique sur son site. Un achat unique est prévu pour Pick et Paper.
+Aucune des apps disponibles n’impose d’abonnement. Lesstk SSH permet d’enregistrer 2 hôtes gratuitement. Pro est disponible au mois, à l’année ou à vie. Lesstk Video Compressor, Lesstk Mood et Quaver ont des fonctions gratuites et des options payantes à acheter une fois. Quaver Web Pro est vendu séparément. Un achat de What Happens Next? inclut les 8 histoires. TidySense Pro et DevSweep Pro sont proposés en achat unique sur leurs sites respectifs. Un achat unique est prévu pour Pick et Paper.
 
 ### Pourquoi Lesstk SSH s’appelle-t-elle AI Server sur l’App Store ?
 
@@ -63,4 +65,4 @@ Lesstk SSH est le nouveau nom d’AI Server. La version 1.0 figure encore sous l
 
 ### Quels appareils Apple et quelles versions du système sont compatibles ?
 
-Nos apps sur l’App Store fonctionnent sur iPhone dès iOS 17 et sur iPad dès iPadOS 17. Lesstk SSH et Quaver prennent aussi en charge macOS 14 et les versions ultérieures. Lesstk Video Compressor pour Mac nécessite macOS 14 ou une version ultérieure. Consultez la page du produit pour connaître sa disponibilité. L’Apple Watch peut piloter Quaver dès watchOS 10. TidySense nécessite un Mac à puce Apple sous macOS 15 ou ultérieur. Les versions minimales pour Pick et Paper restent à confirmer.
+Nos apps sur l’App Store fonctionnent sur iPhone dès iOS 17 et sur iPad dès iPadOS 17. Lesstk SSH et Quaver prennent aussi en charge macOS 14 et les versions ultérieures. Lesstk Video Compressor pour Mac nécessite macOS 14 ou une version ultérieure. Consultez la page du produit pour connaître sa disponibilité. L’Apple Watch peut piloter Quaver dès watchOS 10. DevSweep nécessite macOS 14 ou ultérieur. TidySense nécessite un Mac à puce Apple sous macOS 15 ou ultérieur. Les versions minimales pour Pick et Paper restent à confirmer.

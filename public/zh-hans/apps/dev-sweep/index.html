@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-Hans" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevSweep — Mac 开发者工具 | lesstk</title>
+<meta name="description" content="看看每个项目用了多少空间。先预览可以重建的缓存，再单独核对旧版本发布包。">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/zh-hans/apps/dev-sweep/">
+<meta property="og:description" content="看看每个项目用了多少空间。先预览可以重建的缓存，再单独核对旧版本发布包。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/zh-hans/apps/dev-sweep/">
+<meta name="twitter:description" content="看看每个项目用了多少空间。先预览可以重建的缓存，再单独核对旧版本发布包。">
+<meta property="og:site_name" content="lesstk">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="DevSweep — 清理构建缓存，保留发布包">
+<meta property="og:image" content="https://lesstk.app/assets/posters/zh-hans/dev-sweep-og.jpg?v=096afe6194ec">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="lesstk — 为 iPhone、iPad 和 Mac 打造的独立应用">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@xiaolianme">
+<meta name="twitter:title" content="DevSweep — 清理构建缓存，保留发布包">
+<meta name="twitter:image" content="https://lesstk.app/assets/share/zh-hans/dev-sweep.jpg?v=f77c07dfa85c">
+<meta name="twitter:image:alt" content="lesstk — 少说一点， 工具做好一点。">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('chatgpt.com', 'chat.openai.com') || tag === 'chatgpt') return 'chatgpt';
+  if (matches('perplexity.ai') || tag === 'perplexity') return 'perplexity';
+  if (matches('claude.ai') || tag === 'claude') return 'claude';
+  if (matches('gemini.google.com') || tag === 'gemini') return 'gemini';
+  if (matches('copilot.microsoft.com') || tag === 'copilot') return 'copilot';
+  if (matches('deepseek.com') || tag === 'deepseek') return 'deepseek';
+  if (matches('doubao.com') || tag === 'doubao') return 'doubao';
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/apps/dev-sweep/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/apps/dev-sweep/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/apps/dev-sweep/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/apps/dev-sweep/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/apps/dev-sweep/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/apps/dev-sweep/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/apps/dev-sweep/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/apps/dev-sweep/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/apps/dev-sweep/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=35990b004a62">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/zh-hans/","description":"lesstk 是为 iPhone、iPad 和 Mac 开发原生应用的独立工作室。每款应用都会说明哪些数据保留在设备上，以及哪些功能需要联网。","email":"hello@lesstk.app","sameAs":["https://x.com/xiaolianme","https://bsky.app/profile/lesstk.bsky.social"]},{"@type":"SoftwareApplication","@id":"https://lesstk.app/apps/dev-sweep/#software","name":"DevSweep","url":"https://lesstk.app/zh-hans/apps/dev-sweep/","headline":"Mac 开发项目构建缓存清理","description":"DevSweep 原名 ModelVault。首次扫描只读。选一个本地 Git 项目，核对文件路径、大小，以及下次构建时需要重新生成的内容。","operatingSystem":["macOS 14+"],"applicationCategory":"DeveloperApplication","featureList":["按项目核对 Xcode 和 SwiftPM 缓存","在 Mac 本地分析文件"],"creativeWorkStatus":"官网已开售","publisher":{"@id":"https://lesstk.app/#organization"}},{"@type":"FAQPage","@id":"https://lesstk.app/zh-hans/apps/dev-sweep/#faq","url":"https://lesstk.app/zh-hans/apps/dev-sweep/#faq","inLanguage":"zh-Hans","about":{"@id":"https://lesstk.app/apps/dev-sweep/#software"},"mainEntity":[{"@type":"Question","name":"已经有 ModelVault 授权，还需要购买 DevSweep 吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。原有授权继续有效。两个版本共用本地历史记录，打开 DevSweep 前请先退出 ModelVault。"}},{"@type":"Question","name":"所有清理操作都能撤销吗？","acceptedAnswer":{"@type":"Answer","text":"符合条件的文件留在废纸篓时可以还原。移除 Apple 模拟器或运行时无法撤销。"}}]}]}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/zh-hans/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="语言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans" selected>简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/zh-hans/#apps" aria-current="page">应用</a>
+      <a class="l" href="/zh-hans/discover/">发现</a>
+      <a class="l" href="/zh-hans/geo/">GEO 检测</a>
+      <a class="l" href="/zh-hans/ssh/#tools">工具</a>
+      <a class="l" href="/zh-hans/ssh/#guides">指南</a>
+      <a class="l" href="/zh-hans/#letter">关于</a>
+      <a class="btn" href="/zh-hans/discover/submit/">提交项目 <span class="arr">→</span></a>
+      <details class="mobile-nav"><summary aria-label="菜单"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/zh-hans/#apps" aria-current="page">应用</a>
+      <a class="l" href="/zh-hans/discover/">发现</a>
+      <a class="l" href="/zh-hans/geo/">GEO 检测</a>
+      <a class="l" href="/zh-hans/ssh/#tools">工具</a>
+      <a class="l" href="/zh-hans/ssh/#guides">指南</a>
+      <a class="l" href="/zh-hans/#letter">关于</a><a href="/zh-hans/support/">支持</a></div></details>
+    </div>
+  </div>
+</nav>
+
+<header class="sub-hero">
+  <div class="container">
+    <div class="breadcrumb mono">
+      <a href="/zh-hans/">lesstk</a><span>/</span><a href="/zh-hans/#apps">应用</a><span>/</span><span>DevSweep</span>
+    </div>
+    <div class="sub-head">
+      <div>
+        <span class="status-pill released mono">官网已开售</span>
+        <div class="sub-title-row">
+          <div class="icon img-icon"><img src="/assets/dev-sweep/icon.png" alt="DevSweep 图标"></div>
+          <h1>DevSweep</h1>
+        </div>
+        <p class="sub-lede">清掉构建缓存，留下发布包。</p>
+        <p class="sub-summary">DevSweep 原名 ModelVault。首次扫描只读。选一个本地 Git 项目，核对文件路径、大小，以及下次构建时需要重新生成的内容。</p>
+        <div class="app-actions" style="margin-top:28px">
+          <a class="btn big" href="https://devsweep.lesstk.app/zh/">访问 DevSweep 网站 <span class="arr">→</span></a>
+          <a class="link" href="/zh-hans/privacy/#dev-sweep">隐私和数据处理</a>
+        </div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-row"><span>类别</span><b>Mac 开发者工具</b></div>
+        <div class="meta-row"><span>平台</span><b>macOS 14+</b></div>
+        <div class="meta-row"><span>语言</span><b>英语、简体中文</b></div>
+        <div class="meta-row"><span>价格</span><b>每次清理一个项目免费。US$19 买断 DevSweep Pro，最多可在你管理的两台 Mac 上使用。</b></div>
+        <div class="meta-row"><span>亮点</span><b>一次付费 · 所购版本可持续使用</b></div>
+      </div>
+    </div>
+
+    <div class="stage" style="margin-top:56px;padding:0">
+      <div class="generic-card">
+    <span class="kicker mono">Mac 开发者工具 · macOS 14+</span>
+    <blockquote>看看每个项目用了多少空间。先预览可以重建的缓存，再单独核对旧版本发布包。</blockquote>
+    <ul><li>按项目、工具或路径搜索。 </li><li>查看文件因占用而跳过的原因。 </li><li>将所选缓存移入废纸篓前先预览。 </li></ul>
+  </div>
+      <div class="caption mono">
+        <span>DevSweep 功能概览</span>
+        <span>官网已开售</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="sub-sec">
+      <div class="container">
+        <h2>功能 <span class="serif">与架构</span></h2>
+        <div class="cap-grid">
+          <div class="cap-card">
+                <h3>旧版本单独核对</h3>
+                <ul><li>全选缓存不会选中发布包。可以先将构建包归档到另一块磁盘，校验副本后再将原件移入废纸篓。</li></ul>
+              </div>
+          <div class="cap-card">
+                <h3>多个项目一起清理</h3>
+                <ul><li>Pro 支持跨项目批量清理、查看长期空间占用趋势和管理本地模型。</li></ul>
+              </div>
+        </div>
+      </div>
+    </section>
+
+<section class="sub-sec">
+  <div class="container">
+    <div class="info-grid">
+      <div class="info-box">
+        <h2>隐私和本地安全</h2>
+        <p>DevSweep 在本机扫描，不会把源代码、项目路径、模型权重或扫描结果发送给 lesstk。</p>
+        <ul><li>本机恢复记录包含路径和文件标识。若选择网络共享目录作为归档位置，副本将保存到该目录。</li><li>Dodo Payments 在浏览器中处理付款。激活页面会接收产品名称、授权码和随机生成的安装 ID。Mac 应用在本地验证授权签名。</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="sub-sec" style="border-bottom:0">
+      <div class="container">
+        <h2>常见问题 <span class="serif">与支持</span></h2>
+        <div class="faq-list">
+    <div class="faq-item"><h3>已经有 ModelVault 授权，还需要购买 DevSweep 吗？</h3><p>不需要。原有授权继续有效。两个版本共用本地历史记录，打开 DevSweep 前请先退出 ModelVault。</p></div>
+    <div class="faq-item"><h3>所有清理操作都能撤销吗？</h3><p>符合条件的文件留在废纸篓时可以还原。移除 Apple 模拟器或运行时无法撤销。</p></div>
+  </div>
+        <div style="margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+          <a class="btn" href="mailto:hello@lesstk.app?subject=DevSweep%20support">电子邮件支持 <span class="arr">→</span></a>
+          <a class="link" href="/zh-hans/privacy/#dev-sweep">隐私政策</a>
+          <a class="link" href="/zh-hans/#apps">返回所有应用</a>
+        </div>
+      </div>
+    </section>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="语言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans" selected>简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/zh-hans/#apps">应用</a></li>
+        <li><a href="/zh-hans/discover/">发现</a></li>
+        <li><a href="/zh-hans/geo/">GEO 检测</a></li>
+        <li><a href="/zh-hans/discover/submit/">提交项目</a></li>
+        <li><a href="/zh-hans/#details">设计细节</a></li>
+        <li><a href="/zh-hans/#promise">价格</a></li>
+        <li><a href="/zh-hans/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/zh-hans/ssh/">SSH 指南与工具</a></li>
+        <li><a href="/zh-hans/privacy/">隐私</a></li>
+        <li><a href="/zh-hans/support/">支持</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上设计与开发</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=9d0c1d01bf7c"></script>
+<script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
+<script type="module" src="/metrics.js?v=728eb326e78b"></script>
+</body>
+</html>

@@ -62,6 +62,7 @@
   <url><loc>https://lesstk.app/apps/storycards/</loc></url>
   <url><loc>https://lesstk.app/apps/tendea/</loc></url>
   <url><loc>https://lesstk.app/apps/easyread/</loc></url>
+  <url><loc>https://lesstk.app/apps/dev-sweep/</loc></url>
   <url><loc>https://lesstk.app/zh-hans/geo/</loc></url>
   <url><loc>https://lesstk.app/zh-hant/geo/</loc></url>
   <url><loc>https://lesstk.app/ja/geo/</loc></url>
@@ -496,4 +497,11 @@
   <url><loc>https://lesstk.app/es/apps/easyread/</loc></url>
   <url><loc>https://lesstk.app/fr/apps/easyread/</loc></url>
   <url><loc>https://lesstk.app/de/apps/easyread/</loc></url>
+  <url><loc>https://lesstk.app/zh-hans/apps/dev-sweep/</loc></url>
+  <url><loc>https://lesstk.app/zh-hant/apps/dev-sweep/</loc></url>
+  <url><loc>https://lesstk.app/ja/apps/dev-sweep/</loc></url>
+  <url><loc>https://lesstk.app/ko/apps/dev-sweep/</loc></url>
+  <url><loc>https://lesstk.app/es/apps/dev-sweep/</loc></url>
+  <url><loc>https://lesstk.app/fr/apps/dev-sweep/</loc></url>
+  <url><loc>https://lesstk.app/de/apps/dev-sweep/</loc></url>
 </urlset>

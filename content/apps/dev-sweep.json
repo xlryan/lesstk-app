@@ -1,0 +1,76 @@
+{
+  "slug": "dev-sweep",
+  "order": 11,
+  "featured": false,
+  "name": "DevSweep",
+  "shortName": "DevSweep",
+  "discovery": {
+    "headline": "Build cache cleanup for Mac developers",
+    "featureLabel": "Review Xcode and SwiftPM caches by project",
+    "applicationCategory": "DeveloperApplication",
+    "priceLabel": "US$19 once for up to 2 Macs",
+    "privacyLabel": "Files analyzed on your Mac"
+  },
+  "category": "Developer tools for Mac",
+  "tagline": "Check how much space each project uses. Preview caches you can rebuild and review old releases separately.",
+  "status": "in_development",
+  "statusLabel": "Available on our website",
+  "platforms": ["macOS 14+"],
+  "languages": ["English", "简体中文"],
+  "appStoreUrl": "",
+  "websiteAvailable": true,
+  "productUrl": "https://devsweep.lesstk.app/",
+  "productLocales": { "zh-Hans": "zh", "zh-Hant": "zh" },
+  "pricing": {
+    "model": "one_time",
+    "summary": "Clean one project at a time for free. Pay US$19 once for DevSweep Pro on up to two Macs you control.",
+    "highlights": ["One payment", "Keep the version you buy"]
+  },
+  "icon": {
+    "type": "image",
+    "src": "/assets/dev-sweep/icon.png"
+  },
+  "preview": { "type": "none", "captionLeft": "DevSweep features" },
+  "pitch": "Clear the build cache.",
+  "pitchEmphasis": "Keep the release.",
+  "summary": "DevSweep, formerly ModelVault, starts with a read-only scan. Choose a local Git project and check paths, sizes and what the next build will need to recreate.",
+  "highlights": [
+    { "lead": "Search by project, tool or path.", "keys": ["⌘", "F"] },
+    { "lead": "See why a file in use was skipped." },
+    { "lead": "Preview selected caches before moving them to the Trash." }
+  ],
+  "sections": [
+    {
+      "title": "Review old builds separately",
+      "items": [
+        "Selecting all caches leaves release packages out. You can archive a build to another disk and verify the copy before moving the original to the Trash."
+      ]
+    },
+    {
+      "title": "When you have several projects",
+      "items": [
+        "Pro adds batch cleanup across projects, long-term storage trends and local model management."
+      ]
+    }
+  ],
+  "roadmap": [],
+  "privacy": {
+    "summary": "DevSweep scans locally. It does not send source code, project paths, model weights or scan results to lesstk.",
+    "bullets": [
+      "Local recovery records include paths and file identifiers. If you choose a network share for an archive, the copy goes to that share.",
+      "Dodo Payments handles checkout in your browser. The activation page receives the product name, license key and a random installation ID. The Mac app checks the signed license locally."
+    ]
+  },
+  "support": {
+    "faq": [
+      {
+        "q": "Do I need to buy DevSweep if I own ModelVault?",
+        "a": "No. Your ModelVault license still works. Quit ModelVault before opening DevSweep so only one app uses the shared history."
+      },
+      {
+        "q": "Can I restore everything I remove?",
+        "a": "You can restore eligible files while they remain in the Trash. Removing Apple simulators or runtimes is permanent."
+      }
+    ]
+  }
+}

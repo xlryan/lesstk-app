@@ -89,6 +89,16 @@
     "fr": "Vérifiez les nouveaux noms avant de renommer vos fichiers",
     "de": "Neue Dateinamen vor dem Umbenennen prüfen"
   },
+  "dev-sweep": {
+    "en": "Clear build caches and keep your releases",
+    "zh-Hans": "清理构建缓存，保留发布包",
+    "zh-Hant": "清理建置快取，保留發佈版本",
+    "ja": "ビルドキャッシュを整理してリリース版を残す",
+    "ko": "빌드 캐시를 정리하고 배포본은 보관하세요",
+    "es": "Limpia la caché y conserva tus versiones publicadas",
+    "fr": "Nettoyez le cache de compilation et gardez vos versions publiées",
+    "de": "Build-Caches leeren und Releases behalten"
+  },
   "privacy": {
     "en": "How lesstk handles your data",
     "zh-Hans": "lesstk 如何处理你的数据",

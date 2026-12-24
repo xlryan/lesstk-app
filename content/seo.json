@@ -1,19 +1,19 @@
 {
   "title": "lesstk — Independent productivity and privacy apps for iPhone, iPad and Mac",
-  "description": "Explore 10 native apps from lesstk. Compare tools for RAW photos, video compression, PDF redaction, SSH, senior pet care and English reading on Apple devices.",
+  "description": "Explore 11 native apps from lesstk for Mac storage cleanup, RAW photos, video compression, PDF redaction, SSH, senior pet care and English reading.",
   "intro": "lesstk is an independent studio making native apps for iPhone, iPad and Mac. Each app explains what stays on your device and which features use online services.",
   "scope": "Independent productivity tools for Apple devices",
-  "kit": "Five apps are on the App Store. TidySense is available from its website. Tendea is in review, EasyRead is in preview on GitHub and two more apps are in development.",
+  "kit": "Five apps are on the App Store. TidySense and DevSweep are available on their own websites. Tendea is in review, EasyRead is in preview on GitHub and two more apps are in development.",
   "alias": "(App Store name: AI Server)",
   "faqTitle": "Frequently asked questions",
   "faq": [
     {
       "q": "Do lesstk apps upload my files, photos or server data?",
-      "a": "Pick, Lesstk Video Compressor, Paper and TidySense are designed to process files on your device. Lesstk Mood and Quaver offer optional iCloud sync. Lesstk SSH connects directly to your server. Diagnostic sharing is off by default. If you enable it and use AI, the selected provider may receive host details, metrics, command output and excerpts from logs or files."
+      "a": "Pick, Lesstk Video Compressor, Paper, TidySense and DevSweep are designed to process files on your device. Lesstk Mood and Quaver offer optional iCloud sync. Lesstk SSH connects directly to your server. Diagnostic sharing is off by default. If you enable it and use AI, the selected provider may receive host details, metrics, command output and excerpts from logs or files."
     },
     {
       "q": "Which apps are one-time purchases? Do I need a subscription?",
-      "a": "None of our released apps requires a subscription. Lesstk SSH saves 2 hosts for free. Pro is available monthly, yearly or as a lifetime purchase. Lesstk Video Compressor, Lesstk Mood and Quaver have free features and optional one-time upgrades. Quaver Web Pro is separate. One purchase of What Happens Next? includes all 8 stories. TidySense Pro is a one-time purchase on its website. One-time pricing is planned for Pick and Paper."
+      "a": "None of our released apps requires a subscription. Lesstk SSH saves 2 hosts for free. Pro is available monthly, yearly or as a lifetime purchase. Lesstk Video Compressor, Lesstk Mood and Quaver have free features and optional one-time upgrades. Quaver Web Pro is separate. One purchase of What Happens Next? includes all 8 stories. TidySense Pro and DevSweep Pro are one-time purchases on their respective websites. One-time pricing is planned for Pick and Paper."
     },
     {
       "q": "Why is Lesstk SSH called AI Server on the App Store?",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Which Apple devices and OS versions are supported?",
-      "a": "Our App Store apps support iPhone with iOS 17 or later and iPad with iPadOS 17 or later. Lesstk SSH and Quaver also run on macOS 14 or later. Lesstk Video Compressor for Mac requires macOS 14 or later. Check its product page for availability. Quaver supports remote control from Apple Watch with watchOS 10 or later. TidySense requires a Mac with Apple silicon and macOS 15 or later. Minimum versions for Pick and Paper are not yet confirmed."
+      "a": "Our App Store apps support iPhone with iOS 17 or later and iPad with iPadOS 17 or later. Lesstk SSH and Quaver also run on macOS 14 or later. Lesstk Video Compressor for Mac requires macOS 14 or later. Check its product page for availability. Quaver supports remote control from Apple Watch with watchOS 10 or later. DevSweep requires macOS 14 or later. TidySense requires a Mac with Apple silicon and macOS 15 or later. Minimum versions for Pick and Paper are not yet confirmed."
     }
   ]
 }
