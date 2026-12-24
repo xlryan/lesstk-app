@@ -29,13 +29,15 @@ for (const [i, app] of apps.entries()) {
   const detail = read('apps/' + slug + '/index.html');
   assert.ok(detail.includes(cssLink), slug + ' missing current stylesheet');
   const released = status === 'released';
-  assert.equal(releasedLinks.includes('href="' + route + '"'), released, slug + ' homepage availability');
+  const available = released || app.websiteAvailable === true;
+  assert.equal(releasedLinks.includes('href="' + route + '"'), available, slug + ' homepage availability');
   assert.ok(home.includes('id="app-' + slug + '"') && home.includes('href="' + route + '"'), slug + ' missing on home');
   assert.ok(detail.includes('rel="canonical" href="' + url + '"'), slug + ' missing canonical');
   assert.ok(detail.includes('<title>' + escape(app.pageTitle || app.name + ': ' + app.category) + ' — ' + escape(site.brand.name) + '</title>'), slug + ' missing page title');
   assert.ok(sitemap.includes('<loc>' + url + '</loc>'), slug + ' missing in sitemap');
   assert.equal(catalog[i].url, url);
   assert.equal(catalog[i].status, status);
+  assert.equal(catalog[i].websiteAvailable, app.websiteAvailable);
   assert.equal(catalog[i].appStoreUrl, appStoreUrl || null);
   assert.ok(detail.includes('href="/privacy/#' + slug + '"'), slug + ' missing privacy link');
   assert.ok(privacy.includes('id="' + slug + '"') && privacy.includes(escape(app.privacy.summary)), slug + ' missing privacy');
@@ -44,7 +46,10 @@ for (const [i, app] of apps.entries()) {
     const show = !storeRegion || app.storeRegions.includes(storeRegion);
     for (const page of [detail,support]) assert.equal(page.includes(escape(q)),show,slug+' regional FAQ');
   }
-  assert.equal(home.includes('name="app" value="' + escape(app.shortName) + '"'), !released, slug + ' beta picker');
+  assert.equal(home.includes('name="app" value="' + escape(app.shortName) + '"'), !available, slug + ' beta picker');
+  if (available) {
+    assert.ok(detail.includes('class="status-pill released mono">' + escape(app.statusLabel)), slug + ' availability label');
+  }
   if (released) {
     const link = 'href="' + escape(appStoreUrl) + '"';
     assert.ok(home.includes(link) && detail.includes(link), slug + ' missing download link');

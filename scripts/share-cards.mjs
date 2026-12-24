@@ -1,3 +1,4 @@
+import { isAvailable } from './validate.mjs';
 import { languageTags } from './social-copy.mjs';
 import { escape as e, productName } from './messages.mjs';
 export function cardPath(lang, app) {
@@ -12,7 +13,7 @@ export function cardCopy(brand, app, translate) {
     return { line, emphasis, alt: `${brand.name} — ${line} ${emphasis}` };
   }
   const line = translate(app.category);
-  const status = app.status === 'released' ? '' : translate(app.statusLabel);
+  const status = isAvailable(app) ? '' : translate(app.statusLabel);
   const name = productName(app, translate);
   return { name, line, status, alt: [name, line, status].filter(Boolean).join(' · ') };
 }

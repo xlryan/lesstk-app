@@ -19,7 +19,7 @@ Stand 22.12.2026. Es gilt der aktuelle Preis im App Store.
 - [Lesstk Mood](https://lesstk.app/de/apps/mood/): Im App Store erhältlich · iOS 17+, iPadOS 17+ · Tagebuch gratis, optionaler Einmalkauf · Lokale Speicherung, iCloud optional
   Privates Stimmungstagebuch für iPhone und iPad · Stimmungsvergleich nach Tags
   - App Store · Vereinigte Staaten · Kostenloser Download · Lebenslanger Zugriff 3,99 USD
-- [TidySense](https://lesstk.app/de/apps/tidy-sense/): In Entwicklung · macOS 15+ · Apple silicon · Geplanter Einmalkauf für 19 US-Dollar für bis zu 2 Macs · Dateianalyse auf dem Mac
+- [TidySense](https://lesstk.app/de/apps/tidy-sense/): Auf unserer Website erhältlich · macOS 15+ · Apple silicon · Einmalig 19 US-Dollar für bis zu 2 Macs · Dateianalyse auf dem Mac
   Dateien auf dem Mac gesammelt umbenennen und Rechnungen sortieren · Lokale OCR, stapelweises Umbenennen und Rückgängigmachen
 - [Quaver](https://lesstk.app/de/apps/quaver/): Im App Store erhältlich · iOS 17+, iPadOS 17+, macOS 14+, Fernsteuerung mit watchOS 10+ · Basisfunktionen gratis, Pro als Einmalkauf · Offline üben, iCloud optional
   Offline-Metronom und Stimmgerät für iPhone, iPad und Mac · Quaver Pro ermöglicht 3 Takte mit Klick und 1 Takt ohne.
@@ -55,7 +55,7 @@ Pick, Lesstk Video Compressor, Paper und TidySense sind für die lokale Dateiver
 
 ### Welche Apps gibt es zum Einmalkauf? Brauche ich ein Abo?
 
-Keine der veröffentlichten Apps erfordert ein Abo. Lesstk SSH speichert 2 Hosts kostenlos. Pro gibt es im Monats- oder Jahresabo oder als Einmalkauf. Lesstk Video Compressor, Lesstk Mood und Quaver bieten kostenlose Grundfunktionen und einmalige Upgrades. Quaver Web Pro ist separat erhältlich. Bei What Happens Next? umfasst ein Kauf alle 8 Geschichten. Für Pick, Paper und TidySense ist ein Einmalkauf geplant.
+Keine der veröffentlichten Apps erfordert ein Abo. Lesstk SSH speichert 2 Hosts kostenlos. Pro gibt es im Monats- oder Jahresabo oder als Einmalkauf. Lesstk Video Compressor, Lesstk Mood und Quaver bieten kostenlose Grundfunktionen und einmalige Upgrades. Quaver Web Pro ist separat erhältlich. Bei What Happens Next? umfasst ein Kauf alle 8 Geschichten. TidySense Pro ist als Einmalkauf auf der Produktwebsite erhältlich. Für Pick und Paper ist ein Einmalkauf geplant.
 
 ### Warum heißt Lesstk SSH im App Store AI Server?
 
@@ -63,4 +63,4 @@ Lesstk SSH ist der neue Name von AI Server. Version 1.0 heißt im App Store weit
 
 ### Welche Apple-Geräte und Betriebssystemversionen werden unterstützt?
 
-Alle veröffentlichten Apps laufen auf dem iPhone ab iOS 17 und auf dem iPad ab iPadOS 17. Lesstk SSH und Quaver unterstützen auch macOS ab Version 14. Lesstk Video Compressor für Mac erfordert macOS 14 oder neuer. Die Verfügbarkeit steht auf der Produktseite. Quaver lässt sich mit der Apple Watch ab watchOS 10 fernsteuern. TidySense ist für Macs mit Apple Chip ab macOS 15 vorgesehen. Für Pick und Paper stehen die Mindestversionen noch nicht fest.
+Unsere Apps im App Store laufen auf dem iPhone ab iOS 17 und auf dem iPad ab iPadOS 17. Lesstk SSH und Quaver unterstützen auch macOS ab Version 14. Lesstk Video Compressor für Mac erfordert macOS 14 oder neuer. Die Verfügbarkeit steht auf der Produktseite. Quaver lässt sich mit der Apple Watch ab watchOS 10 fernsteuern. TidySense erfordert einen Mac mit Apple Chip und macOS 15 oder neuer. Für Pick und Paper stehen die Mindestversionen noch nicht fest.

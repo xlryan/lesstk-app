@@ -19,7 +19,7 @@
 - [Lesstk Mood](https://lesstk.app/ko/apps/mood/): App Store에서 이용 가능 · iOS 17+, iPadOS 17+ · 일기 무료, 평생 이용권 선택 가능 · 기기 내 저장, iCloud 동기화 선택 가능
   iPhone과 iPad용 개인 감정 일기 및 기분 추적 앱 · 태그별 기분 비교
   - App Store · 미국 · 무료 다운로드 · Lifetime 평생 이용권 USD 3.99
-- [TidySense](https://lesstk.app/ko/apps/tidy-sense/): 개발 중 · macOS 15+ · Apple silicon · Mac 최대 2대에 미화 19달러로 일회성 구매 예정 · Mac에서 파일 분석
+- [TidySense](https://lesstk.app/ko/apps/tidy-sense/): 공식 웹사이트에서 판매 중 · macOS 15+ · Apple silicon · 한 번에 미화 19달러로 Mac 최대 2대에서 사용 · Mac에서 파일 분석
   Mac용 파일 이름 일괄 변경 및 청구서 정리 도구 · 기기 내 OCR, 파일 이름 일괄 변경 및 실행 취소
 - [Quaver](https://lesstk.app/ko/apps/quaver/): App Store에서 이용 가능 · iOS 17+, iPadOS 17+, macOS 14+, watchOS 10+ 리모컨 · 기본 기능 무료, Pro 일회성 구매 · 오프라인 연습, iCloud 동기화 선택 가능
   iPhone, iPad, Mac용 오프라인 메트로놈과 튜너 · Quaver Pro에서는 클릭 3마디와 무음 1마디를 반복할 수 있습니다.
@@ -55,7 +55,7 @@ Pick, Lesstk Video Compressor, Paper, TidySense는 기기에서 파일을 처리
 
 ### 어떤 앱을 한 번에 구입할 수 있나요? 구독이 필요한 앱도 있나요?
 
-출시된 앱 모두 구독 없이 사용할 수 있습니다. Lesstk SSH는 호스트 2대까지 무료이며 Pro는 월간·연간 구독 또는 평생 이용권을 선택할 수 있습니다. Lesstk Video Compressor, Lesstk Mood와 Quaver는 기본 기능이 무료이고 고급 기능은 한 번에 구입할 수 있습니다. Quaver 웹 버전 Pro는 별도입니다. What Happens Next?는 한 번 구입하면 이야기 8편이 모두 포함됩니다. Pick, Paper, TidySense는 일회성 구매 방식으로 출시할 예정입니다.
+출시된 앱 모두 구독 없이 사용할 수 있습니다. Lesstk SSH는 호스트 2대까지 무료이며 Pro는 월간·연간 구독 또는 평생 이용권을 선택할 수 있습니다. Lesstk Video Compressor, Lesstk Mood와 Quaver는 기본 기능이 무료이고 고급 기능은 한 번에 구입할 수 있습니다. Quaver 웹 버전 Pro는 별도입니다. What Happens Next?는 한 번 구입하면 이야기 8편이 모두 포함됩니다. TidySense Pro는 공식 웹사이트에서 한 번만 결제하면 됩니다. Pick과 Paper는 일회성 구매 방식으로 출시할 예정입니다.
 
 ### App Store에서 Lesstk SSH의 이름이 AI Server인 이유는 무엇인가요?
 
@@ -63,4 +63,4 @@ Lesstk SSH는 AI Server의 새 이름입니다. App Store에서는 1.0 버전이
 
 ### 지원하는 Apple 기기와 운영체제 버전은 무엇인가요?
 
-출시된 앱 모두 iOS 17 이상인 iPhone과 iPadOS 17 이상인 iPad를 지원합니다. Lesstk SSH와 Quaver는 macOS 14 이상도 지원합니다. Mac용 Lesstk Video Compressor는 macOS 14 이상이 필요합니다. 출시 여부는 제품 페이지에서 확인하세요. watchOS 10 이상의 Apple Watch에서 Quaver를 원격 제어할 수 있습니다. TidySense는 macOS 15 이상의 Apple Silicon Mac용입니다. Pick, Paper의 최소 OS 버전은 미정입니다.
+App Store에 출시된 앱은 모두 iOS 17 이상인 iPhone과 iPadOS 17 이상인 iPad를 지원합니다. Lesstk SSH와 Quaver는 macOS 14 이상도 지원합니다. Mac용 Lesstk Video Compressor는 macOS 14 이상이 필요합니다. 출시 여부는 제품 페이지에서 확인하세요. watchOS 10 이상의 Apple Watch에서 Quaver를 원격 제어할 수 있습니다. TidySense는 macOS 15 이상의 Apple Silicon Mac용입니다. Pick, Paper의 최소 OS 버전은 미정입니다.

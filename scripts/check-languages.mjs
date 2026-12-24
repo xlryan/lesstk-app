@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { createHash } from 'node:crypto';
 import { locales } from './messages.mjs';
@@ -9,6 +9,7 @@ const videoApp = JSON.parse(readFileSync('content/apps/squeeze.json','utf8'));
 const origin = 'https://lesstk.app';
 const base = id => id === 'en' ? '' : '/' + id.toLowerCase();
 const read = file => readFileSync('public' + file, 'utf8');
+const websiteApps = new Set(JSON.parse(read('/apps.json')).apps.filter(a => a.websiteAvailable).map(a => a.slug));
 const urls = new Set([...read('/sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname));
 const routes = [...urls].filter(route=>!langs.slice(1).some(id=>route.startsWith(base(id)+'/')));
 const titles = new Set();
@@ -43,6 +44,10 @@ function checkShare(html, route, id) {
     const file = geo ? '/assets/geo/'+id.toLowerCase()+'/geo'+suffix+'.png' : discover
       ? '/assets/discover/'+id.toLowerCase()+'/'+(route==='/discover/'?'index':slug)+suffix+'.png'
       : '/assets/'+(icon?'share':'posters')+'/'+id.toLowerCase()+'/'+slug+(icon?'':suffix)+'.jpg';
+    if (route.startsWith('/apps/') && websiteApps.has(slug)) {
+      const source = existsSync('content' + file) ? file : file.replace('/' + slug, '/lesstk');
+      assert.deepEqual(readFileSync('public' + file), readFileSync('content' + source), path + ' ' + network + ' artwork');
+    }
     const image = new URL(meta(network+':image'));
     assert.ok(meta(network+':image:alt').trim());
     assert.equal(image.origin + image.pathname, origin + file, path);

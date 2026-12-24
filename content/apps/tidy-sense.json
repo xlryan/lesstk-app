@@ -8,20 +8,21 @@
     "headline": "Batch file renaming and invoice organization on Mac",
     "featureLabel": "On-device OCR, batch renaming and undo",
     "applicationCategory": "UtilitiesApplication",
-    "priceLabel": "Planned one-time price of US$19 for up to 2 Macs",
+    "priceLabel": "US$19 once for up to 2 Macs",
     "privacyLabel": "Files analyzed on your Mac"
   },
   "category": "File organizer for Mac",
   "tagline": "Preview new names and folders for your Mac files, check duplicate copies and approve each batch before anything moves.",
   "status": "in_development",
-  "statusLabel": "In development",
+  "statusLabel": "Available on our website",
   "platforms": ["macOS 15+ · Apple silicon"],
   "languages": ["简体中文"],
   "appStoreUrl": "",
+  "websiteAvailable": true,
   "productUrl": "https://tidysense.lesstk.app/",
   "pricing": {
     "model": "one_time",
-    "summary": "Planned at US$19 for up to two Macs. Sales have not opened.",
+    "summary": "Pay US$19 once for TidySense Pro. Keep the version you buy on up to two Macs.",
     "highlights": ["One payment", "Keep the version you buy"]
   },
   "icon": {
@@ -32,7 +33,7 @@
     "type": "image",
     "src": "/assets/tidy-sense/preview.png",
     "alt": "TidySense shows scan_0092.pdf beside a proposed name with the invoice month, vendor and amount. The original invoice is visible on the right.",
-    "captionLeft": "TidySense for Mac · Development build",
+    "captionLeft": "TidySense for Mac · Preview",
     "captionRight": "Demo folder · Simplified Chinese"
   },
   "pitch": "Which invoice was scan_0092.pdf?",
@@ -72,14 +73,14 @@
     "bullets": [
       "Local history stores file paths, identifiers and operation details. Folder bookmarks help the app regain access when you reopen it.",
       "Scan results stay in memory by default. If you enable reuse across sessions, the local index can include paths, text excerpts, image features and suggested names. You can clear it for each folder.",
-      "When sales open, Dodo Payments will handle checkout in your browser. The activation page will receive the product name, license key and a random installation ID. The Mac app checks the signed license locally."
+      "Dodo Payments handles checkout in your browser. The activation page receives the product name, license key and a random installation ID. The Mac app checks the signed license locally."
     ]
   },
   "support": {
     "faq": [
       {
         "q": "Can I download TidySense now?",
-        "a": "TidySense is in development. Public downloads and sales have not opened. The current Mac build has a Simplified Chinese interface."
+        "a": "Yes. Download TidySense from its website. The interface is in Simplified Chinese. Each Mac includes a one-time allowance of 50 files for organizing and cleanup combined."
       },
       {
         "q": "Does opening a folder move anything?",

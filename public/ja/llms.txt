@@ -19,7 +19,7 @@
 - [Lesstk Mood](https://lesstk.app/ja/apps/mood/): App Store で配信中 · iOS 17+, iPadOS 17+ · 日記は無料、追加機能は買い切り · 端末に保存、iCloud 同期は任意
   iPhone と iPad で気分の変化を追えるプライベート日記 · タグ別の気分の比較
   - App Store · アメリカ合衆国 · 無料ダウンロード · Lifetime 買い切り USD 3.99
-- [TidySense](https://lesstk.app/ja/apps/tidy-sense/): 開発中 · macOS 15+ · Apple silicon · 最大 2 台の Mac で 19 米ドルの買い切りを予定 · Mac 上でファイルを解析
+- [TidySense](https://lesstk.app/ja/apps/tidy-sense/): 公式サイトで販売中 · macOS 15+ · Apple silicon · 19米ドルの買い切りで最大2台のMacに対応 · Mac 上でファイルを解析
   Mac でファイル名を一括変更して請求書を整理 · 端末内 OCR と一括リネーム、取り消し
 - [Quaver](https://lesstk.app/ja/apps/quaver/): App Store で配信中 · iOS 17+, iPadOS 17+, macOS 14+, watchOS 10+（リモコン） · 基本無料、Pro は買い切り · オフライン練習、iCloud 同期は任意
   iPhone・iPad・Mac 用のオフラインメトロノームとチューナー · Quaver Pro ではクリックあり3小節、無音1小節の練習が可能です。
@@ -55,7 +55,7 @@ Pick、Lesstk Video Compressor、Paper、TidySense は端末上でファイル�
 
 ### 買い切りのアプリはどれですか？サブスクリプションは必要ですか？
 
-公開中のアプリはすべてサブスクリプションなしで使えます。Lesstk SSH は2台まで無料で保存でき、Pro は月額・年額・買い切りから選べます。Lesstk Video Compressor、Lesstk Mood と Quaver は基本機能が無料で、追加機能は買い切りです。Quaver の Web 版 Pro は別売りです。What Happens Next? は1回の購入で全8話を楽しめます。Pick、Paper、TidySense は買い切りを予定しています。
+公開中のアプリはすべてサブスクリプションなしで使えます。Lesstk SSH は2台まで無料で保存でき、Pro は月額・年額・買い切りから選べます。Lesstk Video Compressor、Lesstk Mood と Quaver は基本機能が無料で、追加機能は買い切りです。Quaver の Web 版 Pro は別売りです。What Happens Next? は1回の購入で全8話を楽しめます。TidySense Pro は公式サイトで買い切り購入できます。Pick、Paper は買い切りを予定しています。
 
 ### Lesstk SSH が App Store では AI Server と表示されるのはなぜですか？
 
@@ -63,4 +63,4 @@ Lesstk SSH は AI Server の新しい名前です。App Store ではバージョ
 
 ### 対応する Apple 製デバイスと OS のバージョンは？
 
-公開中のアプリは iOS 17 以降の iPhone と iPadOS 17 以降の iPad に対応。Lesstk SSH と Quaver は macOS 14 以降でも使えます。Mac 版 Lesstk Video Compressor には macOS 14 以降が必要です。配信状況は製品ページをご覧ください。Quaver は watchOS 10 以降の Apple Watch でリモート操作できます。TidySense は Apple シリコン搭載の Mac（macOS 15 以降）向けです。Pick、Paper の最低対応 OS は未定です。
+App Store で配信中のアプリは iOS 17 以降の iPhone と iPadOS 17 以降の iPad に対応。Lesstk SSH と Quaver は macOS 14 以降でも使えます。Mac 版 Lesstk Video Compressor には macOS 14 以降が必要です。配信状況は製品ページをご覧ください。Quaver は watchOS 10 以降の Apple Watch でリモート操作できます。TidySense は Apple シリコン搭載の Mac（macOS 15 以降）向けです。Pick、Paper の最低対応 OS は未定です。

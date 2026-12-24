@@ -10,11 +10,12 @@ import { buildResources } from './ssh.mjs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { validateAll } from './validate.mjs';
+import { isAvailable, validateAll } from './validate.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC_DIR = path.join(ROOT, 'src');
-const ASSETS_DIR = path.join(ROOT, 'content', 'assets');
+const CONTENT_DIR = path.join(ROOT, 'content');
+const ASSETS_DIR = path.join(CONTENT_DIR, 'assets');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 
 const metrics = ['traffic.js', 'referrer.js', 'metrics.js'].map(file => fs.readFileSync(path.join(SRC_DIR, file), 'utf8')).join('\n');
@@ -259,6 +260,10 @@ function renderHighlightItem(h) {
   return `<li><span><b>${esc(h.lead)}</b>${h.tail ? ` ${esc(h.tail)}` : ''}</span>${keysHtml}</li>`;
 }
 
+function statusClass(app) {
+  return isAvailable(app) ? 'released' : esc(app.status);
+}
+
 function renderProductAction(app, detail = false) {
   let url, label;
   if (app.status === 'released' && app.appStoreUrl) {
@@ -315,7 +320,7 @@ function renderChapter(app, index) {
       ${app.highlights.map(renderHighlightItem).join('\n      ')}
     </ul>
     <div class="meta mono">
-      <span class="status-pill ${esc(app.status)}">${esc(app.discovery.storeName ? 'Available on the App Store' : app.statusLabel)}</span>
+      <span class="status-pill ${statusClass(app)}">${esc(app.discovery.storeName ? 'Available on the App Store' : app.statusLabel)}</span>
       ${appFacts(app)}
     </div>
     <div class="app-actions">${action ? `
@@ -339,10 +344,10 @@ function renderFaq(items) {
 
 function buildHome(site, apps) {
   const featured = apps.find((a) => a.slug === site.brand.featuredSlug) || apps[0];
-  const releasedLinks = apps.filter(a => a.status === 'released')
+  const releasedLinks = apps.filter(isAvailable)
     .map(a => `<a href="/apps/${esc(a.slug)}/">${a.icon.type === 'image' ? `<img src="${esc(a.icon.src)}" alt="" width="24" height="24">` : ''}<span>${esc(a.shortName)}${a.discovery.storeName ? ` <span class="store-alias">${esc(seo.alias)}</span>` : ''}</span></a>`)
     .join('\n      ');
-  const betaCandidates = apps.filter((a) => a.status !== 'released');
+  const betaCandidates = apps.filter(a => !isAvailable(a));
   const betaCheckboxes = betaCandidates
     .map(
       (app, i) =>
@@ -560,7 +565,7 @@ function buildAppPage(site, app) {
     </div>
     <div class="sub-head">
       <div>
-        <span class="status-pill ${esc(app.status)} mono">${esc(app.statusLabel)}</span>
+        <span class="status-pill ${statusClass(app)} mono">${esc(app.statusLabel)}</span>
         <div class="sub-title-row">
           ${renderIcon(app)}
           <h1>${esc(app.name)}</h1>
@@ -671,7 +676,7 @@ function buildSupport(site, apps) {
           (app) => `<div class="cap-card" id="${esc(app.slug)}">
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
               <h2>${esc(app.name)}</h2>
-              <span class="status-pill ${esc(app.status)} mono">${esc(app.statusLabel)}</span>
+              <span class="status-pill ${statusClass(app)} mono">${esc(app.statusLabel)}</span>
             </div>
             <p style="color:var(--ink-2);font-size:14.5px;line-height:1.55;margin-bottom:16px">${esc(app.tagline)}</p>
             <div class="mono" style="color:var(--ink-3);margin-bottom:16px">${esc(app.platforms.join(' · '))}</div>
@@ -733,23 +738,33 @@ function socialCards(site, apps) {
     const app = products.get(url);
     const key = pageKey(new URL(url).pathname);
     const { title, alt } = headline(lang, key, translate, app);
-    const image = asset(pathForCard(lang, key, 'og'));
     const iconEdition = app || key === 'lesstk';
-    const twitter = asset(iconEdition ? cardPath(lang, app) : pathForCard(lang, key, 'x'));
-    const twitterAlt = iconEdition ? cardCopy(brand, app, translate).alt : alt;
+    const ogFile = pathForCard(lang, key, 'og');
+    const xFile = iconEdition ? cardPath(lang, app) : pathForCard(lang, key, 'x');
+    // Keep language-specific product URLs until fresh artwork replaces the brand edition.
+    function card(file, copy, brandFile, brandCopy) {
+      if (app?.websiteAvailable && !fs.existsSync(path.join(CONTENT_DIR, file))) {
+        fs.copyFileSync(path.join(CONTENT_DIR, brandFile), path.join(PUBLIC_DIR, file));
+        copy = brandCopy();
+      }
+      return { url: asset(file), alt: copy };
+    }
+    const image = card(ogFile, alt, pathForCard(lang, 'lesstk', 'og'), () => headline(lang, 'lesstk', translate).alt);
+    const twitter = card(xFile, iconEdition ? cardCopy(brand, app, translate).alt : alt,
+      cardPath(lang, null), () => cardCopy(brand, null, translate).alt);
     return `<meta property="og:site_name" content="${esc(brand.name)}">
 <meta property="og:locale" content="${languageTags[lang]}">
 <meta property="og:title" content="${esc(title)}">
-<meta property="og:image" content="${image}">
+<meta property="og:image" content="${image.url}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(alt)}">
+<meta property="og:image:alt" content="${esc(image.alt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@${esc(handle)}">
 <meta name="twitter:title" content="${esc(title)}">
-<meta name="twitter:image" content="${twitter}">
-<meta name="twitter:image:alt" content="${esc(twitterAlt)}">`;
+<meta name="twitter:image" content="${twitter.url}">
+<meta name="twitter:image:alt" content="${esc(twitter.alt)}">`;
   };
 }
 
@@ -807,6 +822,7 @@ export function buildSite() {
       ...(a.storeRegions ? { storeRegions: a.storeRegions } : {}),
       ...(a.appStoreUrlCN ? { appStoreUrlCN: a.appStoreUrlCN } : {}),
       ...(a.productUrl ? { productUrl: a.productUrl } : {}),
+      websiteAvailable: a.websiteAvailable,
       ...(a.practiceUrl ? { practiceUrl: a.practiceUrl } : {}),
     })),
   };

@@ -19,7 +19,7 @@
 - [Lesstk Mood](https://lesstk.app/zh-hans/apps/mood/): 已在 App Store 上架 · iOS 17+, iPadOS 17+ · 免费日记，高级功能可买断 · 本地存储，可选 iCloud 同步
   适用于 iPhone 和 iPad 的私密情绪日记与心情追踪工具 · 按标签对比心情变化
   - App Store · 美国 · 免费下载 · Lifetime 买断 USD 3.99
-- [TidySense](https://lesstk.app/zh-hans/apps/tidy-sense/): 开发中 · macOS 15+ · Apple silicon · 计划买断价 19 美元，最多 2 台 Mac · 在 Mac 本地分析文件
+- [TidySense](https://lesstk.app/zh-hans/apps/tidy-sense/): 官网已开售 · macOS 15+ · Apple silicon · 19 美元买断，最多 2 台 Mac · 在 Mac 本地分析文件
   Mac 文件批量重命名与发票整理工具 · 本地 OCR、批量重命名与撤销
 - [Quaver](https://lesstk.app/zh-hans/apps/quaver/): 已在 App Store 上架 · iOS 17+, iPadOS 17+, macOS 14+, watchOS 10+ 遥控 · 基础功能免费，Pro 可买断 · 离线练习，可选 iCloud 同步
   iPhone、iPad 与 Mac 离线节拍器和调音器 · Quaver Pro 间歇练习可设置为有声 3 小节、静音 1 小节。
@@ -55,7 +55,7 @@ Pick、Lesstk 视频压缩、Paper 和 TidySense 设计为在设备本地处理�
 
 ### 哪些应用是买断制，哪些需要订阅？
 
-已上架的应用都不强制订阅。Lesstk SSH 免费版可保存 2 台主机，Pro 可按月或按年订阅，也可买断。Lesstk 视频压缩、Lesstk Mood 和 Quaver 的基础功能免费，高级功能可一次买断，Quaver 网页版 Pro 另购。What Happens Next? 一次购买包含全部 8 个故事。Pick、Paper 和 TidySense 计划采用买断制。
+已上架的应用都不强制订阅。Lesstk SSH 免费版可保存 2 台主机，Pro 可按月或按年订阅，也可买断。Lesstk 视频压缩、Lesstk Mood 和 Quaver 的基础功能免费，高级功能可一次买断，Quaver 网页版 Pro 另购。What Happens Next? 一次购买包含全部 8 个故事。TidySense Pro 可在官网买断。Pick 和 Paper 计划采用买断制。
 
 ### 为什么 Lesstk SSH 在 App Store 上叫 AI Server？
 
@@ -63,4 +63,4 @@ Lesstk SSH 是 AI Server 的新名称。App Store 上的 1.0 版仍以 AI Server
 
 ### 这些应用支持哪些 Apple 设备与系统版本？
 
-已上架的应用都支持 iOS 17 及以上版本的 iPhone 和 iPadOS 17 及以上版本的 iPad。Lesstk SSH 和 Quaver 还支持 macOS 14 及以上版本。Mac 版 Lesstk 视频压缩需要 macOS 14 或更高版本，可在产品页查看上架状态。Quaver 可用运行 watchOS 10 及以上版本的 Apple Watch 遥控。TidySense 面向搭载 Apple 芯片、运行 macOS 15 及以上版本的 Mac。Pick 和 Paper 的最低系统版本待确认。
+已上架 App Store 的应用都支持 iOS 17 及以上版本的 iPhone 和 iPadOS 17 及以上版本的 iPad。Lesstk SSH 和 Quaver 还支持 macOS 14 及以上版本。Mac 版 Lesstk 视频压缩需要 macOS 14 或更高版本，可在产品页查看上架状态。Quaver 可用运行 watchOS 10 及以上版本的 Apple Watch 遥控。TidySense 需要搭载 Apple 芯片、运行 macOS 15 及以上版本的 Mac。Pick 和 Paper 的最低系统版本待确认。

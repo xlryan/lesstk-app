@@ -19,7 +19,7 @@ Precios consultados el 22 dic 2026. Consulta el precio actual en el App Store.
 - [Lesstk Mood](https://lesstk.app/es/apps/mood/): Disponible en el App Store · iOS 17+, iPadOS 17+ · Diario gratis, pago único opcional · Datos locales, iCloud opcional
   Diario privado y seguimiento del estado de ánimo en iPhone y iPad · Comparación del ánimo por etiquetas
   - App Store · Estados Unidos · Descarga gratuita · Acceso de por vida 3,99 USD
-- [TidySense](https://lesstk.app/es/apps/tidy-sense/): En desarrollo · macOS 15+ · Apple silicon · Pago único previsto de 19 USD para un máximo de 2 Mac · Análisis local en el Mac
+- [TidySense](https://lesstk.app/es/apps/tidy-sense/): Disponible en nuestra web · macOS 15+ · Apple silicon · Pago único de 19 USD para hasta 2 Mac · Análisis local en el Mac
   Cambio de nombre de archivos por lotes y organización de facturas en Mac · OCR local, cambio de nombre por lotes y opción de deshacer
 - [Quaver](https://lesstk.app/es/apps/quaver/): Disponible en el App Store · iOS 17+, iPadOS 17+, macOS 14+, Control remoto con watchOS 10+ · Funciones básicas gratis, Pro de pago único · Práctica sin conexión, iCloud opcional
   Metrónomo y afinador sin conexión para iPhone, iPad y Mac · Quaver Pro permite practicar 3 compases con clic y 1 en silencio.
@@ -55,7 +55,7 @@ Pick, Lesstk Video Compressor, Paper y TidySense están diseñadas para procesar
 
 ### ¿Qué apps son de pago único? ¿Necesito una suscripción?
 
-Ninguna de las apps publicadas exige suscripción. Lesstk SSH permite guardar 2 servidores gratis. Pro ofrece pago mensual, anual o único. Lesstk Video Compressor, Lesstk Mood y Quaver tienen funciones gratuitas y mejoras de pago único. Quaver Web Pro se vende aparte. Una compra de What Happens Next? incluye los 8 cuentos. Para Pick, Paper y TidySense se prevé un pago único.
+Ninguna de las apps publicadas exige suscripción. Lesstk SSH permite guardar 2 servidores gratis. Pro ofrece pago mensual, anual o único. Lesstk Video Compressor, Lesstk Mood y Quaver tienen funciones gratuitas y mejoras de pago único. Quaver Web Pro se vende aparte. Una compra de What Happens Next? incluye los 8 cuentos. TidySense Pro se compra en su web con un pago único. Para Pick y Paper se prevé un pago único.
 
 ### ¿Por qué Lesstk SSH aparece como AI Server en el App Store?
 
@@ -63,4 +63,4 @@ Lesstk SSH es el nuevo nombre de AI Server. La versión 1.0 sigue figurando como
 
 ### ¿Qué dispositivos Apple y versiones del sistema son compatibles?
 
-Las apps publicadas funcionan en iPhone con iOS 17 o posterior y en iPad con iPadOS 17 o posterior. Lesstk SSH y Quaver también admiten macOS 14 o posterior. Lesstk Video Compressor para Mac requiere macOS 14 o posterior. Consulta su disponibilidad en la página del producto. Puedes controlar Quaver desde un Apple Watch con watchOS 10 o posterior. TidySense está previsto para Mac con chip de Apple y macOS 15 o posterior. Las versiones mínimas de Pick y Paper están por confirmar.
+Nuestras apps del App Store funcionan en iPhone con iOS 17 o posterior y en iPad con iPadOS 17 o posterior. Lesstk SSH y Quaver también admiten macOS 14 o posterior. Lesstk Video Compressor para Mac requiere macOS 14 o posterior. Consulta su disponibilidad en la página del producto. Puedes controlar Quaver desde un Apple Watch con watchOS 10 o posterior. TidySense requiere un Mac con chip de Apple y macOS 15 o posterior. Las versiones mínimas de Pick y Paper están por confirmar.

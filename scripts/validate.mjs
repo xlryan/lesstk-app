@@ -16,6 +16,10 @@ const ALLOWED_STATUSES = new Set([
   'concept',
 ]);
 
+export function isAvailable(app) {
+  return app.status === 'released' || app.websiteAvailable === true;
+}
+
 const BUILTIN_ICONS = new Set(['shell', 'pick', 'paper', 'generic']);
 const BUILTIN_PREVIEWS = new Set([
   'ai-server-mac',
@@ -105,6 +109,10 @@ export function validateAll() {
     assert(ALLOWED_STATUSES.has(app.status), `${rel}: status "${app.status}" not in ${[...ALLOWED_STATUSES].join(', ')}`, errors);
     assert(Array.isArray(app.platforms) && app.platforms.length > 0, `${rel}: platforms must be a non-empty array`, errors);
 
+    if (app.websiteAvailable !== undefined) {
+      assert(typeof app.websiteAvailable === 'boolean' && (!app.websiteAvailable || isNonEmptyString(app.productUrl)),
+        `${rel}: websiteAvailable must be a boolean and requires productUrl when true`, errors);
+    }
     if (app.productUrl !== undefined) {
       const productSite = /^https:\/\/[a-z0-9]+(?:-[a-z0-9]+)*\.lesstk\.app\/$/;
       const externalSites = {

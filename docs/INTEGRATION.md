@@ -129,6 +129,7 @@ lesstk-app/
 | `order` | 大于等于 `1` 的整数，全站唯一；决定首页章节和菜单排列顺序 |
 | `status` | 仅允许：`concept` / `in_development` / `beta` / `in_review` / `released` |
 | `appStoreUrl` | **当 `status !== "released"` 时必须为空字符串 `""`**；只有 `status === "released"` 时才允许填写 `https://apps.apple.com/...` 链接 |
+| `websiteAvailable` | 可选布尔值。仅在已核实官网正式开放下载和购买后设为 `true`，同时提供 `productUrl`。首页将产品列入可用清单并移出 Beta 报名。官网开售不改变 App Store 的 `status` 和 `appStoreUrl`。下线含有旧状态的分享图后，缺图的语言和渠道会使用对应的品牌图。重新导出产品图后自动恢复。 |
 | `productUrl` | 可选。已核实的独立产品官网首页，格式为 `https://<产品子域名>.lesstk.app/`。Quaver 另支持固定地址 `https://lesstk.com/en/quaver`。上架后详情页保留产品官网入口，未发售时不提供测试收银台和安装包。 |
 | `appStoreUrlCN` | 可选。实测有效的中国大陆商店链接，只能用于已上架产品，路径必须是 `/cn/app/` 且数字 ID 与 `appStoreUrl` 一致。不检测或切换用户所在地区。 |
 | `pageTitle` | 可选。用于详情页和社交分享卡片的描述性标题，默认使用产品名。站点名自动追加。 |
