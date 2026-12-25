@@ -1,21 +1,21 @@
 {
-  "checkedAt": "2026-12-22",
+  "checkedAt": "2026-12-25",
   "apps": {
     "ai-server": {
       "id": 6841816432,
       "regions": {
         "US": {"currency": "USD", "download": 0.0, "monthly": 3.99, "yearly": 29.99, "lifetime": 89.99},
-        "HK": {"currency": "HKD", "download": 0.0, "monthly": 32, "yearly": 228, "lifetime": 688, "storeSlug": "ai-server-ssh-終端機與主機監控"},
-        "TW": {"currency": "TWD", "download": 0.0, "monthly": 120, "yearly": 990, "lifetime": 2990, "storeSlug": "ai-server-ssh-終端機與主機監控"},
+        "HK": {"currency": "HKD", "download": 0, "yearly": 228, "monthly": 32, "lifetime": 688, "storeSlug": "lesstk-ssh-終端機與主機監控"},
+        "TW": {"currency": "TWD", "download": 0, "yearly": 990, "monthly": 120, "lifetime": 2990, "storeSlug": "lesstk-ssh-終端機與主機監控"},
         "SG": {"currency": "SGD", "download": 0.0, "monthly": 5.98, "yearly": 39.98, "lifetime": 129.98},
-        "JP": {"currency": "JPY", "download": 0.0, "monthly": 600, "yearly": 5000, "lifetime": 15000, "storeSlug": "ai-server-ssh-とサーバー監視"},
-        "KR": {"currency": "KRW", "download": 0.0, "monthly": 6600, "yearly": 49000, "lifetime": 149000, "storeSlug": "ai-server-ssh-终端与服务器监控"},
-        "DE": {"currency": "EUR", "download": 0.0, "monthly": 3.99, "yearly": 34.99, "lifetime": 99.99, "storeSlug": "ai-server-ssh-终端与服务器监控"},
-        "ES": {"currency": "EUR", "download": 0.0, "monthly": 3.99, "yearly": 34.99, "lifetime": 99.99, "storeSlug": "ai-server-terminal-ssh"},
+        "JP": {"currency": "JPY", "download": 0, "yearly": 5000, "monthly": 600, "lifetime": 15000, "storeSlug": "lesstk-ssh-サーバー監視とターミナル"},
+        "KR": {"currency": "KRW", "download": 0, "yearly": 49000, "monthly": 6600, "lifetime": 149000, "storeSlug": "lesstk-ssh-终端与服务器监控"},
+        "DE": {"currency": "EUR", "download": 0, "yearly": 34.99, "monthly": 3.99, "lifetime": 99.99, "storeSlug": "lesstk-ssh-终端与服务器监控"},
+        "ES": {"currency": "EUR", "download": 0, "yearly": 34.99, "monthly": 3.99, "lifetime": 99.99, "storeSlug": "lesstk-ssh-monitor-linux"},
         "GB": {"currency": "GBP", "download": 0.0, "monthly": 3.99, "yearly": 29.99, "lifetime": 89.99},
         "CA": {"currency": "CAD", "download": 0.0, "monthly": 4.99, "yearly": 39.99, "lifetime": 119.99},
         "AU": {"currency": "AUD", "download": 0.0, "monthly": 5.99, "yearly": 49.99, "lifetime": 149.99},
-        "MX": {"currency": "MXN", "download": 0.0, "monthly": 89, "yearly": 599, "lifetime": 1999, "storeSlug": "ai-server-terminal-ssh"}
+        "MX": {"currency": "MXN", "download": 0, "yearly": 599, "monthly": 89, "lifetime": 1999, "storeSlug": "lesstk-ssh-monitor-linux"}
       }
     },
     "squeeze": {

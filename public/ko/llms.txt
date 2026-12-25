@@ -4,7 +4,7 @@
 
 ## 앱
 
-2026. 12. 22. 확인 기준입니다. 최신 가격은 App Store에서 확인하세요.
+2026. 12. 25. 확인 기준입니다. 최신 가격은 App Store에서 확인하세요.
 
 - [Lesstk SSH (App Store 등록 이름: AI Server)](https://lesstk.app/ko/apps/ai-server/): App Store에서 이용 가능 · iOS 17+, iPadOS 17+, macOS 14+ · 호스트 2대 무료, Pro 구독 또는 평생 이용권 · SSH 직접 연결, 기본 진단 공유 꺼짐
   Linux 모니터링과 AI 진단을 지원하는 SSH 클라이언트 · Mac용 읽기 전용 스킬 12개. 쓰기 승인은 인수의 SHA-256 해시에 연결되며 한 번만 유효하고 15분 후 만료됩니다.

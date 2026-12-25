@@ -4,7 +4,7 @@
 
 ## Apps
 
-Prix relevés le 22 déc. 2026. Consultez l’App Store pour connaître le tarif en vigueur.
+Prix relevés le 25 déc. 2026. Consultez l’App Store pour connaître le tarif en vigueur.
 
 - [Lesstk SSH (nom sur l’App Store : AI Server)](https://lesstk.app/fr/apps/ai-server/): Disponible sur l’App Store · iOS 17+, iPadOS 17+, macOS 14+ · 2 hôtes gratuits, Pro par abonnement ou achat unique · SSH direct, partage des diagnostics désactivé par défaut
   Client SSH pour la supervision Linux et le diagnostic assisté par IA · 12 outils en lecture seule sur Mac. Chaque autorisation d’écriture est liée à l’empreinte SHA-256 des paramètres, valable une fois et pendant 15 minutes.

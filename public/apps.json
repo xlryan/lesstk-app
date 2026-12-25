@@ -1,7 +1,7 @@
 {
   "brand": "lesstk",
   "domain": "https://lesstk.app",
-  "generatedAt": "2026-12-24",
+  "generatedAt": "2026-12-25",
   "apps": [
     {
       "slug": "ai-server",
@@ -15,7 +15,7 @@
         "macOS 14+"
       ],
       "url": "https://lesstk.app/apps/ai-server/",
-      "appStoreUrl": "https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432",
+      "appStoreUrl": "https://apps.apple.com/us/app/lesstk-ssh-server-monitor/id6841816432",
       "storeRegions": [
         "US",
         "HK",

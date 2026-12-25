@@ -4,7 +4,7 @@
 
 ## 应用
 
-价格更新于 2026年12月22日，以 App Store 实际显示为准。
+价格更新于 2026年12月25日，以 App Store 实际显示为准。
 
 - [Lesstk SSH（App Store 名称：AI Server）](https://lesstk.app/zh-hans/apps/ai-server/): 已在 App Store 上架 · iOS 17+, iPadOS 17+, macOS 14+ · 免费保存 2 台主机，Pro 可订阅或买断 · SSH 直连，默认关闭诊断共享
   iOS 与 Mac SSH 客户端，支持 Linux 监控与 AI 辅助诊断 · Mac 技能库包含 12 项只读技能。写入授权绑定参数的 SHA-256 摘要，仅限使用一次，15 分钟后过期。

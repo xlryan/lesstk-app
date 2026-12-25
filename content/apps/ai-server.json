@@ -30,7 +30,7 @@
     "Español"
   ],
   "storeRegions": ["US", "HK", "TW", "SG", "JP", "KR", "DE", "ES", "GB", "CA", "AU", "MX"],
-  "appStoreUrl": "https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432",
+  "appStoreUrl": "https://apps.apple.com/us/app/lesstk-ssh-server-monitor/id6841816432",
   "pricing": {
     "model": "freemium_with_lifetime",
     "summary": "Save up to 2 servers for free. Pro removes the limit and adds 5 diagnostic skills.",

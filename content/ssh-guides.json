@@ -67,7 +67,7 @@
     ],
     "sources": [
       {"label": "Termius · Current plan comparison", "url": "https://termius.com/pricing"},
-      {"label": "Apple · AI Server listing and purchases", "url": "https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432"}
+      {"label": "Apple · AI Server listing and purchases", "url": "https://apps.apple.com/us/app/lesstk-ssh-server-monitor/id6841816432"}
     ],
     "related": ["ssh-without-subscription", "ssh-client-mac"],
     "tool": "docker"
@@ -219,7 +219,7 @@
       }
     ],
     "sources": [
-      {"label": "Apple · AI Server in-app purchases", "url": "https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432"},
+      {"label": "Apple · AI Server in-app purchases", "url": "https://apps.apple.com/us/app/lesstk-ssh-server-monitor/id6841816432"},
       {"label": "Apple · SSH and SFTP in Terminal", "url": "https://support.apple.com/guide/terminal/connect-to-servers-trml1018/mac"}
     ],
     "related": ["termius-alternative", "ssh-client-mac"],
