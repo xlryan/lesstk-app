@@ -1,0 +1,45 @@
+{
+  "product": "Quaver Piano",
+  "language": "English",
+  "choose": "Language",
+  "navigation": "Product information",
+  "contact": "Contact support",
+  "updated": "Updated December 29, 2026",
+  "license": "Apple Standard End User License Agreement",
+  "manage": "How to cancel a subscription with Apple",
+  "privacy": {
+    "title": "Privacy policy",
+    "lead": "You can practice offline without creating an account. Your scores, practice history and performances stay on your device.",
+    "sections": [
+      ["What this covers", "This policy covers the standalone Quaver Piano app for iPhone, iPad and Mac. The Quaver website, mini program and other apps have their own policies."],
+      ["What does the developer collect?", "The developer collects no personal data through the app. Quaver Piano has no advertising, third-party analytics or cross-app tracking. It does not send your practice history, device identifiers or audio to the developer."],
+      ["Microphone and keyboard", "Play-along practice, tuning, chord recognition and sight-singing can use the microphone. The app analyzes sound on your device without saving or uploading microphone audio. Bluetooth can connect a nearby MIDI keyboard. When you record a performance, the app can save note events, velocities and timing locally. You can revoke these permissions in system settings and keep using the on-screen keys."],
+      ["Storage and deletion", "Imported score copies, notes, practice reports, progress, daily usage, tracks and preferences are stored locally. You can remove imported copies and tracks in the app. Removing a copy leaves your original file intact. To clear all copies, also check any app data your system retained, device backups and exported files. The developer has no server copy of this data."],
+      ["Backups and sharing", "Quaver Piano does not sync practice data via iCloud. Device backups depend on your system settings. When you choose a cloud file, export a score or share content, your system may contact the file service you select. Recipients handle the files you choose under their own policies."],
+      ["Subscriptions and network access", "The app may check entitlements through Apple’s StoreKit at launch or when you return. Viewing prices, purchases, offer redemption, restores and subscription management may require internet access. Apple handles payments. The app checks verified transactions to determine access. The developer does not receive payment card numbers, passwords or offer codes."],
+      ["Web pages and support", "When you open a policy, support, license or score credit link, your browser visits the linked website. These product information pages contain no analytics scripts. The hosting provider may process IP addresses, request paths and times to serve and secure the site or investigate issues. We use information you email only to answer and resolve your request. We delete it when no longer needed unless retention is required by law. You can email us to request access or deletion. Policy updates will appear here."]
+    ]
+  },
+  "support": {
+    "title": "Practice help and support",
+    "lead": "Start with one measure on the on-screen keyboard. No sign-in or piano connection is required.",
+    "sections": [
+      ["How do I practice offline?", "Choose a built-in score in the library. Listen first, then practice the left or right hand. Slow down or loop a short passage. Scores, sounds and recognition tools come with the app."],
+      ["Why did my library time run out?", "The free plan includes 10 minutes of library practice per day. Reading a static score, pausing and leaving the app in the background do not use time. Your allowance resets the next day. You can still use the first three lessons and the basic metronome."],
+      ["No sound or missed notes?", "Check the volume and audio output. For microphone input, grant permission, turn off background music and play a clear single note. For a MIDI keyboard, check the cable or Bluetooth connection and select the input device."],
+      ["How do I restore Pro on a new device?", "Sign in to the App Store with the Apple Account you used to subscribe. Connect to the internet, open Quaver Piano Pro in the app’s settings and choose Restore purchases. Restoring a subscription does not transfer your practice history or scores."],
+      ["How do I report a problem?", "Email your device model, OS and app versions, the steps you took and what happened. Please leave out passwords, billing details, private scores and recordings."]
+    ]
+  },
+  "terms": {
+    "title": "Terms of use and subscriptions",
+    "lead": "Quaver Piano is free to download. Keep using the free features or choose an annual Quaver Piano Pro subscription.",
+    "sections": [
+      ["App license", "Apple’s Standard End User License Agreement applies to this app. The full agreement is linked below. Please import or share only music and performances you have the right to use. See the edition details in the app for credits and licenses for included scores."],
+      ["Free and Pro access", "The free plan includes the first three lessons, a basic metronome and 10 minutes of daily library practice. Pro unlocks all ten lessons, unlimited library practice, MIDI and MusicXML import, progress comparisons and additional piano rooms."],
+      ["Annual subscription", "Quaver Piano Pro renews automatically every year. There is no free trial. Check the price and currency on Apple’s confirmation screen before subscribing. Apple charges your account when you confirm the purchase."],
+      ["Renewal and cancellation", "To stop renewal, cancel in your Apple Account subscription settings at least 24 hours before the end of the current period. Apple may charge for renewal within the last 24 hours of the period. Access normally continues until your paid period ends. Deleting the app does not cancel the subscription."],
+      ["Restore purchases", "Sign in to the App Store with the original Apple Account. While online, open Quaver Piano Pro in the app’s settings and choose Restore purchases. Apple handles billing and refunds."]
+    ]
+  }
+}

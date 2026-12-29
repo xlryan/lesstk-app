@@ -1,3 +1,4 @@
+import { buildPianoPages } from './quaver-piano.mjs';
 import { prepareGeo } from './geo.mjs';
 import { prepareDiscover } from './discover.mjs';
 import { loadProjects } from './discover-data.mjs';
@@ -859,6 +860,8 @@ export function buildSite() {
       .join('\n')}\n</urlset>\n`
   );
   writeOut('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.brand.domain}/sitemap.xml\n`);
+
+  buildPianoPages({ origin:site.brand.domain, writeOut, esc });
 
   console.log(`Built lesstk.app into public/: ${apps.length} app pages + home + privacy + support + 404 + sitemap + ${projects.length} third-party listings`);
 }
