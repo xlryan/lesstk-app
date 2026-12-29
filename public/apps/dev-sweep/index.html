@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DevSweep: Developer tools for Mac — lesstk</title>
-<meta name="description" content="Check how much space each project uses. Preview caches you can rebuild and review old releases separately.">
+<meta name="description" content="Find duplicate model weights, review simulator runtimes and clear build caches on your Mac.">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/apps/dev-sweep/">
-<meta property="og:description" content="Check how much space each project uses. Preview caches you can rebuild and review old releases separately.">
+<meta property="og:description" content="Find duplicate model weights, review simulator runtimes and clear build caches on your Mac.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/apps/dev-sweep/">
-<meta name="twitter:description" content="Check how much space each project uses. Preview caches you can rebuild and review old releases separately.">
+<meta name="twitter:description" content="Find duplicate model weights, review simulator runtimes and clear build caches on your Mac.">
 <meta property="og:site_name" content="lesstk">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="DevSweep — Clear build caches and keep your releases">
+<meta property="og:title" content="DevSweep — AI models and build caches on your Mac">
 <meta property="og:image" content="https://lesstk.app/assets/posters/en/dev-sweep-og.jpg?v=cb34fba46518">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="lesstk — Independent apps for iPhone, iPad and Mac">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:title" content="DevSweep — Clear build caches and keep your releases">
+<meta name="twitter:title" content="DevSweep — AI models and build caches on your Mac">
 <meta name="twitter:image" content="https://lesstk.app/assets/share/en/dev-sweep.jpg?v=9c21862ba830">
 <meta name="twitter:image:alt" content="lesstk — Less talk. Just tools.">
 <script>// Only these coarse categories can leave the browser.
@@ -114,7 +114,7 @@ function entrySource() {
 <link rel="stylesheet" href="/styles.css?v=35990b004a62">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/","description":"lesstk is an independent studio making native apps for iPhone, iPad and Mac. Each app explains what stays on your device and which features use online services.","email":"hello@lesstk.app","sameAs":["https://x.com/xiaolianme","https://bsky.app/profile/lesstk.bsky.social"]},{"@type":"SoftwareApplication","@id":"https://lesstk.app/apps/dev-sweep/#software","name":"DevSweep","url":"https://lesstk.app/apps/dev-sweep/","headline":"Build cache cleanup for Mac developers","description":"DevSweep, formerly ModelVault, starts with a read-only scan. Choose a local Git project and check paths, sizes and what the next build will need to recreate.","operatingSystem":["macOS 14+"],"applicationCategory":"DeveloperApplication","featureList":["Review Xcode and SwiftPM caches by project","Files analyzed on your Mac"],"creativeWorkStatus":"Available on our website","publisher":{"@id":"https://lesstk.app/#organization"}},{"@type":"FAQPage","@id":"https://lesstk.app/apps/dev-sweep/#faq","url":"https://lesstk.app/apps/dev-sweep/#faq","inLanguage":"en","about":{"@id":"https://lesstk.app/apps/dev-sweep/#software"},"mainEntity":[{"@type":"Question","name":"Do I need to buy DevSweep if I own ModelVault?","acceptedAnswer":{"@type":"Answer","text":"No. Your ModelVault license still works. Quit ModelVault before opening DevSweep so only one app uses the shared history."}},{"@type":"Question","name":"Can I restore everything I remove?","acceptedAnswer":{"@type":"Answer","text":"You can restore eligible files while they remain in the Trash. Removing Apple simulators or runtimes is permanent."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/","description":"lesstk is an independent studio making native apps for iPhone, iPad and Mac. Each app explains what stays on your device and which features use online services.","email":"hello@lesstk.app","sameAs":["https://x.com/xiaolianme","https://bsky.app/profile/lesstk.bsky.social"]},{"@type":"SoftwareApplication","@id":"https://lesstk.app/apps/dev-sweep/#software","name":"DevSweep","url":"https://lesstk.app/apps/dev-sweep/","headline":"Mac cleanup for developers and local AI","description":"DevSweep scans your Mac locally. See how much space you can reclaim, then review model files, simulators and old builds separately.","operatingSystem":["macOS 14+"],"applicationCategory":"DeveloperApplication","featureList":["Map disk usage and compare duplicate model files","Files analyzed on your Mac"],"creativeWorkStatus":"Available on our website","publisher":{"@id":"https://lesstk.app/#organization"}},{"@type":"FAQPage","@id":"https://lesstk.app/apps/dev-sweep/#faq","url":"https://lesstk.app/apps/dev-sweep/#faq","inLanguage":"en","about":{"@id":"https://lesstk.app/apps/dev-sweep/#software"},"mainEntity":[{"@type":"Question","name":"Do I need to buy DevSweep if I own ModelVault?","acceptedAnswer":{"@type":"Answer","text":"No. Your ModelVault license still works. Quit ModelVault before opening DevSweep so only one app uses the shared history."}},{"@type":"Question","name":"Can I restore everything I remove?","acceptedAnswer":{"@type":"Answer","text":"You can restore eligible files while they remain in the Trash. Removing Apple simulators or runtimes is permanent."}}]}]}</script>
 </head>
 <body>
 
@@ -151,8 +151,8 @@ function entrySource() {
           <div class="icon img-icon"><img src="/assets/dev-sweep/icon.png" alt="DevSweep icon"></div>
           <h1>DevSweep</h1>
         </div>
-        <p class="sub-lede">Clear the build cache. Keep the release.</p>
-        <p class="sub-summary">DevSweep, formerly ModelVault, starts with a read-only scan. Choose a local Git project and check paths, sizes and what the next build will need to recreate.</p>
+        <p class="sub-lede">Make room for your next model.</p>
+        <p class="sub-summary">DevSweep scans your Mac locally. See how much space you can reclaim, then review model files, simulators and old builds separately.</p>
         <div class="app-actions" style="margin-top:28px">
           <a class="btn big" href="https://devsweep.lesstk.app/">Visit the DevSweep website <span class="arr">→</span></a>
           <a class="link" href="/privacy/#dev-sweep">Privacy &amp; data handling</a>
@@ -162,19 +162,15 @@ function entrySource() {
         <div class="meta-row"><span>Category</span><b>Developer tools for Mac</b></div>
         <div class="meta-row"><span>Platforms</span><b>macOS 14+</b></div>
         <div class="meta-row"><span>Languages</span><b>English, 简体中文</b></div>
-        <div class="meta-row"><span>Pricing</span><b>Clean one project at a time for free. Pay US$19 once for DevSweep Pro on up to two Macs you control.</b></div>
+        <div class="meta-row"><span>Pricing</span><b>Pro · US$19 once for up to 2 Macs</b></div>
         <div class="meta-row"><span>Highlights</span><b>One payment · Keep the version you buy</b></div>
       </div>
     </div>
 
     <div class="stage" style="margin-top:56px;padding:0">
-      <div class="generic-card">
-    <span class="kicker mono">Developer tools for Mac · macOS 14+</span>
-    <blockquote>Check how much space each project uses. Preview caches you can rebuild and review old releases separately.</blockquote>
-    <ul><li>Search by project, tool or path. </li><li>See why a file in use was skipped. </li><li>Preview selected caches before moving them to the Trash. </li></ul>
-  </div>
+      <div class="shot-frame"><img src="/assets/dev-sweep/en-overview.webp" alt="DevSweep shows local AI models, rebuildable caches and items to review." loading="eager"></div>
       <div class="caption mono">
-        <span>DevSweep features</span>
+        <span>DevSweep 1.2 · Sample scan</span>
         <span>Available on our website</span>
       </div>
     </div>
@@ -186,12 +182,16 @@ function entrySource() {
         <h2>Capabilities <span class="serif">&amp; architecture.</span></h2>
         <div class="cap-grid">
           <div class="cap-card">
+                <h3>Review simulators and app leftovers</h3>
+                <ul><li>Check Xcode runtimes and Android system images against the devices that use them. Possible leftovers in Application Support stay in place until you review them.</li></ul>
+              </div>
+          <div class="cap-card">
                 <h3>Review old builds separately</h3>
                 <ul><li>Selecting all caches leaves release packages out. You can archive a build to another disk and verify the copy before moving the original to the Trash.</li></ul>
               </div>
           <div class="cap-card">
                 <h3>When you have several projects</h3>
-                <ul><li>Pro adds batch cleanup across projects, long-term storage trends and local model management.</li></ul>
+                <ul><li>Clean one project at a time for free. Pro adds batch cleanup across projects, storage trends and local model cleanup.</li></ul>
               </div>
         </div>
       </div>

@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DevSweep — Herramientas de desarrollo para Mac | lesstk</title>
-<meta name="description" content="Comprueba cuánto ocupa cada proyecto. Consulta las cachés que puedes regenerar y revisa las versiones anteriores por separado.">
+<meta name="description" content="Localiza pesos de modelos duplicados, revisa los entornos de simulación y borra la caché de compilación del Mac.">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/es/apps/dev-sweep/">
-<meta property="og:description" content="Comprueba cuánto ocupa cada proyecto. Consulta las cachés que puedes regenerar y revisa las versiones anteriores por separado.">
+<meta property="og:description" content="Localiza pesos de modelos duplicados, revisa los entornos de simulación y borra la caché de compilación del Mac.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/es/apps/dev-sweep/">
-<meta name="twitter:description" content="Comprueba cuánto ocupa cada proyecto. Consulta las cachés que puedes regenerar y revisa las versiones anteriores por separado.">
+<meta name="twitter:description" content="Localiza pesos de modelos duplicados, revisa los entornos de simulación y borra la caché de compilación del Mac.">
 <meta property="og:site_name" content="lesstk">
 <meta property="og:locale" content="es_ES">
-<meta property="og:title" content="DevSweep — Limpia la caché y conserva tus versiones publicadas">
+<meta property="og:title" content="DevSweep — Modelos de IA y cachés de compilación en tu Mac">
 <meta property="og:image" content="https://lesstk.app/assets/posters/es/dev-sweep-og.jpg?v=870d05768733">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="lesstk — Apps independientes para iPhone, iPad y Mac">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:title" content="DevSweep — Limpia la caché y conserva tus versiones publicadas">
+<meta name="twitter:title" content="DevSweep — Modelos de IA y cachés de compilación en tu Mac">
 <meta name="twitter:image" content="https://lesstk.app/assets/share/es/dev-sweep.jpg?v=c06d8e4a0a42">
 <meta name="twitter:image:alt" content="lesstk — Menos palabras. Mejores herramientas.">
 <script>// Only these coarse categories can leave the browser.
@@ -114,7 +114,7 @@ function entrySource() {
 <link rel="stylesheet" href="/styles.css?v=35990b004a62">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/es/","description":"lesstk es un estudio independiente de apps nativas para iPhone, iPad y Mac. Cada app explica qué datos se guardan en el dispositivo y qué funciones utilizan servicios en línea.","email":"hello@lesstk.app","sameAs":["https://x.com/xiaolianme","https://bsky.app/profile/lesstk.bsky.social"]},{"@type":"SoftwareApplication","@id":"https://lesstk.app/apps/dev-sweep/#software","name":"DevSweep","url":"https://lesstk.app/es/apps/dev-sweep/","headline":"Limpieza de cachés de compilación para desarrolladores de Mac","description":"DevSweep, antes ModelVault, empieza con un análisis de solo lectura. Elige un proyecto Git local y comprueba las rutas, los tamaños y lo que habrá que regenerar al compilar de nuevo.","operatingSystem":["macOS 14+"],"applicationCategory":"DeveloperApplication","featureList":["Revisa las cachés de Xcode y SwiftPM por proyecto","Análisis local en el Mac"],"creativeWorkStatus":"Disponible en nuestra web","publisher":{"@id":"https://lesstk.app/#organization"}},{"@type":"FAQPage","@id":"https://lesstk.app/es/apps/dev-sweep/#faq","url":"https://lesstk.app/es/apps/dev-sweep/#faq","inLanguage":"es","about":{"@id":"https://lesstk.app/apps/dev-sweep/#software"},"mainEntity":[{"@type":"Question","name":"¿Tengo que comprar DevSweep si ya tengo ModelVault?","acceptedAnswer":{"@type":"Answer","text":"No. Tu licencia de ModelVault sigue siendo válida. Cierra ModelVault antes de abrir DevSweep para que solo una app use el historial compartido."}},{"@type":"Question","name":"¿Puedo recuperar todo lo que elimine?","acceptedAnswer":{"@type":"Answer","text":"Puedes restaurar los archivos compatibles mientras sigan en la papelera. La eliminación de simuladores o entornos de ejecución de Apple es irreversible."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/es/","description":"lesstk es un estudio independiente de apps nativas para iPhone, iPad y Mac. Cada app explica qué datos se guardan en el dispositivo y qué funciones utilizan servicios en línea.","email":"hello@lesstk.app","sameAs":["https://x.com/xiaolianme","https://bsky.app/profile/lesstk.bsky.social"]},{"@type":"SoftwareApplication","@id":"https://lesstk.app/apps/dev-sweep/#software","name":"DevSweep","url":"https://lesstk.app/es/apps/dev-sweep/","headline":"Limpieza del Mac para desarrollo e IA local","description":"DevSweep analiza los archivos en tu Mac y muestra cuánto espacio puedes recuperar. Revisa por separado los modelos, los simuladores y las compilaciones antiguas.","operatingSystem":["macOS 14+"],"applicationCategory":"DeveloperApplication","featureList":["Visualiza el uso del disco y compara modelos duplicados","Análisis local en el Mac"],"creativeWorkStatus":"Disponible en nuestra web","publisher":{"@id":"https://lesstk.app/#organization"}},{"@type":"FAQPage","@id":"https://lesstk.app/es/apps/dev-sweep/#faq","url":"https://lesstk.app/es/apps/dev-sweep/#faq","inLanguage":"es","about":{"@id":"https://lesstk.app/apps/dev-sweep/#software"},"mainEntity":[{"@type":"Question","name":"¿Tengo que comprar DevSweep si ya tengo ModelVault?","acceptedAnswer":{"@type":"Answer","text":"No. Tu licencia de ModelVault sigue siendo válida. Cierra ModelVault antes de abrir DevSweep para que solo una app use el historial compartido."}},{"@type":"Question","name":"¿Puedo recuperar todo lo que elimine?","acceptedAnswer":{"@type":"Answer","text":"Puedes restaurar los archivos compatibles mientras sigan en la papelera. La eliminación de simuladores o entornos de ejecución de Apple es irreversible."}}]}]}</script>
 </head>
 <body>
 
@@ -151,8 +151,8 @@ function entrySource() {
           <div class="icon img-icon"><img src="/assets/dev-sweep/icon.png" alt="Icono de DevSweep"></div>
           <h1>DevSweep</h1>
         </div>
-        <p class="sub-lede">Limpia la caché de compilación. Conserva la versión publicada.</p>
-        <p class="sub-summary">DevSweep, antes ModelVault, empieza con un análisis de solo lectura. Elige un proyecto Git local y comprueba las rutas, los tamaños y lo que habrá que regenerar al compilar de nuevo.</p>
+        <p class="sub-lede">Haz sitio para tu próximo modelo.</p>
+        <p class="sub-summary">DevSweep analiza los archivos en tu Mac y muestra cuánto espacio puedes recuperar. Revisa por separado los modelos, los simuladores y las compilaciones antiguas.</p>
         <div class="app-actions" style="margin-top:28px">
           <a class="btn big" href="https://devsweep.lesstk.app/">Visite el sitio web de DevSweep <span class="arr">→</span></a>
           <a class="link" href="/es/privacy/#dev-sweep">Privacidad y manejo de datos</a>
@@ -162,19 +162,15 @@ function entrySource() {
         <div class="meta-row"><span>Categoría</span><b>Herramientas de desarrollo para Mac</b></div>
         <div class="meta-row"><span>Plataformas</span><b>macOS 14+</b></div>
         <div class="meta-row"><span>Idiomas</span><b>inglés, chino simplificado</b></div>
-        <div class="meta-row"><span>Precios</span><b>Limpia un proyecto a la vez gratis. Con un pago único de US$19 puedes usar DevSweep Pro en un máximo de dos Mac que administres.</b></div>
+        <div class="meta-row"><span>Precios</span><b>Pro · US$19 una vez para hasta 2 Macs</b></div>
         <div class="meta-row"><span>Lo más destacado</span><b>Un pago · Conserva la versión que compras</b></div>
       </div>
     </div>
 
     <div class="stage" style="margin-top:56px;padding:0">
-      <div class="generic-card">
-    <span class="kicker mono">Herramientas de desarrollo para Mac · macOS 14+</span>
-    <blockquote>Comprueba cuánto ocupa cada proyecto. Consulta las cachés que puedes regenerar y revisa las versiones anteriores por separado.</blockquote>
-    <ul><li>Busca por proyecto, herramienta o ruta. </li><li>Averigua por qué se omitió un archivo en uso. </li><li>Revisa las cachés seleccionadas antes de moverlas a la papelera. </li></ul>
-  </div>
+      <div class="shot-frame"><img src="/assets/dev-sweep/en-overview.webp" alt="DevSweep muestra modelos locales de IA, cachés que se pueden volver a generar y archivos pendientes de revisión." loading="eager"></div>
       <div class="caption mono">
-        <span>Resumen de DevSweep</span>
+        <span>DevSweep 1.2 · Ejemplo de análisis</span>
         <span>Disponible en nuestra web</span>
       </div>
     </div>
@@ -186,12 +182,16 @@ function entrySource() {
         <h2>Funciones <span class="serif">y arquitectura</span></h2>
         <div class="cap-grid">
           <div class="cap-card">
+                <h3>Revisa simuladores y restos de aplicaciones</h3>
+                <ul><li>Comprueba qué dispositivos usan cada entorno de Xcode o imagen de Android. Los posibles restos en Application Support se conservan hasta que los revises.</li></ul>
+              </div>
+          <div class="cap-card">
                 <h3>Revisa las compilaciones anteriores por separado</h3>
                 <ul><li>Al seleccionar todas las cachés, los paquetes de distribución quedan fuera. Puedes archivar una compilación en otro disco y verificar la copia antes de mover el original a la papelera.</li></ul>
               </div>
           <div class="cap-card">
                 <h3>Cuando tienes varios proyectos</h3>
-                <ul><li>Pro permite limpiar varios proyectos a la vez, consultar la evolución del uso del disco a largo plazo y gestionar modelos locales.</li></ul>
+                <ul><li>Limpia un proyecto a la vez gratis. Con Pro puedes limpiar varios a la vez, ver cómo cambia el uso del disco y eliminar modelos locales.</li></ul>
               </div>
         </div>
       </div>

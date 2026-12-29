@@ -5,14 +5,14 @@
   "name": "DevSweep",
   "shortName": "DevSweep",
   "discovery": {
-    "headline": "Build cache cleanup for Mac developers",
-    "featureLabel": "Review Xcode and SwiftPM caches by project",
+    "headline": "Mac cleanup for developers and local AI",
+    "featureLabel": "Map disk usage and compare duplicate model files",
     "applicationCategory": "DeveloperApplication",
     "priceLabel": "US$19 once for up to 2 Macs",
     "privacyLabel": "Files analyzed on your Mac"
   },
   "category": "Developer tools for Mac",
-  "tagline": "Check how much space each project uses. Preview caches you can rebuild and review old releases separately.",
+  "tagline": "Find duplicate model weights, review simulator runtimes and clear build caches on your Mac.",
   "status": "in_development",
   "statusLabel": "Available on our website",
   "platforms": ["macOS 14+"],
@@ -23,23 +23,38 @@
   "productLocales": { "zh-Hans": "zh", "zh-Hant": "zh" },
   "pricing": {
     "model": "one_time",
-    "summary": "Clean one project at a time for free. Pay US$19 once for DevSweep Pro on up to two Macs you control.",
+    "summary": "Pro · US$19 once for up to 2 Macs",
     "highlights": ["One payment", "Keep the version you buy"]
   },
   "icon": {
     "type": "image",
     "src": "/assets/dev-sweep/icon.png"
   },
-  "preview": { "type": "none", "captionLeft": "DevSweep features" },
-  "pitch": "Clear the build cache.",
-  "pitchEmphasis": "Keep the release.",
-  "summary": "DevSweep, formerly ModelVault, starts with a read-only scan. Choose a local Git project and check paths, sizes and what the next build will need to recreate.",
+  "preview": {
+    "type": "image",
+    "src": "/assets/dev-sweep/en-overview.webp",
+    "localizedSrc": {
+      "zh-Hans": "/assets/dev-sweep/zh-overview.webp",
+      "zh-Hant": "/assets/dev-sweep/zh-overview.webp"
+    },
+    "alt": "DevSweep shows local AI models, rebuildable caches and items to review.",
+    "captionLeft": "DevSweep 1.2 · Sample scan"
+  },
+  "pitch": "Make room",
+  "pitchEmphasis": "for your next model.",
+  "summary": "DevSweep scans your Mac locally. See how much space you can reclaim, then review model files, simulators and old builds separately.",
   "highlights": [
-    { "lead": "Search by project, tool or path.", "keys": ["⌘", "F"] },
-    { "lead": "See why a file in use was skipped." },
-    { "lead": "Preview selected caches before moving them to the Trash." }
+    { "lead": "Compare model weights in Hugging Face and LM Studio." },
+    { "lead": "See which Ollama models share a layer." },
+    { "lead": "Right-click a block on the space map to copy, move or trash eligible files." }
   ],
   "sections": [
+    {
+      "title": "Review simulators and app leftovers",
+      "items": [
+        "Check Xcode runtimes and Android system images against the devices that use them. Possible leftovers in Application Support stay in place until you review them."
+      ]
+    },
     {
       "title": "Review old builds separately",
       "items": [
@@ -49,7 +64,7 @@
     {
       "title": "When you have several projects",
       "items": [
-        "Pro adds batch cleanup across projects, long-term storage trends and local model management."
+        "Clean one project at a time for free. Pro adds batch cleanup across projects, storage trends and local model cleanup."
       ]
     }
   ],

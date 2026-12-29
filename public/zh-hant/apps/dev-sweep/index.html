@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DevSweep — Mac 開發者工具 | lesstk</title>
-<meta name="description" content="查看各個專案佔用多少空間。先預覽可重建的快取，再個別檢查舊版發佈檔。">
+<meta name="description" content="找出重複的模型權重、檢查模擬器執行環境，並清理 Mac 上的建置快取。">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/zh-hant/apps/dev-sweep/">
-<meta property="og:description" content="查看各個專案佔用多少空間。先預覽可重建的快取，再個別檢查舊版發佈檔。">
+<meta property="og:description" content="找出重複的模型權重、檢查模擬器執行環境，並清理 Mac 上的建置快取。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/zh-hant/apps/dev-sweep/">
-<meta name="twitter:description" content="查看各個專案佔用多少空間。先預覽可重建的快取，再個別檢查舊版發佈檔。">
+<meta name="twitter:description" content="找出重複的模型權重、檢查模擬器執行環境，並清理 Mac 上的建置快取。">
 <meta property="og:site_name" content="lesstk">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:title" content="DevSweep — 清理建置快取，保留發佈版本">
+<meta property="og:title" content="DevSweep — 管理 Mac 上的 AI 模型與建置快取">
 <meta property="og:image" content="https://lesstk.app/assets/posters/zh-hant/dev-sweep-og.jpg?v=a24e17de57f0">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="lesstk — 為 iPhone、iPad 和 Mac 打造的獨立 App">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:title" content="DevSweep — 清理建置快取，保留發佈版本">
+<meta name="twitter:title" content="DevSweep — 管理 Mac 上的 AI 模型與建置快取">
 <meta name="twitter:image" content="https://lesstk.app/assets/share/zh-hant/dev-sweep.jpg?v=15d7b299a51b">
 <meta name="twitter:image:alt" content="lesstk — 少說一點， 工具做好一點。">
 <script>// Only these coarse categories can leave the browser.
@@ -114,7 +114,7 @@ function entrySource() {
 <link rel="stylesheet" href="/styles.css?v=35990b004a62">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/zh-hant/","description":"lesstk 是為 iPhone、iPad 和 Mac 開發原生 App 的獨立工作室。每款 App 都會說明哪些資料保留在裝置上，以及哪些功能需要連網。","email":"hello@lesstk.app","sameAs":["https://x.com/xiaolianme","https://bsky.app/profile/lesstk.bsky.social"]},{"@type":"SoftwareApplication","@id":"https://lesstk.app/apps/dev-sweep/#software","name":"DevSweep","url":"https://lesstk.app/zh-hant/apps/dev-sweep/","headline":"清理 Mac 開發專案的建置快取","description":"DevSweep 原名 ModelVault。首次掃描為唯讀。選取本機 Git 專案，核對檔案路徑、大小及下次建置時需要重新產生的內容。","operatingSystem":["macOS 14+"],"applicationCategory":"DeveloperApplication","featureList":["依專案檢查 Xcode 和 SwiftPM 快取","在 Mac 本機分析檔案"],"creativeWorkStatus":"官網已開賣","publisher":{"@id":"https://lesstk.app/#organization"}},{"@type":"FAQPage","@id":"https://lesstk.app/zh-hant/apps/dev-sweep/#faq","url":"https://lesstk.app/zh-hant/apps/dev-sweep/#faq","inLanguage":"zh-Hant","about":{"@id":"https://lesstk.app/apps/dev-sweep/#software"},"mainEntity":[{"@type":"Question","name":"已經有 ModelVault 授權，還需要購買 DevSweep 嗎？","acceptedAnswer":{"@type":"Answer","text":"不用。原授權仍然有效。兩個版本共用本機記錄，開啟 DevSweep 前請先結束 ModelVault。"}},{"@type":"Question","name":"所有清理操作都能還原嗎？","acceptedAnswer":{"@type":"Answer","text":"符合條件的檔案仍在垃圾桶時即可還原。移除 Apple 模擬器或執行環境的操作無法復原。"}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/zh-hant/","description":"lesstk 是為 iPhone、iPad 和 Mac 開發原生 App 的獨立工作室。每款 App 都會說明哪些資料保留在裝置上，以及哪些功能需要連網。","email":"hello@lesstk.app","sameAs":["https://x.com/xiaolianme","https://bsky.app/profile/lesstk.bsky.social"]},{"@type":"SoftwareApplication","@id":"https://lesstk.app/apps/dev-sweep/#software","name":"DevSweep","url":"https://lesstk.app/zh-hant/apps/dev-sweep/","headline":"Mac 開發環境與本機 AI 模型清理","description":"DevSweep 在本機掃描，先顯示可以釋放多少空間，再分別列出模型檔案、模擬器和舊版建置檔，讓你逐一確認。","operatingSystem":["macOS 14+"],"applicationCategory":"DeveloperApplication","featureList":["在空間地圖查看用量，比對重複的模型","在 Mac 本機分析檔案"],"creativeWorkStatus":"官網已開賣","publisher":{"@id":"https://lesstk.app/#organization"}},{"@type":"FAQPage","@id":"https://lesstk.app/zh-hant/apps/dev-sweep/#faq","url":"https://lesstk.app/zh-hant/apps/dev-sweep/#faq","inLanguage":"zh-Hant","about":{"@id":"https://lesstk.app/apps/dev-sweep/#software"},"mainEntity":[{"@type":"Question","name":"已經有 ModelVault 授權，還需要購買 DevSweep 嗎？","acceptedAnswer":{"@type":"Answer","text":"不用。原授權仍然有效。兩個版本共用本機記錄，開啟 DevSweep 前請先結束 ModelVault。"}},{"@type":"Question","name":"所有清理操作都能還原嗎？","acceptedAnswer":{"@type":"Answer","text":"符合條件的檔案仍在垃圾桶時即可還原。移除 Apple 模擬器或執行環境的操作無法復原。"}}]}]}</script>
 </head>
 <body>
 
@@ -151,8 +151,8 @@ function entrySource() {
           <div class="icon img-icon"><img src="/assets/dev-sweep/icon.png" alt="DevSweep 圖標"></div>
           <h1>DevSweep</h1>
         </div>
-        <p class="sub-lede">清理建置快取，保留發佈版本。</p>
-        <p class="sub-summary">DevSweep 原名 ModelVault。首次掃描為唯讀。選取本機 Git 專案，核對檔案路徑、大小及下次建置時需要重新產生的內容。</p>
+        <p class="sub-lede">給下一個模型騰空間。</p>
+        <p class="sub-summary">DevSweep 在本機掃描，先顯示可以釋放多少空間，再分別列出模型檔案、模擬器和舊版建置檔，讓你逐一確認。</p>
         <div class="app-actions" style="margin-top:28px">
           <a class="btn big" href="https://devsweep.lesstk.app/zh/">造訪 DevSweep 網站 <span class="arr">→</span></a>
           <a class="link" href="/zh-hant/privacy/#dev-sweep">隱私和資料處理</a>
@@ -162,19 +162,15 @@ function entrySource() {
         <div class="meta-row"><span>類別</span><b>Mac 開發者工具</b></div>
         <div class="meta-row"><span>平台</span><b>macOS 14+</b></div>
         <div class="meta-row"><span>語言</span><b>英文、簡體中文</b></div>
-        <div class="meta-row"><span>價格</span><b>每次清理一個專案免費。只需 US$19 即可買斷 DevSweep Pro，最多可在你管理的兩台 Mac 上使用。</b></div>
+        <div class="meta-row"><span>價格</span><b>Pro 一次付費 US$19，最多兩部 Mac</b></div>
         <div class="meta-row"><span>亮點</span><b>一次付費 · 購買的版本可持續使用</b></div>
       </div>
     </div>
 
     <div class="stage" style="margin-top:56px;padding:0">
-      <div class="generic-card">
-    <span class="kicker mono">Mac 開發者工具 · macOS 14+</span>
-    <blockquote>查看各個專案佔用多少空間。先預覽可重建的快取，再個別檢查舊版發佈檔。</blockquote>
-    <ul><li>依專案、工具或路徑搜尋。 </li><li>查看使用中的檔案遭略過的原因。 </li><li>先預覽選取的快取，再移到垃圾桶。 </li></ul>
-  </div>
+      <div class="shot-frame"><img src="/assets/dev-sweep/zh-overview.webp" alt="DevSweep 顯示本機 AI 模型、可重建的快取和需要個別檢查的項目。" loading="eager"></div>
       <div class="caption mono">
-        <span>DevSweep 功能概覽</span>
+        <span>DevSweep 1.2 · 掃描範例</span>
         <span>官網已開賣</span>
       </div>
     </div>
@@ -186,12 +182,16 @@ function entrySource() {
         <h2>功能 <span class="serif">與架構</span></h2>
         <div class="cap-grid">
           <div class="cap-card">
+                <h3>檢查模擬器與應用程式殘留檔案</h3>
+                <ul><li>查看哪些裝置正在使用 Xcode 執行環境或 Android 系統映像檔。Application Support 中疑似殘留的檔案會保留，等你確認。</li></ul>
+              </div>
+          <div class="cap-card">
                 <h3>個別檢查舊版建置檔</h3>
                 <ul><li>全選快取不會選取發佈檔。可以先將建置檔封存至另一部磁碟，驗證副本後再將原始檔移到垃圾桶。</li></ul>
               </div>
           <div class="cap-card">
                 <h3>一次清理多個專案</h3>
-                <ul><li>Pro 支援跨專案批次清理、查看長期空間使用趨勢及管理本機模型。</li></ul>
+                <ul><li>每次可免費清理一個專案。Pro 支援跨專案批次清理、儲存空間用量趨勢及本機模型清理。</li></ul>
               </div>
         </div>
       </div>

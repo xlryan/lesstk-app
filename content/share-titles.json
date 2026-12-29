@@ -90,14 +90,14 @@
     "de": "Neue Dateinamen vor dem Umbenennen prüfen"
   },
   "dev-sweep": {
-    "en": "Clear build caches and keep your releases",
-    "zh-Hans": "清理构建缓存，保留发布包",
-    "zh-Hant": "清理建置快取，保留發佈版本",
-    "ja": "ビルドキャッシュを整理してリリース版を残す",
-    "ko": "빌드 캐시를 정리하고 배포본은 보관하세요",
-    "es": "Limpia la caché y conserva tus versiones publicadas",
-    "fr": "Nettoyez le cache de compilation et gardez vos versions publiées",
-    "de": "Build-Caches leeren und Releases behalten"
+    "en": "AI models and build caches on your Mac",
+    "zh-Hans": "管理 Mac 上的大模型与构建缓存",
+    "zh-Hant": "管理 Mac 上的 AI 模型與建置快取",
+    "ja": "Mac の AI モデルとビルドキャッシュを整理",
+    "ko": "Mac의 AI 모델과 빌드 캐시 정리",
+    "es": "Modelos de IA y cachés de compilación en tu Mac",
+    "fr": "Modèles d’IA et caches de compilation sur Mac",
+    "de": "KI-Modelle und Build-Caches auf dem Mac"
   },
   "privacy": {
     "en": "How lesstk handles your data",

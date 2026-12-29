@@ -32,7 +32,7 @@
 - [EasyRead](https://lesstk.app/zh-hant/apps/easyread/): GitHub 預覽版 · macOS 13+ · Apple silicon · 免費開源（GPL-3.0）；自備服務商 API 金鑰 · AI 預設關閉；API 金鑰儲存在 macOS Keychain
   專為 Mac 設計的行內 AI 英文翻譯與長難句文法拆解工具 · Option+D 劃詞翻譯與子句結構解析
 - [DevSweep](https://lesstk.app/zh-hant/apps/dev-sweep/): 官網已開賣 · macOS 14+ · 19 美元買斷，最多 2 台 Mac · 在 Mac 本機分析檔案
-  清理 Mac 開發專案的建置快取 · 依專案檢查 Xcode 和 SwiftPM 快取
+  Mac 開發環境與本機 AI 模型清理 · 在空間地圖查看用量，比對重複的模型
 
 ## 指南和工具
 

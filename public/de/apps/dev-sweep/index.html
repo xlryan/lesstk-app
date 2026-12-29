@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DevSweep — Entwicklerwerkzeuge für den Mac | lesstk</title>
-<meta name="description" content="Prüfen Sie den Speicherbedarf jedes Projekts. Sehen Sie sich neu erstellbare Caches in der Vorschau an und prüfen Sie ältere Releases separat.">
+<meta name="description" content="Doppelte Modellgewichte finden, Simulatorlaufzeiten prüfen und Build-Caches auf dem Mac leeren.">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/de/apps/dev-sweep/">
-<meta property="og:description" content="Prüfen Sie den Speicherbedarf jedes Projekts. Sehen Sie sich neu erstellbare Caches in der Vorschau an und prüfen Sie ältere Releases separat.">
+<meta property="og:description" content="Doppelte Modellgewichte finden, Simulatorlaufzeiten prüfen und Build-Caches auf dem Mac leeren.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/de/apps/dev-sweep/">
-<meta name="twitter:description" content="Prüfen Sie den Speicherbedarf jedes Projekts. Sehen Sie sich neu erstellbare Caches in der Vorschau an und prüfen Sie ältere Releases separat.">
+<meta name="twitter:description" content="Doppelte Modellgewichte finden, Simulatorlaufzeiten prüfen und Build-Caches auf dem Mac leeren.">
 <meta property="og:site_name" content="lesstk">
 <meta property="og:locale" content="de_DE">
-<meta property="og:title" content="DevSweep — Build-Caches leeren und Releases behalten">
+<meta property="og:title" content="DevSweep — KI-Modelle und Build-Caches auf dem Mac">
 <meta property="og:image" content="https://lesstk.app/assets/posters/de/dev-sweep-og.jpg?v=5d2fb9ad6516">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="lesstk — Unabhängige Apps für iPhone, iPad und Mac">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:title" content="DevSweep — Build-Caches leeren und Releases behalten">
+<meta name="twitter:title" content="DevSweep — KI-Modelle und Build-Caches auf dem Mac">
 <meta name="twitter:image" content="https://lesstk.app/assets/share/de/dev-sweep.jpg?v=289dfb021e89">
 <meta name="twitter:image:alt" content="lesstk — Weniger Worte. Bessere Werkzeuge.">
 <script>// Only these coarse categories can leave the browser.
@@ -114,7 +114,7 @@ function entrySource() {
 <link rel="stylesheet" href="/styles.css?v=35990b004a62">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/de/","description":"lesstk ist ein unabhängiges Studio für native Apps für iPhone, iPad und Mac. Bei jeder App erfährst du, welche Daten auf dem Gerät bleiben und welche Funktionen Online-Dienste nutzen.","email":"hello@lesstk.app","sameAs":["https://x.com/xiaolianme","https://bsky.app/profile/lesstk.bsky.social"]},{"@type":"SoftwareApplication","@id":"https://lesstk.app/apps/dev-sweep/#software","name":"DevSweep","url":"https://lesstk.app/de/apps/dev-sweep/","headline":"Build-Caches für die Entwicklung auf dem Mac bereinigen","description":"DevSweep hieß früher ModelVault. Der erste Scan liest nur Daten. Wählen Sie ein lokales Git-Projekt und prüfen Sie Pfade, Größen und die Dateien, die der nächste Build neu erstellen muss.","operatingSystem":["macOS 14+"],"applicationCategory":"DeveloperApplication","featureList":["Caches von Xcode und SwiftPM je Projekt prüfen","Dateianalyse auf dem Mac"],"creativeWorkStatus":"Auf unserer Website erhältlich","publisher":{"@id":"https://lesstk.app/#organization"}},{"@type":"FAQPage","@id":"https://lesstk.app/de/apps/dev-sweep/#faq","url":"https://lesstk.app/de/apps/dev-sweep/#faq","inLanguage":"de","about":{"@id":"https://lesstk.app/apps/dev-sweep/#software"},"mainEntity":[{"@type":"Question","name":"Muss ich DevSweep kaufen, wenn ich ModelVault besitze?","acceptedAnswer":{"@type":"Answer","text":"Nein. Ihre ModelVault-Lizenz bleibt gültig. Beenden Sie ModelVault, bevor Sie DevSweep öffnen, damit nur eine App auf den gemeinsamen Verlauf zugreift."}},{"@type":"Question","name":"Kann ich alles wiederherstellen?","acceptedAnswer":{"@type":"Answer","text":"Geeignete Dateien können Sie wiederherstellen, solange sie im Papierkorb liegen. Das Entfernen von Apple-Simulatoren und Laufzeitumgebungen ist endgültig."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/de/","description":"lesstk ist ein unabhängiges Studio für native Apps für iPhone, iPad und Mac. Bei jeder App erfährst du, welche Daten auf dem Gerät bleiben und welche Funktionen Online-Dienste nutzen.","email":"hello@lesstk.app","sameAs":["https://x.com/xiaolianme","https://bsky.app/profile/lesstk.bsky.social"]},{"@type":"SoftwareApplication","@id":"https://lesstk.app/apps/dev-sweep/#software","name":"DevSweep","url":"https://lesstk.app/de/apps/dev-sweep/","headline":"Mac-Speicher für Entwicklung und lokale KI aufräumen","description":"DevSweep analysiert Dateien lokal auf deinem Mac und zeigt, wie viel Platz du freigeben kannst. Modelldateien, Simulatoren und ältere Builds prüfst du separat.","operatingSystem":["macOS 14+"],"applicationCategory":"DeveloperApplication","featureList":["Speicherbelegung anzeigen und doppelte Modelldateien vergleichen","Dateianalyse auf dem Mac"],"creativeWorkStatus":"Auf unserer Website erhältlich","publisher":{"@id":"https://lesstk.app/#organization"}},{"@type":"FAQPage","@id":"https://lesstk.app/de/apps/dev-sweep/#faq","url":"https://lesstk.app/de/apps/dev-sweep/#faq","inLanguage":"de","about":{"@id":"https://lesstk.app/apps/dev-sweep/#software"},"mainEntity":[{"@type":"Question","name":"Muss ich DevSweep kaufen, wenn ich ModelVault besitze?","acceptedAnswer":{"@type":"Answer","text":"Nein. Ihre ModelVault-Lizenz bleibt gültig. Beenden Sie ModelVault, bevor Sie DevSweep öffnen, damit nur eine App auf den gemeinsamen Verlauf zugreift."}},{"@type":"Question","name":"Kann ich alles wiederherstellen?","acceptedAnswer":{"@type":"Answer","text":"Geeignete Dateien können Sie wiederherstellen, solange sie im Papierkorb liegen. Das Entfernen von Apple-Simulatoren und Laufzeitumgebungen ist endgültig."}}]}]}</script>
 </head>
 <body>
 
@@ -151,8 +151,8 @@ function entrySource() {
           <div class="icon img-icon"><img src="/assets/dev-sweep/icon.png" alt="DevSweep-Symbol"></div>
           <h1>DevSweep</h1>
         </div>
-        <p class="sub-lede">Build-Cache leeren. Release behalten.</p>
-        <p class="sub-summary">DevSweep hieß früher ModelVault. Der erste Scan liest nur Daten. Wählen Sie ein lokales Git-Projekt und prüfen Sie Pfade, Größen und die Dateien, die der nächste Build neu erstellen muss.</p>
+        <p class="sub-lede">Platz schaffen für das nächste Modell.</p>
+        <p class="sub-summary">DevSweep analysiert Dateien lokal auf deinem Mac und zeigt, wie viel Platz du freigeben kannst. Modelldateien, Simulatoren und ältere Builds prüfst du separat.</p>
         <div class="app-actions" style="margin-top:28px">
           <a class="btn big" href="https://devsweep.lesstk.app/">Besuchen Sie die DevSweep-Website <span class="arr">→</span></a>
           <a class="link" href="/de/privacy/#dev-sweep">Datenschutz und Datenverarbeitung</a>
@@ -162,19 +162,15 @@ function entrySource() {
         <div class="meta-row"><span>Kategorie</span><b>Entwicklerwerkzeuge für den Mac</b></div>
         <div class="meta-row"><span>Plattformen</span><b>macOS 14+</b></div>
         <div class="meta-row"><span>Sprachen</span><b>Englisch, Chinesisch (vereinfacht)</b></div>
-        <div class="meta-row"><span>Preise</span><b>Einzelne Projekte lassen sich kostenlos bereinigen. Für einmalig 19 US-Dollar nutzen Sie DevSweep Pro auf bis zu zwei Macs, die Sie verwalten.</b></div>
+        <div class="meta-row"><span>Preise</span><b>Pro · einmalig 19 US$ für bis zu 2 Macs</b></div>
         <div class="meta-row"><span>Höhepunkte</span><b>Eine Zahlung · Behalten Sie die Version, die Sie gekauft haben</b></div>
       </div>
     </div>
 
     <div class="stage" style="margin-top:56px;padding:0">
-      <div class="generic-card">
-    <span class="kicker mono">Entwicklerwerkzeuge für den Mac · macOS 14+</span>
-    <blockquote>Prüfen Sie den Speicherbedarf jedes Projekts. Sehen Sie sich neu erstellbare Caches in der Vorschau an und prüfen Sie ältere Releases separat.</blockquote>
-    <ul><li>Nach Projekt, Werkzeug oder Pfad suchen. </li><li>Prüfen, warum eine geöffnete Datei übersprungen wurde. </li><li>Ausgewählte Caches vor dem Verschieben in den Papierkorb prüfen. </li></ul>
-  </div>
+      <div class="shot-frame"><img src="/assets/dev-sweep/en-overview.webp" alt="DevSweep zeigt lokale KI-Modelle, neu erstellbare Caches und zu prüfende Dateien." loading="eager"></div>
       <div class="caption mono">
-        <span>DevSweep im Überblick</span>
+        <span>DevSweep 1.2 · Beispielscan</span>
         <span>Auf unserer Website erhältlich</span>
       </div>
     </div>
@@ -186,12 +182,16 @@ function entrySource() {
         <h2>Funktionen <span class="serif">und Architektur</span></h2>
         <div class="cap-grid">
           <div class="cap-card">
+                <h3>Simulatoren und App-Reste prüfen</h3>
+                <ul><li>Sieh nach, welche Geräte Xcode-Laufzeiten oder Android-Systemabbilder verwenden. Mögliche App-Reste in Application Support bleiben bis zur Prüfung erhalten.</li></ul>
+              </div>
+          <div class="cap-card">
                 <h3>Ältere Builds gesondert prüfen</h3>
                 <ul><li>Wenn Sie alle Caches auswählen, bleiben Release-Pakete unberührt. Sie können einen Build auf einem anderen Laufwerk archivieren und die Kopie prüfen, bevor Sie das Original in den Papierkorb verschieben.</li></ul>
               </div>
           <div class="cap-card">
                 <h3>Mehrere Projekte gleichzeitig bereinigen</h3>
-                <ul><li>Mit Pro bereinigen Sie mehrere Projekte auf einmal, verfolgen die Speicherbelegung über längere Zeit und verwalten lokale Modelle.</li></ul>
+                <ul><li>Du kannst kostenlos jeweils ein Projekt bereinigen. Mit Pro kannst du mehrere Projekte gleichzeitig aufräumen, die Speicherentwicklung verfolgen und lokale Modelle bereinigen.</li></ul>
               </div>
         </div>
       </div>

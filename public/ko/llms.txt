@@ -32,7 +32,7 @@
 - [EasyRead](https://lesstk.app/ko/apps/easyread/): GitHub 프리뷰 · macOS 13+ · Apple silicon · 무료 오픈 소스(GPL-3.0), 본인 API 키 사용 · AI 기본 꺼짐, API 키는 macOS Keychain에 저장
   Mac용 인라인 AI 영어 번역 및 문장 구조 분석 도구 · Option+D 선택 번역 및 절 분석
 - [DevSweep](https://lesstk.app/ko/apps/dev-sweep/): 공식 웹사이트에서 판매 중 · macOS 14+ · 한 번에 미화 19달러로 Mac 최대 2대에서 사용 · Mac에서 파일 분석
-  Mac 개발자를 위한 빌드 캐시 정리 · 프로젝트별로 Xcode 및 SwiftPM 캐시 검토
+  Mac 개발 환경과 로컬 AI 모델 정리 · 디스크 사용량을 시각화하고 중복 모델 비교
 
 ## 가이드 및 도구
 

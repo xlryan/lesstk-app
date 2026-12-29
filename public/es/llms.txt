@@ -32,7 +32,7 @@ Precios consultados el 25 dic 2026. Consulta el precio actual en el App Store.
 - [EasyRead](https://lesstk.app/es/apps/easyread/): Vista previa en GitHub · macOS 13+ · Apple silicon · Gratis y de código abierto (GPL-3.0); usa tu propia clave API · IA desactivada por defecto; claves API en macOS Keychain
   Traducción de inglés con IA y análisis gramatical en línea para Mac · Traducción y análisis de cláusulas con Option+D
 - [DevSweep](https://lesstk.app/es/apps/dev-sweep/): Disponible en nuestra web · macOS 14+ · Pago único de 19 USD para hasta 2 Mac · Análisis local en el Mac
-  Limpieza de cachés de compilación para desarrolladores de Mac · Revisa las cachés de Xcode y SwiftPM por proyecto
+  Limpieza del Mac para desarrollo e IA local · Visualiza el uso del disco y compara modelos duplicados
 
 ## Guías y herramientas
 
