@@ -17,7 +17,7 @@ test('Quaver Piano opens only static localized review pages with working crossli
       const html = pages.get(route + 'index.html');
       assert.ok(html.includes('<html lang="' + lang + '">'));
       assert.ok(html.includes('rel="canonical" href="' + origin + route + '"'));
-      assert.ok(html.includes('mailto:contact@lesstk.com'));
+      assert.ok(html.includes('<!--email_off--><a href="mailto:contact@lesstk.com">contact@lesstk.com</a><!--/email_off-->'));
       assert.doesNotMatch(html, /<script|<form|<iframe|\/api\/|metrics\.js|url\(/i);
       assert.equal(html.match(/<h1>/g)?.length, 1);
       assert.equal(html.match(/<a /g)?.length >= 7, true);

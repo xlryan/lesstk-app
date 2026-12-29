@@ -27,7 +27,8 @@ export function buildPianoPages({ origin, writeOut, esc }) {
     const links = kinds.map(id => link(route(lang,id),t[id].title,id === kind)).join('\n');
     const sections = page.sections.map(([h,p]) =>
       '<section><h2>' + esc(h) + '</h2><p>' + esc(p) + '</p></section>').join('\n');
-    const actions = [link('mailto:' + email, email)];
+    // This public support address must remain usable without Cloudflare's email decoder.
+    const actions = ['<!--email_off-->' + link('mailto:' + email, email) + '<!--/email_off-->'];
     if (kind === 'terms') actions.push(link(license,t.license));
     if (kind !== 'privacy') actions.push(link(subscriptions,t.manage));
     const html = [
