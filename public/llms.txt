@@ -11,7 +11,7 @@ Prices checked Dec 25, 2026. The App Store shows the current price.
   - App Store · United States · Free download · Pro monthly USD 3.99 · Pro yearly USD 29.99 · Pro lifetime USD 89.99
 - [Pick](https://lesstk.app/apps/pick/): In development · macOS, iPadOS · Free trial and one-time purchase planned · Photos processed locally
   Fast RAW photo culling for Mac and iPad · Design target: pre-decode the next 40 RAW previews for fast culling of 60-megapixel photos.
-- [Lesstk Video Compressor](https://lesstk.app/apps/squeeze/): iOS 1.1.0 released · iOS 17+, iPadOS 17+ · Free basics, optional one-time Pro purchase · On-device video compression
+- [Lesstk Video Compressor](https://lesstk.app/apps/squeeze/): iPhone, iPad and Mac · 1.1.0 · iOS 17+, iPadOS 17+, macOS 14+ · Free basics, optional one-time Pro purchase · On-device video compression
   Compress a video to fit your file size limit · 5-second preview and H.264 MP4 export
   - App Store · United States · Free download · Pro lifetime USD 2.99
 - [Paper](https://lesstk.app/apps/paper/): In development · iOS, iPadOS, macOS · Free trial and one-time purchase planned · Local PDF processing and OCR

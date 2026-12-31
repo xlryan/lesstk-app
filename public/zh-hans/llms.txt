@@ -11,7 +11,7 @@
   - App Store · 美国 · 免费下载 · Pro 月付 USD 3.99 · Pro 年付 USD 29.99 · Pro 买断 USD 89.99
 - [Pick](https://lesstk.app/zh-hans/apps/pick/): 开发中 · macOS, iPadOS · 计划免费试用后买断 · 照片在本地处理
   Mac RAW 选片软件，支持 iPad · 设计目标为提前解码 40 张 RAW 预览，支持快速筛选 6000 万像素照片。
-- [Lesstk 视频压缩](https://lesstk.app/zh-hans/apps/squeeze/): iOS 1.1.0 已发布 · iOS 17+, iPadOS 17+ · 基础功能免费，Pro 可买断 · 本机压缩视频
+- [Lesstk 视频压缩](https://lesstk.app/zh-hans/apps/squeeze/): iPhone、iPad 和 Mac · 1.1.0 · iOS 17+, iPadOS 17+, macOS 14+ · 基础功能免费，Pro 可买断 · 本机压缩视频
   按指定文件大小压缩视频 · 5 秒对比预览，H.264 MP4 导出
   - App Store · 美国 · 免费下载 · Pro 买断 USD 2.99
 - [Paper](https://lesstk.app/zh-hans/apps/paper/): 开发中 · iOS, iPadOS, macOS · 计划免费试用后买断 · PDF 处理和 OCR 均在本地完成

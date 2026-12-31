@@ -11,7 +11,7 @@
   - App Store · 美國 · 免費下載 · Pro 月繳 USD 3.99 · Pro 年繳 USD 29.99 · Pro 買斷 USD 89.99
 - [Pick](https://lesstk.app/zh-hant/apps/pick/): 開發中 · macOS, iPadOS · 預計提供免費試用與買斷 · 照片在裝置上處理
   Mac 與 iPad 的 RAW 快速選片工具 · 設計目標為預先解碼 40 張 RAW 預覽，支援快速篩選 6000 萬像素照片。
-- [Lesstk 影片壓縮](https://lesstk.app/zh-hant/apps/squeeze/): iOS 1.1.0 已推出 · iOS 17+, iPadOS 17+ · 基本功能免費，Pro 可買斷 · 在裝置上壓縮影片
+- [Lesstk 影片壓縮](https://lesstk.app/zh-hant/apps/squeeze/): iPhone、iPad 和 Mac · 1.1.0 · iOS 17+, iPadOS 17+, macOS 14+ · 基本功能免費，Pro 可買斷 · 在裝置上壓縮影片
   將影片壓縮至指定的檔案大小 · 5 秒對照預覽，輸出 H.264 MP4
   - App Store · 美國 · 免費下載 · Pro 買斷 USD 2.99
 - [Paper](https://lesstk.app/zh-hant/apps/paper/): 開發中 · iOS, iPadOS, macOS · 預計提供免費試用與買斷 · PDF 處理與 OCR 均在裝置上完成

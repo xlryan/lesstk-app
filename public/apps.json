@@ -1,7 +1,7 @@
 {
   "brand": "lesstk",
   "domain": "https://lesstk.app",
-  "generatedAt": "2026-12-25",
+  "generatedAt": "2026-12-31",
   "apps": [
     {
       "slug": "ai-server",
@@ -49,11 +49,12 @@
       "name": "Lesstk Video Compressor",
       "category": "Video compression by file size",
       "status": "released",
-      "statusLabel": "iOS 1.1.0 released",
+      "statusLabel": "iPhone, iPad and Mac · 1.1.0",
       "version": "1.1.0",
       "platforms": [
         "iOS 17+",
-        "iPadOS 17+"
+        "iPadOS 17+",
+        "macOS 14+"
       ],
       "url": "https://lesstk.app/apps/squeeze/",
       "appStoreUrl": "https://apps.apple.com/us/app/lesstk-video-compressor/id6847154504",

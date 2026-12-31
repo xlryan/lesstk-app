@@ -15,13 +15,8 @@
   "tagline": "Set a file size limit, compare a five-second preview and export a smaller video without a watermark.",
   "status": "released",
   "version": "1.1.0",
-  "statusLabel": "iOS 1.1.0 released",
-  "pendingMac": {
-    "notice": "Mac 1.1.0 is in review and will be released after approval.",
-    "platform": "macOS 14+",
-    "statusLabel": "iPhone, iPad and Mac · 1.1.0"
-  },
-  "platforms": ["iOS 17+", "iPadOS 17+"],
+  "statusLabel": "iPhone, iPad and Mac · 1.1.0",
+  "platforms": ["iOS 17+", "iPadOS 17+", "macOS 14+"],
   "languages": ["English", "简体中文"],
   "storeRegions": ["US", "HK", "TW", "SG", "JP", "KR", "DE", "FR", "ES", "GB", "CA", "AU", "MX"],
   "appStoreUrl": "https://apps.apple.com/us/app/lesstk-video-compressor/id6847154504",

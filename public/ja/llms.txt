@@ -11,7 +11,7 @@
   - App Store · アメリカ合衆国 · 無料ダウンロード · Pro 月額 USD 3.99 · Pro 年額 USD 29.99 · Pro 買い切り USD 89.99
 - [Pick](https://lesstk.app/ja/apps/pick/): 開発中 · macOS, iPadOS · 無料体験と買い切りを予定 · 写真は端末内で処理
   Mac と iPad で RAW 写真を高速選別 · 設計目標は RAW プレビューを40枚先までデコードし、6000万画素の写真をすばやく選別できることです。
-- [Lesstk Video Compressor](https://lesstk.app/ja/apps/squeeze/): iOS 1.1.0 配信中 · iOS 17+, iPadOS 17+ · 基本無料、Pro は買い切り · 端末上で動画を圧縮
+- [Lesstk Video Compressor](https://lesstk.app/ja/apps/squeeze/): iPhone、iPad、Mac · 1.1.0 · iOS 17+, iPadOS 17+, macOS 14+ · 基本無料、Pro は買い切り · 端末上で動画を圧縮
   動画を指定したファイルサイズに収める · 5 秒間の比較と H.264 MP4 書き出し
   - App Store · アメリカ合衆国 · 無料ダウンロード · Pro 買い切り USD 2.99
 - [Paper](https://lesstk.app/ja/apps/paper/): 開発中 · iOS, iPadOS, macOS · 無料体験と買い切りを予定 · PDF 処理と OCR は端末内で完結

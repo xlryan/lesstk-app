@@ -11,7 +11,7 @@ Precios consultados el 25 dic 2026. Consulta el precio actual en el App Store.
   - App Store · Estados Unidos · Descarga gratuita · Pro mensual 3,99 USD · Pro anual 29,99 USD · Pro de por vida 89,99 USD
 - [Pick](https://lesstk.app/es/apps/pick/): En desarrollo · macOS, iPadOS · Prueba gratuita y pago único previstos · Fotos procesadas en el dispositivo
   Selección rápida de fotos RAW en Mac y iPad · Se prevé decodificar con antelación 40 vistas previas RAW para seleccionar fotos de 60 megapíxeles.
-- [Lesstk Video Compressor](https://lesstk.app/es/apps/squeeze/): iOS 1.1.0 disponible · iOS 17+, iPadOS 17+ · Funciones básicas gratis, Pro de pago único · Compresión en el dispositivo
+- [Lesstk Video Compressor](https://lesstk.app/es/apps/squeeze/): iPhone, iPad y Mac · 1.1.0 · iOS 17+, iPadOS 17+, macOS 14+ · Funciones básicas gratis, Pro de pago único · Compresión en el dispositivo
   Comprime un vídeo sin superar el tamaño que elijas · Vista previa de 5 s y exportación MP4 H.264
   - App Store · Estados Unidos · Descarga gratuita · Pro de por vida 2,99 USD
 - [Paper](https://lesstk.app/es/apps/paper/): En desarrollo · iOS, iPadOS, macOS · Prueba gratuita y pago único previstos · PDF y OCR en el dispositivo
